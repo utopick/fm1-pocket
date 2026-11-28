@@ -406,6 +406,44 @@ class Real(unittest.TestCase):
         self.click('#realConn'); time.sleep(1.5); self.click('#realInfo'); self.wait("window.__copied")
         self.assertIn("install unlocked: yes", self.js("return window.__copied"))
 
+    def test_presets_are_kept_before_an_install_and_put_back_with_the_same_firmware(self):
+        plain = [0] * 0x70
+        for i, c in enumerate("AC79BLID"): plain[0x40 + i] = ord(c)
+        for i, c in enumerate("fm1"): plain[0x48 + i] = ord(c)
+        for i, c in enumerate("m-bootloader 2.4-fake"): plain[0x50 + i] = ord(c)
+        # the unit runs a firmware this unit's key can read (the one the test file holds), and has saved presets of its own at 0x60000
+        src = """window.__kind = 1; window.__startUpdate = 1; Object.defineProperty(window, '__flashInit', { get() {
+          const f = new Uint8Array(0x100000).fill(255); f.set(RealFM1.enc(0xffff, Uint8Array.from(%s)), 0xb0);
+          const raw = new Uint8Array(32).map((_, i) => i * 3 + 1), c = RealFM1.crc16(raw.subarray(2, 32)); raw[0] = c & 255; raw[1] = c >> 8;
+          f.set(RealFM1.enc(38927, raw), 0x4000); f.fill(0x5a, 0x60000, 0x61000); return f; } });""" % plain
+        self.d.execute_cdp_cmd("Page.addScriptToEvaluateOnNewDocument", {"source": src})
+        self.d.get(BASE + "index.html"); time.sleep(1.5)
+        self.click('#menu [data-tab=conn]') if self.js("return !!document.querySelector('#menu [data-tab=conn]')") else None
+        self.open_real(); self.click('#realConn'); time.sleep(1.5)
+        self.click('#realBackup'); self.wait("document.querySelector('#realMsg').textContent.includes('is in this flash')", 90)
+        self.click('#jobOk')
+        # the package the page serves is recorded instead of sent (the fake unit's MIDI mode does not read packages)
+        self.js("window.__served = []; RealFM1.servePackage = (link, image) => (window.__served.push(image), Promise.resolve())")
+        self.js("""const fl = window.__flash.slice(0, 0x8000); const dt = new DataTransfer(); dt.items.add(new File([RealFM1.wrap(fl, 'FM-1_015')], 'test.fwsc'));
+          const i = document.querySelector('#file'); i.files = dt.files; i.dispatchEvent(new Event('change', { bubbles: true }));"""); time.sleep(2)
+        card = "document.querySelector('#menu').hidden = false; document.querySelector('#menu [data-tab=fw]').click(); setTimeout(() => [...document.querySelectorAll('#fwList .fwc')].find(c => /your file/.test(c.textContent)).querySelector('.inst').click(), 300)"
+        self.js("document.querySelector('#job').hidden = true; " + card); time.sleep(1.5)
+        self.assertEqual(self.js("return [...document.querySelectorAll('#sureOpt button')].map(b => b.textContent)"), ["SAVE THE PRESETS ON THE UNIT FIRST", "DON'T SAVE THEM"], "nothing kept yet: only the save question")
+        self.slide(); self.wait("window.__served.length === 1", 90)
+        self.assertEqual(self.js("return window.__served[0].length"), 0x400 + 0x8000, "the clean package (served unwoven: 0x400 of header, then flash.bin)")
+        self.click('#jobOk')
+        # the same firmware again: its kept presets are offered, and put back they are the unit's flash as it was
+        self.js("document.querySelector('#job').hidden = true; " + card); time.sleep(1.5)
+        self.assertIn("presets and songs from this unit", self.text("#sureText"))
+        self.assertEqual(self.js("return [...document.querySelectorAll('#sureOpt button')].map(b => b.textContent)"), ["PUT THEM BACK", "INSTALL IT CLEAN"])
+        self.slide(); time.sleep(0.5)
+        self.js("document.querySelectorAll('#sureOpt button')[1].click()"); self.slide()  # DON'T SAVE THEM this time
+        self.wait("window.__served.length === 2", 30)
+        got = self.js("const im = window.__served[1]; return [im.length, Array.from(im.subarray(0x400 + 0x60000, 0x400 + 0x60004))]")
+        self.assertEqual(got, [0x400 + 0xff000, [0x5a] * 4], "the kept copy goes back, presets included")
+        self.assertIn("with your presets and songs", self.text("#realMsg"))
+        self.assertEqual(self.js("return window.__errs"), [])
+
     def test_a_backup_that_shows_the_protector_says_so(self):
         plain = [0] * 0x70
         for i, c in enumerate("AC79BLID"): plain[0x40 + i] = ord(c)

@@ -132,6 +132,28 @@ const RealFM1 = (() => {
     return !!r && r.cmd === CMD.CRC && r.body.length === 12 && le32(r.body, 8) === (crc >>> 0);
   }
 
+  // ---- a firmware's presets and songs, kept from a copy of the unit's flash taken before another firmware went on. A firmware keeps them in
+  // its own flash, wherever it likes, so the copy is kept whole and put back whole: the firmware with what it had saved, as it was.
+  // sameFirmware: the copy holds this package's firmware, the same version, when the copy has the package's first sector and nine in ten of
+  // its other sectors that are not blank (its saved data may sit among them, so they are allowed to differ). Either may be a package or a flash.
+  const DATA_END = 0xff000; // the most the protector's MIDI mode writes (from 0x4000; the key area at 0xFF000 is never written)
+  const flashOf = (x) => { if (x instanceof Uint8Array) return x; const f = x && x.files && x.files.find((e) => e.type === 0); return f ? x.image.subarray(f.offset, f.offset + f.size) : null; };
+  function sameFirmware(a, b) {
+    const p = flashOf(a), q = flashOf(b);
+    if (!p || !q) return false;
+    const end = Math.min(p.length, q.length, DATA_END), eq = (at) => { for (let i = at; i < at + 4096; i++) if (p[i] !== q[i]) return false; return true; };
+    if (end <= 0x5000 || !eq(0x4000)) return false;
+    let n = 0, same = 0;
+    for (let at = 0x5000; at + 4096 <= end; at += 4096) {
+      let blank = true;
+      for (let i = at; i < at + 4096 && blank; i++) blank = p[i] === 255;
+      if (!blank) (n++, eq(at) && same++);
+    }
+    return same >= 0.9 * n;
+  }
+  // the package that puts a kept copy back: the copy's own bytes up to DATA_END, so the protector writes the firmware and its data as they were
+  const restoreImage = (flash, identity) => wrap(flash.subarray(0, DATA_END), identity);
+
   // ---- what the protector's MIDI mode checks before it erases anything (m-bootloader's midi_update.c: find_flash, check_flash): a flash image of
   // whole sectors, the 32 bytes at 0x4000 readable with THIS chip's key, and the whole image against its CRC16. The unit can only show a refusal
   // on its own screen, so the page asks the same questions first and says which one fails.
@@ -256,6 +278,6 @@ const RealFM1 = (() => {
     }
   }
 
-  return { CMD, SOFT, frame, parse, soft, Link, probe, backup, sameFlash, protector, flashMap, checkPackage, unweave, wrap, servePackage, crc16, crc32, enc };
+  return { CMD, SOFT, frame, parse, soft, Link, probe, backup, sameFlash, protector, flashMap, checkPackage, sameFirmware, restoreImage, unweave, wrap, servePackage, crc16, crc32, enc };
 })();
 if (typeof module !== "undefined") module.exports = RealFM1;

@@ -91,6 +91,12 @@ So, once the protector is in, every firmware install goes like this:
 When the install finishes, the FM-1 starts the new firmware on its own. If the app asks for the MIDI mode at any point,
 it means the FM-1 is running its normal firmware, and you only need to repeat steps 1 to 4.
 
+Before it installs, the app asks whether to save the presets and songs of the firmware that is on the FM-1 now. If you
+say yes, it reads the unit's flash first (about a minute) and keeps that copy in this browser, one per firmware and up to
+six per unit. When you later install that same firmware again, in the same version, the app offers to put the copy back,
+so the firmware returns with everything it had saved. A copy can't go back onto a newer version of the firmware, because
+the new version might keep its data differently, so then the app installs it clean.
+
 The same menu is also your way out of trouble: if a firmware ever doesn't start, holding PLAY at power-on still opens
 the protector, because it runs before the firmware. WARNINGS (under MORE) explains what to do from there.
 

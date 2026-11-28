@@ -174,3 +174,20 @@ test("the install tells the unit's two passes apart: checking the package, then 
   await done;
   assert.deepStrictEqual(phases, [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2]);
 });
+
+test("a kept copy of the unit is matched to its firmware's package, and put back whole", () => {
+  const R = require("../vendor/real-fm1.js");
+  const code = (seed) => { const f = new Uint8Array(0x60000).fill(255); for (let i = 0x4000; i < 0x40000; i++) f[i] = (i * seed + (i >> 8)) & 255; return f; };
+  const pkg = (flash) => R.unweave(R.wrap(flash, "FM-1_015"));
+  const x = code(7), y = code(11);
+  const unitX = new Uint8Array(0x100000).fill(255); unitX.set(x); // X installed, then it saved presets: a blank sector and one of its own written
+  unitX.fill(1, 0x50000, 0x51000); unitX.fill(2, 0x20000, 0x21000);
+  assert.ok(R.sameFirmware(pkg(x), unitX), "X with its presets is X");
+  assert.ok(!R.sameFirmware(pkg(y), unitX), "and not Y");
+  const z = x.slice(); z.fill(9, 0x8000, 0x10000); // a new version of X: many sectors changed
+  assert.ok(!R.sameFirmware(pkg(z), unitX), "nor another version of X");
+  assert.ok(R.sameFirmware(unitX, unitX.slice()), "two copies of the same unit");
+  const back = R.unweave(R.restoreImage(unitX, "FM-1_015")), f = back.files.find((e) => e.type === 0);
+  assert.strictEqual(f.size, 0xff000, "up to the key area, which the protector never writes");
+  assert.deepStrictEqual(back.image.subarray(f.offset, f.offset + f.size), unitX.subarray(0, 0xff000), "the copy, byte for byte");
+});

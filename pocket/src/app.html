@@ -2514,7 +2514,7 @@
       const REAL_LOG = [];
       // said on the pane and over every slider that touches the unit
       const REAL_DISCLAIMER = "CAUTION. This is an unofficial tool, not affiliated with M-VAVE, JieLi or the makers of m-bootloader. Writing to a unit can stop it from starting (it is usually recoverable, see WARNINGS), and you use it at your own risk, with no warranty. Back up first, and never unplug the unit or switch it off while it works.";
-      const realSure = (text, go) => (sure(text, go), ($("#sureWarn").textContent = REAL_DISCLAIMER), ($("#sureWarn").hidden = false));
+      const realSure = (text, go, opts) => (sure(text, go, opts), ($("#sureWarn").textContent = REAL_DISCLAIMER), ($("#sureWarn").hidden = false));
       // a job that says nothing for 45 s is stuck (the unit left, or failed on its own screen): the dialog gets a way out
       let jobSeen = 0, jobDog = 0, jobDone = false;
       const jobOpen = (title) => {
@@ -3126,9 +3126,12 @@
         if (!i?.mboot || i.kind !== "bootloader") return realNotice("PUT THE UNIT IN MIDI MODE", "The protector is in the unit, but it is not in its MIDI mode now.\n\n1. Switch the unit off.\n2. Hold PLAY while switching it on.\n3. Choose MIDI mode on its screen.\n4. Press CONNECT here, then INSTALL again.");
         const ok = realVerified();
         if (!ok) return backupFirst(f, "The backup shows another protector than the one running now (" + i.version + "), so the page needs a new one to check this one.");
-        realSure("Install " + f.name + " on the real FM-1? Its present firmware is replaced (and its saved patches with it, unless you restore your backup)." + (ok.jedec === 0xb36014 ? " This unit has the newer flash chip, which has had little testing." : "") + " The unit checks the package before it erases anything and only writes the firmware area, never the boot area.", () =>
+        // the presets and songs: those of the firmware on the unit now can be kept first (a copy of its flash, in this browser), and when the
+        // firmware going on is one a kept copy holds, the same version, that copy can go back instead of the clean package: the firmware with them
+        const go = (back) => realSure("Install " + f.name + " on the real FM-1? Its present firmware is replaced (and its saved patches with it, unless you restore your backup)." + (ok.jedec === 0xb36014 ? " This unit has the newer flash chip, which has had little testing." : "") + " The unit checks the package before it erases anything and only writes the firmware area, never the boot area.", (keep) =>
           realRun("Install", async () => {
-            const pkg = RealFM1.unweave(await packageOf(f)), { identity, image } = pkg;
+            if (keep === 0) await keepPresets(i);
+            const pkg = back ? RealFM1.unweave(RealFM1.restoreImage(back.bytes, RealFM1.unweave(await packageOf(f)).identity)) : RealFM1.unweave(await packageOf(f)), { identity, image } = pkg;
             if (!/FM-1/i.test(identity)) throw Error("this package says it is for " + identity);
             realSay("Checking the package against this unit's chip key…");
             RealFM1.checkPackage(pkg, REAL.info.key); // the unit's own checks, asked here first: nothing is sent if one fails
@@ -3139,10 +3142,26 @@
             } catch (e) {
               throw Error(e.message + ". Look at the unit's screen: it says why it refused or stopped (a package for another chip key, a damaged one, a flash error). Nothing is erased before the unit has checked the whole package.");
             }
-            realSay("Done. The unit restarts into " + f.name + ". If its screen stays dark, switch it off and on, and hold PLAY at power-on for the recovery menu.");
+            realSay("Done. The unit restarts into " + f.name + (back ? ", with your presets and songs" : "") + ". If its screen stays dark, switch it off and on, and hold PLAY at power-on for the recovery menu.");
             toast(f.name + " installed", 5000);
-          }));
+          }), ["SAVE THE PRESETS ON THE UNIT FIRST", "DON'T SAVE THEM"]);
+        Promise.all([presetsOf(i.uid), packageOf(f).then((b) => RealFM1.unweave(b), () => null)]).then(([kept, pkg]) => {
+          const back = pkg && kept.find((k) => RealFM1.sameFirmware(pkg, k.bytes));
+          if (!back) return go(null);
+          sure("This browser keeps " + f.name + "'s presets and songs from this unit, saved on " + back.date.slice(0, 10) + ". Put them back with it?", (pick) => go(pick === 0 ? back : null), ["PUT THEM BACK", "INSTALL IT CLEAN"]);
+        });
       };
+      // the kept copies of a unit (presets:<uid>, newest first, one per firmware, at most 6): read here, so a damaged entry is left out
+      const presetsOf = async (uid) => {
+        const l = await kvGet("presets:" + uid).catch(() => null);
+        return Array.isArray(l) ? l.filter((k) => k && k.bytes instanceof Uint8Array && k.bytes.length >= 0xff000 && k.bytes.length % 4096 === 0 && typeof k.date === "string") : [];
+      };
+      async function keepPresets(info) {
+        const bytes = await RealFM1.backup(REAL.upLink, info, (x) => realSay("Saving the presets on the unit: " + Math.round(x * 100) + "%"));
+        const kept = (await presetsOf(info.uid)).filter((k) => !RealFM1.sameFirmware(k.bytes, bytes)); // the same firmware's older copy goes
+        try { await kvPut("presets:" + info.uid, [{ date: new Date().toISOString(), bytes }, ...kept].slice(0, 6)); }
+        catch { throw Error("there is no room on this device to keep the presets, so nothing was installed"); }
+      }
       $("#realGo").onclick = () => menuTab("fw"); // the INSTALL buttons are on the cards
       $("#realMoreBtn").onclick = () => ($("#more").hidden = false);
       $("#more").onclick = (e) => { if (e.target === $("#more") || e.target.closest("button")) $("#more").hidden = true; }; // any button, or a tap outside, closes it after its own handler
@@ -3878,6 +3897,12 @@
         "NO PROTECTOR, NO CUSTOM FIRMWARE": "SIN PROTECTOR NO HAY FIRMWARE PROPIO",
         "The backup of this unit does not show the protector, and a custom firmware is only installed with it in the unit. Install the protector now? It asks before it writes anything.": "La copia de este aparato no muestra el protector, y un firmware propio solo se instala con él dentro. ¿Instalar el protector ahora? Pregunta antes de escribir nada.",
         "INSTALL THE PROTECTOR": "INSTALAR EL PROTECTOR",
+        "SAVE THE PRESETS ON THE UNIT FIRST": "GUARDAR ANTES LOS SONIDOS DEL APARATO",
+        "DON'T SAVE THEM": "NO GUARDARLOS",
+        "PUT THEM BACK": "DEVOLVERLOS",
+        "INSTALL IT CLEAN": "INSTALARLO LIMPIO",
+        "Saving the presets on the unit": "Guardando los sonidos del aparato",
+        "there is no room on this device to keep the presets, so nothing was installed": "no queda sitio en este dispositivo para guardar los sonidos, así que no se instaló nada",
         "The backup of this unit does not show the protector. Install it first (PROTECTOR, or M-Flasher on the newer flash chip), then BACKUP again.": "La copia de este aparato no muestra el protector. Instálalo antes (PROTECTOR, o M-Flasher en el chip de flash nuevo) y luego haz COPIA otra vez.",
         "NOT HERE": "AQUÍ NO",
         "This page can't put a backup back, so use M-Flasher for that.": "Esta página no puede restaurar una copia, así que usa M-Flasher para eso.",
@@ -4000,6 +4025,8 @@
         [/^The backup shows another protector than the one running now \((.+)\), so the page needs a new one to check this one\. Back it up now\? In the protector's MIDI mode it takes about a minute, and then the install goes on\.$/, "La copia muestra otro protector que el que corre ahora ($1), así que la página necesita una nueva para comprobar este. ¿Hacer la copia ahora? En el modo MIDI del protector tarda alrededor de un minuto, y después sigue la instalación."],
         [/^Install (.+) on the real FM-1\? Its present firmware is replaced \(and its saved patches with it, unless you restore your backup\)\.( This unit has the newer flash chip, which has had little testing\.)? The unit checks the package before it erases anything and only writes the firmware area, never the boot area\.$/, (m, a, b) => "¿Instalar " + a + " en el FM-1 real? Su firmware actual se sustituye (y sus sonidos guardados con él, salvo que restaures tu copia)." + (b ? " Este aparato tiene el chip de flash nuevo, poco probado." : "") + " El aparato comprueba el paquete antes de borrar nada y solo escribe el área del firmware, nunca el área de arranque."],
         [/^this package says it is for (.+)$/, "este paquete dice que es para $1"],
+        [/^Done\. The unit restarts into (.+?)(, with your presets and songs)?\. If its screen stays dark, switch it off and on, and hold PLAY at power-on for the recovery menu\.$/, (m, a, b) => "Hecho. El aparato arranca con " + a + (b ? ", con tus sonidos y canciones" : "") + ". Si su pantalla sigue a oscuras, apágalo y enciéndelo, y mantén PLAY al encenderlo para el menú de recuperación."],
+        [/^This browser keeps (.+)'s presets and songs from this unit, saved on ([\d-]+)\. Put them back with it\?$/, "Este navegador guarda los sonidos y canciones de $1 de este aparato, del $2. ¿Devolverlos con él?"],
         [/^(.+)\. Look at the unit's screen: it says why it refused or stopped \(a package for another chip key, a damaged one, a flash error\)\. Nothing is erased before the unit has checked the whole package\.$/, (m, a) => tr(a) + ". Mira la pantalla del aparato: dice por qué lo rechazó o se paró (un paquete para otra clave de chip, uno dañado, un error de flash). No se borra nada antes de que el aparato haya comprobado el paquete entero."],
         [/^Done\. The unit restarts into (.+)\. If its screen stays dark, switch it off and on, and hold PLAY at power-on for the recovery menu\.$/, "Hecho. El aparato se reinicia en $1. Si su pantalla sigue a oscuras, apágalo y enciéndelo, y mantén PLAY al encender para el menú de recuperación."],
         [/^(.+) installed$/, "$1 instalado"],
