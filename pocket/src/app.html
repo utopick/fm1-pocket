@@ -96,17 +96,25 @@
          upper part beside the keys (only the keys showing, or the upright layout) it is a row at the top */
       #rail { display: flex; gap: 6px; align-items: stretch; flex: none; }
       #Ltop { display: flex; justify-content: space-evenly; align-items: stretch; align-self: stretch; margin-left: -6px; }
-      #Ltop > #rail { flex-direction: column; gap: calc(10 * var(--u)); }
-      #Ltop > #rail .grow { display: none; }
-      #Ltop > #rail button { flex: 1; min-height: 0; min-width: 0; width: calc(102 * var(--u)); border-radius: calc(14 * var(--u)); font-size: max(9px, calc(16 * var(--u))); }
-      #Ltop > #rail #logo { font-size: max(12px, calc(22 * var(--u))); }
+      /* the full and top views: the rail is a column the whole height of the left part, the knobs and OCT beside it */
+      #L:has(> #rail) { display: grid; grid-template-columns: auto auto; grid-template-rows: 1fr auto; justify-content: space-evenly; column-gap: 0; margin-right: -6px; } /* (-6px: the space after the knobs is the screen's own 6px plus the even share) */
+      #L > #rail { grid-row: 1 / 3; align-self: stretch; flex-direction: column; gap: calc(8 * var(--u)); }
+      #L > #Ltop, #L > #oct { grid-column: 2; justify-self: center; }
+      #L > #rail .grow { display: none; }
+      #L > #rail button { flex: 1; min-height: 0; min-width: 0; width: calc(102 * var(--u)); border-radius: calc(14 * var(--u)); font-size: max(9px, calc(16 * var(--u))); }
+      #L > #rail #logo { font-size: max(12px, calc(22 * var(--u))); }
       #rail button { min-width: 44px; min-height: 40px; padding: 4px; border-radius: 10px; border: 0; background: linear-gradient(var(--btn1), var(--btn2)); box-shadow: 0 3px 0 #0009; color: var(--ink); cursor: pointer; }
       #rail button:active { transform: translateY(2px); box-shadow: 0 1px 0 #0009; }
       #rail #power { position: relative; }
       #rail #railScreen[aria-pressed="false"], #rail #railSound[aria-pressed="false"] { opacity: 0.5; box-shadow: none; }
       #rail #power svg { display: block; height: 1.5em; margin: auto; }
-      #rail #power::after { content: ""; position: absolute; top: 9%; right: 9%; width: 0.5em; height: 0.5em; border-radius: 50%; background: #ff3b4e; box-shadow: 0 0 0 1px #0008; }
-      #rail #power.on::after { background: #35e06a; box-shadow: 0 0 0 1px #0008, 0 0 6px #35e06a; }
+      #rail #power::after, #rail #railUsb::after, #rail #railTether::after { content: ""; position: absolute; top: 9%; right: 9%; width: 0.5em; height: 0.5em; border-radius: 50%; background: #ff3b4e; box-shadow: 0 0 0 1px #0008; }
+      #rail #railUsb::after, #rail #railTether::after { background: #0007; } /* (off: dark, as a light that is out; the power's off is red) */
+      #rail #power.on::after, #rail #railUsb.on::after, #rail #railTether.on::after { background: #35e06a; box-shadow: 0 0 0 1px #0008, 0 0 6px #35e06a; }
+      #rail #railUsb, #rail #railTether { position: relative; }
+      #rail #railUsb svg { display: block; height: 2em; margin: auto; }
+      #rail #railMidi[aria-pressed="true"] { color: var(--lit); }
+      #rail #logo i { display: block; font: 700 0.42em/1.2 system-ui; letter-spacing: 0.5px; opacity: 0.85; }
       #rail #logo { font: 900 15px system-ui; letter-spacing: 0.5px; }
       #rail #logo b { color: var(--lit); }
       #rail .grow { flex: 1; min-width: 0; min-height: 0; display: flex; align-items: center; overflow: hidden; }
@@ -183,13 +191,14 @@
            unit, and the left and top are the whole view's space-evenly written out (the left group is rail + two knob columns, 330 units wide) */
         [data-view="keys"] #fm { position: relative; }
         [data-view="keys"] #kb { flex: none; height: min(100%, 22cqw); margin-top: auto; }
-        [data-view="keys"] #rail { --u: min(calc(100cqw / 1400), calc(100cqh / 760)); position: absolute; z-index: 1; flex-direction: column; gap: calc(10 * var(--u)); width: calc(102 * var(--u)); height: calc(264.2 * var(--u));
-          left: calc(((100cqw - 540 * var(--u)) / 2 + 6px - 330 * var(--u)) / 3); top: calc(6px + 194 * var(--u) / 3); }
+        /* (two columns the whole height above the keys: the rail has seven buttons, too many for one column there) */
+        [data-view="keys"] #rail { --u: min(calc(100cqw / 1400), calc(100cqh / 760)); position: absolute; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: calc(10 * var(--u)); width: calc(214 * var(--u)); height: calc(100cqh - 22cqw - 18px);
+          left: calc(((100cqw - 540 * var(--u)) / 2 + 6px - 330 * var(--u)) / 3); top: 6px; }
         [data-view="keys"] #rail .grow { display: none; }
         [data-view="keys"] #rail button { flex: 1; min-height: 0; min-width: 0; width: 100%; border-radius: calc(14 * var(--u)); font-size: max(9px, calc(16 * var(--u))); }
         [data-view="keys"] #rail #logo { font-size: max(12px, calc(22 * var(--u))); }
         [data-view="keys"] #up { --ru: min(calc(100cqw / 1400), calc(100cqh / 760)); --u: min(calc(100cqw / 1400), calc((100cqh - 22cqw - 6px) / 540)); flex: 1; min-height: 0; align-items: flex-start;
-          padding-left: calc(((100cqw - 540 * var(--ru)) / 2 + 6px - 330 * var(--ru)) / 3 + 102 * var(--ru) - 4px); }
+          padding-left: calc(((100cqw - 540 * var(--ru)) / 2 + 6px - 330 * var(--ru)) / 3 + 214 * var(--ru) - 4px); }
         /* shrunk, the labels shrink with it (no 7 px floor) so they stay inside their knob and button */
         [data-view="keys"] .kn label { font-size: calc(14 * var(--u)); letter-spacing: 0; }
         [data-view="keys"] .pb { font-size: calc(13 * var(--u)); }
@@ -688,9 +697,12 @@
   </head>
   <body data-view="complete">
     <div id="rail">
-      <button id="logo" title="Open the menu, with the firmware, look, options and about pages" aria-label="Menu">FM1<b>.</b></button>
+      <button id="logo" title="Open the menu, with the firmware, look, options and about pages" aria-label="Menu">FM1<b>.</b><i>OPTIONS</i></button>
       <button id="power" title="Turn the FM-1 on with the chosen firmware, or turn it off" aria-label="Power" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.6 6.6a7.6 7.6 0 1 0 10.8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg></button>
       <button id="flip" title="Switch between three views: the whole FM-1, the keys with the upper part shrunk above them, or only the upper part (knobs, screen and buttons) on the full screen">KEYS</button>
+      <button id="railUsb" title="Link the real FM-1 on USB, or unlink it. The light is green while a unit is linked" aria-label="USB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h17M19.5 12l-3-2.2v4.4zM7 12l3.2-4.6h3.3M10.5 12l3 4.6h2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><circle cx="3" cy="12" r="1.9" fill="currentColor" /><rect x="13.3" y="5.9" width="2.9" height="2.9" fill="currentColor" /><circle cx="17" cy="16.6" r="1.5" fill="currentColor" /></svg></button>
+      <button id="railMidi" title="Play together with the real FM-1: what you play goes to both, and its notes and clock come here" aria-pressed="false">MIDI</button>
+      <button id="railTether" title="Make the real FM-1 the panel of this one with the Tether firmware, or install Tether on it. The light is green while it is">TETHER</button>
       <button id="helpFw" title="Open the manual of the running firmware, taken from its own repository, or this app's manual" aria-label="Manual">?</button>
       <button id="railScreen" hidden title="With Tether, show this screen on the real FM-1, or use the FM-1 only as a controller, which makes the link lighter"></button>
       <button id="railSound" hidden title="With Tether, play this page's sound on the real FM-1's own output, or here"></button>
@@ -2271,7 +2283,7 @@
         for (const [pane, now] of [["#pvKeys", kbd.keys], ["#pvSkin", root.skin], ["#pvFx", scr.fx]]) for (const c of $$(pane + " .pick")) c.classList.toggle("on", c.dataset.v === now);
         $("#flip").textContent = { complete: "KEYS", keys: "TOP", up: "ALL" }[b.view]; // what the next tap shows
         buildKeys($("#kb"), tall.matches ? 2 : 1, true);
-        (tall.matches || b.view === "keys" ? $("#fm") : $("#Ltop")).prepend($("#rail"));
+        (tall.matches || b.view === "keys" ? $("#fm") : $("#L")).prepend($("#rail"));
         for (let i = 14; i < 41; i++) lights[i].classList.toggle("down", !!down[i]);
         ledNow.fill(0, 14);
       }
@@ -2578,6 +2590,9 @@
           $("#" + id).classList.toggle("next", n === first && !REAL.busy);
         });
         for (const [id, on] of Object.entries(can)) $("#" + id).disabled = !on;
+        $("#railUsb").classList.toggle("on", !!(REAL.fw || REAL.up)); // the rail's USB, MIDI and TETHER
+        $("#railMidi").setAttribute("aria-pressed", !!(REAL.sync && !REAL.tether));
+        $("#railTether").classList.toggle("on", !!REAL.tether);
         $("#realNext").textContent = !REAL.acc ? "Switch the unit on, plug in its USB cable and press CONNECT."
           : !REAL.fw && !REAL.up ? "No FM-1 found. Check the cable and that the unit is on, then CONNECT again."
           : REAL.busy ? "Working on it. Keep this page open."
@@ -2659,7 +2674,7 @@
         sure("A real FM-1 is connected (" + REAL.fw.name + "). Use it as the panel of this one?", (pick) => pick === 0 && $("#realSync").onclick(), ["USE THE REAL FM-1", "NOT NOW"]);
       }
       navigator.permissions?.query({ name: "midi", sysex: true }).then(async (p) => {
-        if (p.state !== "granted" || !navigator.requestMIDIAccess) return;
+        if (p.state !== "granted" || !navigator.requestMIDIAccess || stored("fm1.usb") === "0") return;
         REAL.acc = REAL.acc || (await navigator.requestMIDIAccess({ sysex: true }));
         REAL.acc.onstatechange = () => realScan().then(realOffer);
         await realScan();
@@ -2808,6 +2823,47 @@
         toast("Tether was found, so the real FM-1 is now the panel of this one (keys, buttons and knobs) and its screen shows this screen");
         if (hello.audioOut && tetherOpt.sound && !sink && !/Android/i.test(navigator.userAgent)) sure("This unit can also play the sound, on its own output and headphones (its MASTER knob sets the level). Send this page's sound to the FM-1?", (pick) => pick === 0 && tetherSound(), ["SOUND ON THE FM-1", "KEEP IT HERE"]);
       };
+      // ---- the rail's USB, MIDI and TETHER: the real FM-1 from the main screen. USB links or unlinks the unit (kept: a unit unlinked here is
+      // not linked again by itself at the next start), MIDI plays together with it, and TETHER makes it this one's panel or offers to install Tether.
+      async function railUsb() {
+        if (REAL.acc && (REAL.fw || REAL.up)) {
+          REAL.sync = false;
+          tetherStop();
+          for (const port of [REAL.fw, REAL.up]) if (port) port.in.onmidimessage = null;
+          REAL.acc.onstatechange = null;
+          Object.assign(REAL, { acc: null, fw: null, up: null, fwLink: null, upLink: null, info: null });
+          store("fm1.usb", "0");
+          realFace();
+          return toast("The real FM-1 is unlinked");
+        }
+        store("fm1.usb", "1");
+        await $("#realConn").onclick(); // (it says whether a unit was found)
+        realFace();
+      }
+      const railNoUnit = () => toast(REAL.up ? "The unit is in the protector's MIDI mode, so switch it on normally first" : "No real FM-1 was found, so plug it in and switch it on", 4000);
+      async function railMidi() {
+        if (REAL.sync && !REAL.tether) return (REAL.sync = false), realFace(), toast("Playing together is off");
+        if (!REAL.fw && !REAL.up) await railUsb();
+        if (!REAL.fw) return railNoUnit();
+        tetherStop();
+        REAL.sync = true;
+        realFace();
+        toast("Playing together: what you play goes to both, and the real FM-1's notes and clock come here");
+      }
+      async function railTether() {
+        if (REAL.tether) return (REAL.sync = false), tetherStop(), realFace(), toast("Tether is off");
+        if (!REAL.fw && !REAL.up) await railUsb();
+        if (!REAL.fw && REAL.up) return tetherFirmware().then(realInstall, (e) => toast(e.message, 4000)); // the protector's MIDI mode: install it (realInstall checks and asks)
+        if (!REAL.fw) return railNoUnit();
+        // is Tether on the unit? it answers HELLO; then the pane's PLAY WITH THE REAL FM-1 links it as it always has
+        const hello = await new Promise((ok) => ((tether.waitHello = ok), REAL.fw.out.send(Tether.hello()), setTimeout(() => ok(null), 700)));
+        tether.waitHello = null;
+        if (hello) return (REAL.sync = false), $("#realSync").onclick();
+        sure("This FM-1 is not running Tether. Tether makes the real FM-1 the panel of this one: its keys, buttons and knobs play here, and this screen shows on the unit. Install it?", (pick) => pick === 0 && realNotice("INSTALL TETHER", "1. Switch the unit off.\n2. Hold PLAY while you switch it on, and choose MIDI mode.\n3. Press TETHER here again: it installs Tether, after its checks.\n\nThe checks need a backup of this unit with the protector in it (OPTIONS, REAL FM-1).", true), ["INSTALL TETHER", "NOT NOW"]);
+      }
+      $("#railUsb").onclick = () => railUsb();
+      $("#railMidi").onclick = () => railMidi();
+      $("#railTether").onclick = () => railTether();
       // wait for a port to come back (the unit restarts into another mode after a write)
       const realWait = async (test, ms) => {
         for (let t = 0; t < ms / 250; t++) {
@@ -3235,6 +3291,7 @@
           "**ERASE**, on a card, forgets what that firmware saved, and **CLEAR DATA** deletes the downloaded firmwares. Both ask you to slide to confirm. What a firmware saves (patches, songs, settings) is kept on this device, separately for each exact version of it.",
           "**LOOK** is where you choose the keys (the FM-1's own or a piano), the skin (the colours the FM-1 is sold in, then ours) and the screen filter (LCD, CRT or clean). **OPTIONS** has MIDI, a real FM-1 on USB, and installing the app. The **ENGLISH / ESPAÑOL** button at the top left of the menu switches the language of the app and its manuals.",
           "## A real FM-1 on USB",
+          "Three buttons on the left side reach it from the main screen. **USB** links the real FM-1, or unlinks it, and its light is green while a unit is linked. A unit you unlink stays unlinked the next time the app opens, until you press USB again. **MIDI** plays together with it, so what you play goes to both and its notes and clock come here. **TETHER** makes the real FM-1 the panel of this one when it runs Tether, and its light is green while it does. When the unit runs another firmware, TETHER offers to install Tether: put the unit in the protector's MIDI mode and press TETHER again.",
           "You can connect a real FM-1 with a USB cable in OPTIONS, under REAL FM-1. This works in Chrome or Edge on a computer or an Android phone, but not on an iPhone. When the browser asks to use SysEx, allow it. Buttons you can't press yet are greyed out, and a line below them says what comes next. HOW IT GOES lists the steps and WARNINGS explains what can go wrong. This is an unofficial tool, and writing to a unit can leave it dead, so you use it at your own risk.",
           "**PLAY WITH THE REAL FM-1** lets the two play together: what you play here goes to the real FM-1 too, and its notes, pitch bend, clock and start/stop come to this one. It is not a MIDI keyboard setting and it installs nothing. This one cannot send its own notes out.",
           "**BACKUP** saves the whole flash of the real FM-1 to a file the first time, and keeps it in this browser, checked against the chip's own checksum. To read it, it sends a small helper that runs from RAM and writes only the firmware's updater storage. **RESTART UNIT** takes the unit out of the helper, **SAVE BACKUP** gives you the kept backup as a file, and **INSPECT · COPY** copies a report of what the unit says without writing anything.",
@@ -3273,6 +3330,7 @@
           "**BORRAR**, en una tarjeta, borra lo que ha guardado ese firmware, y **BORRAR DATOS** borra los firmwares descargados. Los dos piden deslizar para confirmar. Lo que guarda un firmware (sonidos, canciones, ajustes) se queda en este dispositivo, por separado para cada versión exacta.",
           "En **ASPECTO** eliges las teclas (las del FM-1 o un piano), los colores (los del FM-1 a la venta y luego los nuestros) y el filtro de pantalla (LCD, CRT o limpia). **OPCIONES** tiene el MIDI, un FM-1 real por USB e instalar la app. El botón **ENGLISH / ESPAÑOL**, arriba a la izquierda del menú, cambia el idioma de la app y de sus manuales.",
           "## Un FM-1 real por USB",
+          "Tres botones del lado izquierdo lo alcanzan desde la pantalla principal. **USB** conecta el FM-1 real, o lo desconecta, y su luz está verde mientras hay una unidad conectada. Una unidad que desconectas sigue desconectada la próxima vez que abres la app, hasta que vuelves a pulsar USB. **MIDI** toca junto con ella, así que lo que tocas va a los dos y sus notas y su reloj llegan aquí. **TETHER** convierte el FM-1 real en el panel de este cuando tiene Tether, y su luz está verde mientras lo es. Si la unidad tiene otro firmware, TETHER ofrece instalar Tether: pon la unidad en el modo MIDI del protector y vuelve a pulsar TETHER.",
           "Puedes conectar un FM-1 real con un cable USB en OPCIONES, en FM-1 REAL. Funciona en Chrome o Edge en un ordenador o un móvil Android, pero no en un iPhone. Cuando el navegador pida usar SysEx, permítelo. Los botones que aún no se pueden pulsar salen apagados, y una línea debajo dice qué toca ahora. CÓMO SE HACE lista los pasos y AVISOS explica lo que puede salir mal. Es una herramienta no oficial, y escribir en un aparato puede dejarlo muerto, así que la usas bajo tu propio riesgo.",
           "**TOCAR CON EL FM-1 REAL** hace que los dos toquen juntos: lo que tocas aquí va también al FM-1 real, y sus notas, pitch bend, reloj y start/stop llegan a este. No es un ajuste de teclado MIDI y no instala nada. Este no puede enviar sus propias notas.",
           "**COPIA** guarda toda la flash del FM-1 real en un archivo la primera vez, y la conserva en este navegador, comprobada con el checksum del propio chip. Para leerla, envía un pequeño ayudante que corre en la RAM y solo escribe el almacén de actualizaciones del firmware. **REINICIAR APARATO** saca al aparato del ayudante, **GUARDAR COPIA** te da la copia guardada como archivo e **INSPECCIONAR · COPIAR** copia un informe de lo que dice el aparato sin escribir nada.",
@@ -3482,6 +3540,17 @@
         USE: "USAR",
         "INSTALL ON MY FM-1": "INSTALAR EN MI FM-1",
         "NOT DOWNLOADED": "SIN DESCARGAR",
+        "Link the real FM-1 on USB, or unlink it. The light is green while a unit is linked": "Conecta el FM-1 real por USB, o desconéctalo. La luz está verde mientras hay una unidad conectada",
+        "Play together with the real FM-1: what you play goes to both, and its notes and clock come here": "Toca junto con el FM-1 real: lo que tocas va a los dos, y sus notas y su reloj llegan aquí",
+        "Make the real FM-1 the panel of this one with the Tether firmware, or install Tether on it. The light is green while it is": "Convierte el FM-1 real en el panel de este con el firmware Tether, o instala Tether en él. La luz está verde mientras lo es",
+        "The real FM-1 is unlinked": "El FM-1 real está desconectado",
+        "The unit is in the protector's MIDI mode, so switch it on normally first": "La unidad está en el modo MIDI del protector, así que enciéndela antes de forma normal",
+        "No real FM-1 was found, so plug it in and switch it on": "No se encontró ningún FM-1 real, así que conéctalo y enciéndelo",
+        "Playing together is off": "Tocar juntos está apagado",
+        "Playing together: what you play goes to both, and the real FM-1's notes and clock come here": "Tocando juntos: lo que tocas va a los dos, y las notas y el reloj del FM-1 real llegan aquí",
+        "Tether is off": "Tether está apagado",
+        "This FM-1 is not running Tether. Tether makes the real FM-1 the panel of this one: its keys, buttons and knobs play here, and this screen shows on the unit. Install it?": "Este FM-1 no tiene Tether. Tether convierte el FM-1 real en el panel de este: sus teclas, botones y mandos tocan aquí, y esta pantalla se ve en la unidad. ¿Instalarlo?",
+        "1. Switch the unit off.\n2. Hold PLAY while you switch it on, and choose MIDI mode.\n3. Press TETHER here again: it installs Tether, after its checks.\n\nThe checks need a backup of this unit with the protector in it (OPTIONS, REAL FM-1).": "1. Apaga la unidad.\n2. Mantén PLAY mientras la enciendes y elige el modo MIDI.\n3. Pulsa TETHER aquí otra vez: instala Tether, después de sus comprobaciones.\n\nLas comprobaciones necesitan una copia de esta unidad con el protector (OPCIONES, FM-1 REAL).",
         "FAST BUILD": "VERSIÓN RÁPIDA",
         DOWNLOADED: "DESCARGADOS",
         "No firmware matches": "Ningún firmware coincide",

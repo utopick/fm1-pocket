@@ -54,18 +54,18 @@ try:
     size(390, 844, "vertical")
     # a phone held upright: the sideways view, drawn turned (one row of keys, the screen still square and inside the window)
     d.execute_cdp_cmd("Emulation.setTouchEmulationEnabled", {"enabled": True, "maxTouchPoints": 5}); time.sleep(0.4)
-    parts(1, 1, "phone upright"); assert shown("#Ltop > #rail button") == 4, "the rail is not beside the knobs"; assert js("return document.querySelectorAll('#kb .krow').length") == 1
+    parts(1, 1, "phone upright"); assert shown("#L > #rail button") == 7, "the rail is not beside the knobs"; assert js("return document.querySelectorAll('#kb .krow').length") == 1
     r = js("const r = document.querySelector('#scr').getBoundingClientRect(); return [r.width, r.height, r.right, r.bottom]")
     assert abs(r[0] - r[1]) < 1 and r[0] > 150 and r[2] <= 390 and r[3] <= 844, r
     size(390, 844, "phone-upright")
     d.execute_cdp_cmd("Emulation.setTouchEmulationEnabled", {"enabled": False}); time.sleep(0.4)
     # sideways: the one button goes round the whole FM-1, the keys, the upper part
     size(844, 390, "complete"); parts(1, 1, "complete"); assert js("return document.querySelectorAll('#kb .krow').length") == 1
-    m = js("const r = s => document.querySelector(s).getBoundingClientRect(), f = r('#fm'), a = r('#knL'), b = r('#knR'), t = r('#rail'); return [t.left, a.left - t.right, t.top - a.top, t.bottom - a.bottom, r('#scr').left - a.right]")
-    assert abs(m[0] - m[1]) < 2 and abs(m[4] - m[1]) < 2 and m[1] > 12 and abs(m[2]) < 1 and abs(m[3]) < 1, "edge, rail, knobs, screen: the same space between them: %s" % m
+    m = js("const r = s => document.querySelector(s).getBoundingClientRect(), f = r('#fm'), a = r('#knL'), b = r('#knR'), t = r('#rail'); return [t.left, a.left - t.right, t.top - a.top, t.bottom - r('#oct').bottom, r('#scr').left - a.right]")
+    assert abs(m[0] - m[1]) < 2 and abs(m[4] - m[1]) < 2 and m[1] > 12 and abs(m[2]) < 1 and abs(m[3]) < 1, "edge, rail, knobs, screen: the same space between them, and the rail from the knobs' top to OCT's bottom: %s" % m
     flip = lambda: js("document.querySelector('#flip').click()")
     flip(); flip(); parts(1, 0, "upper part"); size(844, 390, "switch-top")
-    flip(); parts(1, 1, "complete again"); flip(); parts(1, 1, "keys"); assert shown("#fm > #rail button") == 4, "no rail over the keys"
+    flip(); parts(1, 1, "complete again"); flip(); parts(1, 1, "keys"); assert shown("#fm > #rail button") == 7, "no rail over the keys"
     # LOOK: each chooser is a button that shows what it gives
     choose = lambda pane, v: js("document.querySelector(arguments[0] + ' .pick[data-v=\"' + arguments[1] + '\"]').click()", pane, v)
     choose("#pvKeys", "piano"); assert js("return document.querySelector('#kb').dataset.keys") == "piano"; parts(1, 1, "piano keys"); size(844, 390, "switch-piano")
