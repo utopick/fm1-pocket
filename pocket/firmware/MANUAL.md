@@ -69,6 +69,11 @@ While the app isn't linked, the FM-1's keys also play a soft piano on the unit i
 up and down and MASTER setting the level. It is there so you can hear that the speaker and the outputs work. As soon
 as the app links, the piano goes quiet and the sound is the app's, and it comes back when the app lets go.
 
+From 1.2 the piano also goes quiet when another app is using the FM-1 as a MIDI keyboard, so you don't hear it on top
+of the app's own sound. The FM-1 knows an app is there when it receives MIDI from the computer or the computer plays
+sound into it, and the piano comes back three seconds after the last of either. FM1.Pocket's MIDI mode tells it so
+all the time, so there the piano stays quiet from the first note.
+
 ### The FM-1 as a speaker
 
 Tether also makes the FM-1 a USB sound output. On a computer, choose it as the output in your sound settings (it may

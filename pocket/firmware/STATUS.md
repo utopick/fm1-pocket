@@ -10,7 +10,7 @@ tests, and the real JieLi build with its checks.
 - **The JieLi build and its checks pass** (JieLi clang via `tools/get_toolchain.sh`, in Docker on macOS): FM-1 and the
   three SMK-37 packages build; no calls into the chip ROM, no register access outside `hal/`, `.ram_text` without calls.
   FM-1 (with the speaker): image 56,464 B, RAM .data+.bss 16,976 B of 98,304 (the speaker's ring is 4 KB), pool 145,920 B of 344,064 (the 115,200-byte screen copy is
-  in the pool). Package identity `FM-1_9251` (1.1, which adds the piano heard while no page is linked; 1.0 was `FM-1_9250`). The piano is tested on the host (tests/tether_test.js) and in the emulator, not yet on a unit.
+  in the pool). Package identity `FM-1_9252` (1.2: the piano is also quiet while an app sends MIDI or sound, not run on a unit yet; 1.1, `FM-1_9251`, added the piano heard while no page is linked; 1.0 was `FM-1_9250`). The piano is tested on the host (tests/tether_test.js) and in the emulator, not yet on a unit.
 - **`tests/run_tests.sh`: ALL TESTS PASSED** (Dinghy's suite with the Tether build: host app, MIDI and SMK-37 scripts,
   flash map, update entry, update loader and its screen, SMK packages, installer; plus Tether's two tests).
 - `tests/tether_test.js` (host mode, frames encoded by the page's own `vendor/tether.js`):

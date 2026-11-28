@@ -41,11 +41,14 @@ static void tether_sysex(const uint8_t *p, uint32_t n);
 
 static void piano(int32_t *out, uint32_t n);
 static volatile uint32_t pk_l, pk_r;            /* the loudest sample since the screen last looked: the meter */
+static volatile uint32_t snd_in, quiet;         /* the computer plays into the speaker (ISR -> panel()); the piano is to be silent (panel() -> ISR) */
 static void app_audio(int32_t *out, uint32_t n)  /* what the page plays into the USB speaker, and the piano */
 {
     uint32_t i, l = pk_l, r = pk_r, a;
 #if TETHER_UAC_OUT && !defined(DINGHY_HOST)
     uo_play(out, n);
+    for (i = 0; i < 2u * n && !out[i]; i++) ;
+    if (i < 2u * n) snd_in = 1;
 #endif
     piano(out, n);
     for (i = 0; i < n; i++) {
@@ -94,7 +97,7 @@ static uint32_t lost, frame_open, lost_f;   /* (the screen's state, below) */
 #define UI_CLOCK 4u
 #define UI_HARM 8u
 #define UI_ALL 0xFFu
-static uint32_t idle_ok, keys_sent, master_v = 255, linked, link_ms, btn_on, btn_pad, ui_dirty = UI_ALL;
+static uint32_t idle_ok, keys_sent, master_v = 255, linked, link_ms, host_on, host_ms, btn_on, btn_pad, ui_dirty = UI_ALL;
 static int32_t master_sent = -1000, oct;
 static uint8_t knote[27], cc_v[NENC] = {64, 64, 64, 64, 64, 64, 64};
 /* the screen's top: the control last touched, by its name on the unit (or the app's, NAME), and its value (0..127, a bar) */
@@ -134,7 +137,7 @@ static void sine_init(void)                     /* a rotation, Q30: cos and sin 
 static void piano_ev(uint32_t note, uint32_t vel)   /* main loop: vel 0 lets the note go */
 {
     uint32_t w = pq_w;
-    if (linked || w - pq_r >= 32u) return;
+    if (quiet || w - pq_r >= 32u) return;
     pq[w & 31u] = (uint16_t)(note | vel << 7);
     pq_w = w + 1u;
 }
@@ -169,7 +172,7 @@ static void piano_take(void)
 static void piano(int32_t *out, uint32_t n)
 {
     uint32_t v, b, i, ph;
-    if (linked) {                               /* the page plays: forget everything */
+    if (quiet) {                                /* the page or an app plays: forget everything */
         for (v = 0; v < PIANO_V; v++) pv[v].e1 = pv[v].e2 = 0, pv[v].note = 255u, pv[v].g1 = pv[v].g2 = 0;
         pq_r = pq_w;
         return;
@@ -321,6 +324,9 @@ static void panel(void)
     int32_t d, m;
     if (!idle_ok) return;                       /* (not in the rescue, not before app_main) */
     if (linked && fm1_ms - link_ms > LINK_MS) set_link(0);   /* the page went quiet: a plain controller */
+    if (snd_in) { snd_in = 0; host_ms = fm1_ms; host_on = 1; }
+    if (host_on && fm1_ms - host_ms > LINK_MS) host_on = 0;
+    quiet = linked || host_on;                  /* an app that sends MIDI or sound (within LINK_MS) makes the sound itself: no piano over it */
     keys = fm1_in.notes & 0x7FFFFFFu;
     ch = keys ^ keys_sent;
     keys_sent = keys;
@@ -521,6 +527,7 @@ static void clock_poll(void)
     uint8_t st, d1, d2;
     int from;
     while ((from = midi_get(&st, &d1, &d2)) != 0) {
+        if (from == 1) { host_ms = fm1_ms; host_on = 1; }   /* an app is there (FM1.Pocket's MIDI mode sends FE for this) */
         if (linked) continue;                   /* (the page has no use for them: they are only drained) */
         if (from == 1 && (st & 0xE0u) == 0x80u) host_light(st & 15u, d1, (st & 0xF0u) == 0x90u ? d2 : 0u);   /* note on/off from USB: a light */
         else if (st >= 0xF2u && tp_msg(&tp, st, d1, d2, fm1_ms)) ui_dirty |= UI_CLOCK;

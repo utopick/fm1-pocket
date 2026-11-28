@@ -119,6 +119,15 @@ test("SCREEN: the unit's screen equals each frame; a dropped message is never sh
   assert.strictEqual(replies[4].ms, dropFrom + 3, "NEED KEY as soon as the message after the lost one comes");
 });
 
+test("an app that sends MIDI (not Tether's own messages) silences the piano, which is back 3 s after its last byte", () => {
+  run("piano-app", ["10 keys 0x80", "300 midi 0xFE 0 0", "600 keys 0", "1000 keys 0x80", "1500 keys 0", "3500 keys 0x80", "4000 keys 0", "4100 end"]);
+  const w = fs.readFileSync(path.join(OUT, "piano-app.wav")), s = new Int16Array(w.buffer, w.byteOffset + 44, (w.length - 44) >> 1);
+  const peak = (a, b) => { let m = 0; for (let i = a * 88.2; i < Math.min(b * 88.2, s.length); i += 2) m = Math.max(m, Math.abs(s[Math.floor(i / 2) * 2])); return m; };
+  assert.ok(peak(20, 290) > 3000, "C4 sounds before the app speaks: " + peak(20, 290));
+  assert.strictEqual(peak(320, 3200), 0, "then silent, the key at 1000 ms too");
+  assert.ok(s.length > 4000 * 88.2 && peak(3520, 4000) > 3000, "and back 3 s after the app's last byte: " + peak(3520, 4000));
+});
+
 test("without a page the keys play the piano; a page links and it goes quiet at once", () => {
   run("piano", ["10 keys 0x80", "600 keys 0", "1000 keys 0x80", "1500 keys 0", "2100 end"], { 700: [T.ping()] });
   const w = fs.readFileSync(path.join(OUT, "piano.wav")), s = new Int16Array(w.buffer, w.byteOffset + 44, (w.length - 44) >> 1);
