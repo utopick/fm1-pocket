@@ -90,13 +90,15 @@ final class AudioThread extends Thread {
         // Every frame in the buffer is a frame of delay between a key press and its sound, so start small
         // and double it each time the phone could not keep up (Android clamps it to what it allows). After 5 s
         // with no dropout it halves again: a heavy passage does not leave the keys slow for the rest of the session.
-        // It never halves back to a size that dropped out (floor), or a firmware with steady heavy work crackles every 5 s.
+        // It never halves back to a size that dropped out soon after a halving (floor), or a firmware with steady heavy work crackles
+        // every 5 s. A dropout at any other time (a stall while a firmware boots) sets no floor, or the keys stay slow all session.
         int size = track.setBufferSizeInFrames(2 * CHUNK), underruns = 0, floor = 2 * CHUNK;
         if (size <= 0) size = track.getBufferCapacityInFrames(); // refused: keep the whole buffer, as before
         bufferFrames = size;
         float[] buf = new float[CHUNK * 2];
         boolean playing = false, muted = false;
         long calm = System.nanoTime(); // since when no dropout (or the last halving)
+        long shrunk = 0; // when it last halved
         try {
             while (!stop) {
                 if (paused) {
@@ -116,10 +118,10 @@ final class AudioThread extends Thread {
                 if (u > underruns) {
                     underruns = u;
                     calm = now;
-                    floor = Math.max(floor, 2 * size);
+                    if (now - shrunk < 15_000_000_000L) floor = Math.max(floor, 2 * size);
                     if (size < track.getBufferCapacityInFrames()) bufferFrames = size = Math.max(size, track.setBufferSizeInFrames(size * 2));
                 } else if (size / 2 >= floor && now - calm > 5_000_000_000L) {
-                    calm = now;
+                    calm = shrunk = now;
                     int s = track.setBufferSizeInFrames(size / 2);
                     if (s > 0) bufferFrames = size = s;
                 }
