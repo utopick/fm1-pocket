@@ -1090,7 +1090,7 @@
       const vetPkg = (p) => (p && p.bytes instanceof Uint8Array && p.bytes.length > 16 && p.bytes.length <= MAX_PACKAGE ? { name: str(p.name, 80) || "firmware", version: str(p.version, 40), bytes: p.bytes } : null);
       const vetSave = (a) => (Array.isArray(a) ? a.filter((r) => Array.isArray(r) && Number.isInteger(r[0]) && r[0] >= 0 && r[0] % SECTOR === 0 && r[1] instanceof Uint8Array && r[1].length === SECTOR).slice(0, 8192) : []);
       // Tether, our own firmware (pocket/firmware), is built into the page: always on the list, first, and the one chosen at first
-      const TETHER = { id: "tether", name: "Tether", version: "1.0", author: "utopick", license: "GPL-3.0", about: "Our own firmware. It makes a real FM-1 the panel of this one, and without the app it is a USB MIDI keyboard. It makes no sound of its own.", package: "", repo: "", chip: "", own: true };
+      const TETHER = { id: "tether", name: "Tether", version: "1.1", author: "utopick", license: "GPL-3.0", about: "Our own firmware. It makes a real FM-1 the panel of this one, and without the app it is a USB MIDI keyboard that also plays a soft piano, so you can check the speaker. The piano goes quiet while the app is linked.", package: "", repo: "", chip: "", own: true };
       const withOwn = (list) => [TETHER, ...list.filter((f) => f.id !== TETHER.id)];
       // EXTRAS: the firmwares this page adds by hand (update-firmwares.py's EXTRA, such as SHRUB): neither live list has them, so
       // they are put back whenever a kept or fresh list replaces the built-in one
@@ -3529,7 +3529,7 @@
         "Updating the firmware list…": "Actualizando la lista de firmwares…",
         "There is no connection, so the list stays as it was": "No hay conexión, así que la lista se queda como estaba",
         "The list did not download, so it stays as it was": "La lista no se ha descargado, así que se queda como estaba",
-        "Our own firmware. It makes a real FM-1 the panel of this one, and without the app it is a USB MIDI keyboard. It makes no sound of its own.": "Nuestro propio firmware. Convierte un FM-1 real en el panel de este, y sin la app es un teclado MIDI USB. No suena por sí mismo.",
+        "Our own firmware. It makes a real FM-1 the panel of this one, and without the app it is a USB MIDI keyboard that also plays a soft piano, so you can check the speaker. The piano goes quiet while the app is linked.": "Nuestro propio firmware. Convierte un FM-1 real en el panel de este, y sin la app es un teclado MIDI USB que además toca un piano suave, para que puedas comprobar el altavoz. El piano calla mientras la app está conectada.",
         "The firmware the FM-1 runs": "El firmware que ejecuta el FM-1",
         "NAME · AUTHOR": "NOMBRE · AUTOR",
         "NEWER CHIP ONLY": "SOLO CHIP NUEVO",

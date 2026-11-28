@@ -63,6 +63,12 @@ pads. A note on channel 10 from 36 to 47 lights a pad, and a note on channel 1 l
 A velocity from 64 to 127 gives a bright light, 1 to 63 a dim one, and 0 or a note-off turns it off. If a program
 lights one key bright and the rest of a scale dim, the screen takes the bright key as the scale's root.
 
+### A piano to check the speaker
+
+While the app isn't linked, the FM-1's keys also play a soft piano on the unit itself, with OCT- and OCT+ moving it
+up and down and MASTER setting the level. It is there so you can hear that the speaker and the outputs work. As soon
+as the app links, the piano goes quiet and the sound is the app's, and it comes back when the app lets go.
+
 ### The FM-1 as a speaker
 
 Tether also makes the FM-1 a USB sound output. On a computer, choose it as the output in your sound settings (it may

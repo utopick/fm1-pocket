@@ -11,7 +11,8 @@
  *   USB audio out       with TETHER_UAC_OUT (the default) the unit is also a USB speaker (usb.c): the page may play its
  *                       sound into it, and the unit plays it (MASTER, its output). HELLO says so (CA bit 0, protocol 2)
  *
- * The page makes the sound. Integers only, no float, no 64-bit division (docs/RULES.md). */
+ * The page makes the sound. While no page is linked, the keys also play a soft piano of the unit's own (piano(), below), so
+ * its speaker can be checked; it goes quiet as soon as a page links. Integers only, no float, no 64-bit division (docs/RULES.md). */
 #include <stdint.h>
 static void panel(void);
 #define LCD_IDLE panel                          /* while the screen's DMA runs: the panel still goes out */
@@ -38,12 +39,15 @@ static void tether_sysex(const uint8_t *p, uint32_t n);
 #define PV 2u                                   /* HELLO's protocol version: 2 adds CA */
 #define CAPS (TETHER_UAC_OUT ? 1u : 0u)         /* CA bit 0: the unit is a USB speaker (usb.c may turn it off: no UAC) */
 
-#if TETHER_UAC_OUT && !defined(DINGHY_HOST)
+static void piano(int32_t *out, uint32_t n);
 static volatile uint32_t pk_l, pk_r;            /* the loudest sample since the screen last looked: the meter */
-static void app_audio(int32_t *out, uint32_t n)  /* what the page plays into the USB speaker */
+static void app_audio(int32_t *out, uint32_t n)  /* what the page plays into the USB speaker, and the piano */
 {
     uint32_t i, l = pk_l, r = pk_r, a;
+#if TETHER_UAC_OUT && !defined(DINGHY_HOST)
     uo_play(out, n);
+#endif
+    piano(out, n);
     for (i = 0; i < n; i++) {
         a = (uint32_t)(out[2u * i] < 0 ? -out[2u * i] : out[2u * i]); if (a > l) l = a;
         a = (uint32_t)(out[2u * i + 1u] < 0 ? -out[2u * i + 1u] : out[2u * i + 1u]); if (a > r) r = a;
@@ -51,10 +55,6 @@ static void app_audio(int32_t *out, uint32_t n)  /* what the page plays into the
     pk_l = l;
     pk_r = r;
 }
-#else
-static volatile uint32_t pk_l, pk_r;
-static void app_audio(int32_t *out, uint32_t n) { (void)out; (void)n; }   /* silent: the page's sound stays on the computer */
-#endif
 
 /* ---- SysEx out: F0 7D 46 50 54 01 cmd data sum F7 */
 static void reply(uint32_t cmd, const uint8_t *d, uint32_t n)
@@ -102,6 +102,108 @@ static char ctl_name[24] = "-", ctl_val[16];
 static int32_t ctl_v = -1;
 static uint32_t ctl_ms, ctl_id = 999u, ctl_named = 999u;   /* the control on screen, and the one an app named (it keeps that name) */
 static tp_t tp;
+
+/* ---- the piano: six voices of a sine and its 2nd and 3rd harmonics (which die away 4 times sooner), soft as an upright
+ * with the felt down. The main loop queues the keys (piano_ev, the one writer of pq_w), the audio ISR plays them (the one
+ * writer of pq_r and the voices). Envelopes move once per 32 frames and are drawn as a line between. While a page is
+ * linked it is silent and forgets what it held. Constants computed on a computer: */
+static const uint32_t PIANO_INC[12] = {815363807u, 863847862u, 915214929u, 969636441u, 1027294024u, 1088380105u,
+                                       1153098554u, 1221665363u, 1294309365u, 1371273005u, 1452813141u, 1539201906u};   /* C9..B9: f * 2^32 / 44100 */
+/* per 32 frames, Q31: exp(-32 / (44100 t)), t by note / 16: the body 5 s low .. 0.8 s high, the harmonics a quarter of it */
+static const uint32_t PIANO_K1[8] = {2147172018u, 2147137395u, 2147094117u, 2146996745u, 2146860433u, 2146618120u, 2146185487u, 2145536700u};
+static const uint32_t PIANO_K2[8] = {2146237398u, 2146098970u, 2145925948u, 2145536700u, 2144991871u, 2144023628u, 2142295709u, 2139706441u};
+#define PIANO_KR 2125337704u                    /* a key let go: the damper, t = 70 ms */
+#define PIANO_V 6u
+static int16_t sine[1024];
+static volatile uint16_t pq[32];
+static volatile uint32_t pq_w, pq_r;
+static struct { uint32_t ph, inc, e1, e2, k1, k2, age; int32_t g1, g2; uint8_t note, atk; } pv[PIANO_V];
+static uint32_t pv_age;
+
+static void sine_init(void)                     /* a rotation, Q30: cos and sin of 2 pi / 1024 */
+{
+    int64_t c = 1073741824, sn = 0, t;
+    uint32_t i;
+    for (i = 0; i < 1024u; i++) {
+        sine[i] = (int16_t)((sn * 32767) >> 30);
+        t = (c * 1073721611 - sn * 6588356) >> 30;
+        sn = (sn * 1073721611 + c * 6588356) >> 30;
+        c = t;
+    }
+}
+static void piano_ev(uint32_t note, uint32_t vel)   /* main loop: vel 0 lets the note go */
+{
+    uint32_t w = pq_w;
+    if (linked || w - pq_r >= 32u) return;
+    pq[w & 31u] = (uint16_t)(note | vel << 7);
+    pq_w = w + 1u;
+}
+static void piano_take(void)
+{
+    uint32_t r = pq_r, e, note, vel, v, best;
+    for (; r != pq_w; r++) {
+        e = pq[r & 31u];
+        note = e & 127u;
+        vel = e >> 7;
+        if (!vel) {
+            for (v = 0; v < PIANO_V; v++)
+                if (pv[v].note == note && pv[v].k1 != PIANO_KR) pv[v].k1 = pv[v].k2 = PIANO_KR;
+            continue;
+        }
+        best = PIANO_V;                         /* the same note again, else a free voice, else the oldest */
+        for (v = 0; v < PIANO_V && best == PIANO_V; v++) if (pv[v].note == note) best = v;
+        for (v = 0; v < PIANO_V && best == PIANO_V; v++) if (!pv[v].e1 && !pv[v].g1) best = v;
+        if (best == PIANO_V) for (best = 0, v = 1; v < PIANO_V; v++) if (pv[v].age < pv[best].age) best = v;
+        v = best;
+        if (pv[v].note != note) pv[v].ph = 0, pv[v].g1 = pv[v].g2 = 0;
+        pv[v].inc = PIANO_INC[note % 12u] >> (10u - note / 12u);
+        pv[v].e1 = pv[v].e2 = vel * 8454660u;   /* Q30: vel / 127 */
+        pv[v].k1 = PIANO_K1[note >> 4];
+        pv[v].k2 = PIANO_K2[note >> 4];
+        pv[v].note = (uint8_t)note;
+        pv[v].atk = 0;
+        pv[v].age = ++pv_age;
+    }
+    pq_r = r;
+}
+static void piano(int32_t *out, uint32_t n)
+{
+    uint32_t v, b, i, ph;
+    if (linked) {                               /* the page plays: forget everything */
+        for (v = 0; v < PIANO_V; v++) pv[v].e1 = pv[v].e2 = 0, pv[v].note = 255u, pv[v].g1 = pv[v].g2 = 0;
+        pq_r = pq_w;
+        return;
+    }
+    piano_take();
+    for (v = 0; v < PIANO_V; v++) {
+        if (!pv[v].e1 && !pv[v].g1) continue;
+        for (b = 0; b + 32u <= n; b += 32u) {
+            int32_t t1, t2, d1, d2, g1 = pv[v].g1, g2 = pv[v].g2;
+            if (pv[v].atk < 4u) pv[v].atk++;    /* the hammer: 4 blocks, 3 ms */
+            pv[v].e1 = (uint32_t)(((uint64_t)pv[v].e1 * pv[v].k1) >> 31);
+            pv[v].e2 = (uint32_t)(((uint64_t)pv[v].e2 * pv[v].k2) >> 31);
+            if (pv[v].e1 < 65536u) pv[v].e1 = pv[v].e2 = 0, pv[v].note = 255u;   /* under -84 dB: the voice is free */
+            t1 = (int32_t)((pv[v].e1 >> 15) * pv[v].atk >> 2);   /* Q15 */
+            t2 = (int32_t)((pv[v].e2 >> 15) * pv[v].atk >> 2);
+            d1 = (t1 - g1) >> 5;
+            d2 = (t2 - g2) >> 5;
+            ph = pv[v].ph;
+            for (i = 0; i < 32u; i++) {
+                int32_t smp = (sine[ph >> 22] * g1 + ((sine[(ph * 2u) >> 22] * g2) >> 15) * 13107
+                               + ((sine[(ph * 3u) >> 22] * g2) >> 15) * 4915) >> 15;   /* 1, 0.4, 0.15 */
+                smp = (smp * 11000) >> 15;      /* a chord of three at full scale; more clips, which the platform clamps */
+                out[2u * (b + i)] += smp;
+                out[2u * (b + i) + 1u] += smp;
+                ph += pv[v].inc;
+                g1 += d1;
+                g2 += d2;
+            }
+            pv[v].ph = ph;
+            pv[v].g1 = t1;
+            pv[v].g2 = t2;
+        }
+    }
+}
 #if BOARD_SMK37
 static const char *const ENC_NAME[NENC] = {"SELECT", "ALGORITHM", "PRESETS", "K1", "K2", "K3", "K4"};
 #else
@@ -234,9 +336,11 @@ static void panel(void)
                 int32_t n = (int32_t)(KEY0 + k) + (linked ? 0 : 12 * oct);
                 knote[k] = (uint8_t)(n < 0 ? 0 : n > 127 ? 127 : n);
                 midi_send(0x90u, knote[k], vel);
+                piano_ev(knote[k], vel);
                 if (!linked) { last_set(200u, 0, knote[k], (int32_t)vel, "KEY"); led_upd(14u + k); }
             } else {
                 midi_send(0x80u, knote[k], 0);
+                piano_ev(knote[k], 0);
                 if (!linked) led_upd(14u + k);
             }
         }
@@ -585,6 +689,11 @@ static void tether_sysex(const uint8_t *p, uint32_t n)   /* the bytes between F0
 static void app_main(void)
 {
     lcd_fill(0, 0, 240, 240, C_BLACK);
+    {
+        uint32_t v;
+        for (v = 0; v < PIANO_V; v++) pv[v].note = 255u;
+    }
+    sine_init();
     idle_ok = 1;
     for (;;) {
         platform_poll();                        /* (our SysEx is handled in there) */

@@ -118,3 +118,12 @@ test("SCREEN: the unit's screen equals each frame; a dropped message is never sh
   assert.deepStrictEqual(replies.map((r) => r.type), ["ack", "ack", "ack", "ack", "needkey", "ack", "ack"]);
   assert.strictEqual(replies[4].ms, dropFrom + 3, "NEED KEY as soon as the message after the lost one comes");
 });
+
+test("without a page the keys play the piano; a page links and it goes quiet at once", () => {
+  run("piano", ["10 keys 0x80", "600 keys 0", "1000 keys 0x80", "1500 keys 0", "2100 end"], { 700: [T.ping()] });
+  const w = fs.readFileSync(path.join(OUT, "piano.wav")), s = new Int16Array(w.buffer, w.byteOffset + 44, (w.length - 44) >> 1);
+  const peak = (a, b) => { let m = 0; for (let i = a * 88.2; i < Math.min(b * 88.2, s.length); i += 2) m = Math.max(m, Math.abs(s[Math.floor(i / 2) * 2])); return m; };
+  assert.ok(peak(20, 600) > 3000, "C4 sounds: " + peak(20, 600));
+  assert.ok(peak(600, 690) < peak(20, 600), "and is damped when let go");
+  assert.ok(s.length > 2000 * 88.2 && peak(710, 2000) === 0, "linked: silent, the key at 1000 ms too");
+});
