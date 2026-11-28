@@ -2859,7 +2859,7 @@
         const hello = await new Promise((ok) => ((tether.waitHello = ok), REAL.fw.out.send(Tether.hello()), setTimeout(() => ok(null), 700)));
         tether.waitHello = null;
         if (hello) return (REAL.sync = false), $("#realSync").onclick();
-        sure("This FM-1 is not running Tether. Tether makes the real FM-1 the panel of this one: its keys, buttons and knobs play here, and this screen shows on the unit. Install it?", (pick) => pick === 0 && realNotice("INSTALL TETHER", "1. Switch the unit off.\n2. Hold PLAY while you switch it on, and choose MIDI mode.\n3. Press TETHER here again: it installs Tether, after its checks.\n\nThe checks need a backup of this unit with the protector in it (OPTIONS, REAL FM-1).", true), ["INSTALL TETHER", "NOT NOW"]);
+        sure("This FM-1 is not running Tether. Tether makes the real FM-1 the panel of this one: its keys, buttons and knobs play here, and this screen shows on the unit. Install it?", (pick) => pick === 0 && realNotice("INSTALL TETHER", "1. Switch the unit off.\n2. Hold PLAY while you switch it on, and choose MIDI mode.\n3. Press TETHER here again: it installs Tether, after its checks. If this browser has no backup of the unit yet, it offers to make one first.", true), ["INSTALL TETHER", "NOT NOW"]);
       }
       $("#railUsb").onclick = () => railUsb();
       $("#railMidi").onclick = () => railMidi();
@@ -3104,19 +3104,24 @@
         saveFile(r.last.bytes, "fm1-backup-" + uid + "-" + r.last.date.slice(0, 10) + ".bin");
         toast("Backup file saved", 3000);
       };
+      // the install needs a backup of this unit: offered right here, and in the protector's MIDI mode the install goes on when it is DONE
+      const backupFirst = (f, why) =>
+        sure(why + " Back it up now? In the protector's MIDI mode it takes about a minute, and then the install goes on.", (pick) => {
+          if (pick !== 0) return;
+          if (!REAL.info?.mboot) return $("#realBackup").onclick(); // (the firmware is running: the helper's way, with its own question)
+          realRun("Backup", backupNow).then(() => $("#job").className === "ok" && REAL.saved?.uid === REAL.info?.uid && (($("#job").hidden = true), realInstall(f)));
+        }, ["BACK IT UP NOW", "NOT NOW"]);
       const realInstall = (f) => {
         if (!f) return toast("Choose a firmware in FIRMWARE first");
         const i = REAL.info, have = [REAL.saved, REAL.stored].filter((r) => r && (!i?.uid || r.uid === i.uid));
-        if (!have.length) {
-          return realNotice("INSTALL LOCKED", "Back this unit up first (BACKUP). A custom firmware is only offered when a backup of the unit shows the protector in it. In the protector's MIDI mode BACKUP reads straight from the unit.");
-        }
+        if (!have.length) return backupFirst(f, "This browser has no backup of this unit yet, and a custom firmware is only installed when a backup shows the protector in it.");
         if (!have.some((r) => r.protector?.installed)) {
           return realNotice("NO PROTECTOR, NO CUSTOM FIRMWARE", "The backup of this unit does not show the protector. Install it first (PROTECTOR, or M-Flasher on the newer flash chip), then BACKUP again.");
         }
         if (f.id === "backup") return realNotice("NOT HERE", "This page can't put a backup back, so use M-Flasher for that.");
         if (!i?.mboot || i.kind !== "bootloader") return realNotice("PUT THE UNIT IN MIDI MODE", "The protector is in the unit, but it is not in its MIDI mode now.\n\n1. Switch the unit off.\n2. Hold PLAY while switching it on.\n3. Choose MIDI mode on its screen.\n4. Press CONNECT here, then INSTALL again.");
         const ok = realVerified();
-        if (!ok) return realNotice("BACK THE UNIT UP AGAIN", "The backup shows another protector than the one running now (" + i.version + "). BACKUP once more so the page can check this one.");
+        if (!ok) return backupFirst(f, "The backup shows another protector than the one running now (" + i.version + "), so the page needs a new one to check this one.");
         realSure("Install " + f.name + " on the real FM-1? Its present firmware is replaced (and its saved patches with it, unless you restore your backup)." + (ok.jedec === 0xb36014 ? " This unit has the newer flash chip, which has had little testing." : "") + " The unit checks the package before it erases anything and only writes the firmware area, never the boot area.", () =>
           realRun("Install", async () => {
             const pkg = RealFM1.unweave(await packageOf(f)), { identity, image } = pkg;
@@ -3550,7 +3555,9 @@
         "Playing together: what you play goes to both, and the real FM-1's notes and clock come here": "Tocando juntos: lo que tocas va a los dos, y las notas y el reloj del FM-1 real llegan aquí",
         "Tether is off": "Tether está apagado",
         "This FM-1 is not running Tether. Tether makes the real FM-1 the panel of this one: its keys, buttons and knobs play here, and this screen shows on the unit. Install it?": "Este FM-1 no tiene Tether. Tether convierte el FM-1 real en el panel de este: sus teclas, botones y mandos tocan aquí, y esta pantalla se ve en la unidad. ¿Instalarlo?",
-        "1. Switch the unit off.\n2. Hold PLAY while you switch it on, and choose MIDI mode.\n3. Press TETHER here again: it installs Tether, after its checks.\n\nThe checks need a backup of this unit with the protector in it (OPTIONS, REAL FM-1).": "1. Apaga la unidad.\n2. Mantén PLAY mientras la enciendes y elige el modo MIDI.\n3. Pulsa TETHER aquí otra vez: instala Tether, después de sus comprobaciones.\n\nLas comprobaciones necesitan una copia de esta unidad con el protector (OPCIONES, FM-1 REAL).",
+        "1. Switch the unit off.\n2. Hold PLAY while you switch it on, and choose MIDI mode.\n3. Press TETHER here again: it installs Tether, after its checks. If this browser has no backup of the unit yet, it offers to make one first.": "1. Apaga la unidad.\n2. Mantén PLAY mientras la enciendes y elige el modo MIDI.\n3. Pulsa TETHER aquí otra vez: instala Tether, después de sus comprobaciones. Si este navegador aún no tiene una copia de la unidad, primero ofrece hacerla.",
+        "BACK IT UP NOW": "HACER LA COPIA",
+        "This browser has no backup of this unit yet, and a custom firmware is only installed when a backup shows the protector in it. Back it up now? In the protector's MIDI mode it takes about a minute, and then the install goes on.": "Este navegador aún no tiene una copia de esta unidad, y un firmware propio solo se instala cuando una copia muestra el protector. ¿Hacer la copia ahora? En el modo MIDI del protector tarda alrededor de un minuto, y después sigue la instalación.",
         "FAST BUILD": "VERSIÓN RÁPIDA",
         DOWNLOADED: "DESCARGADOS",
         "No firmware matches": "Ningún firmware coincide",
@@ -3863,15 +3870,12 @@
         "This browser has no backup of a connected unit yet, so press BACKUP first": "Este navegador aún no tiene ninguna copia de un aparato conectado, así que pulsa COPIA antes",
         "Backup file saved": "Archivo de la copia guardado",
         "Choose a firmware in FIRMWARE first": "Elige antes un firmware en FIRMWARE",
-        "INSTALL LOCKED": "INSTALAR, BLOQUEADO",
-        "Back this unit up first (BACKUP). A custom firmware is only offered when a backup of the unit shows the protector in it. In the protector's MIDI mode BACKUP reads straight from the unit.": "Haz antes una copia de este aparato (COPIA). Solo se ofrece un firmware propio cuando una copia del aparato muestra el protector dentro. En el modo MIDI del protector, COPIA lee directamente del aparato.",
         "NO PROTECTOR, NO CUSTOM FIRMWARE": "SIN PROTECTOR NO HAY FIRMWARE PROPIO",
         "The backup of this unit does not show the protector. Install it first (PROTECTOR, or M-Flasher on the newer flash chip), then BACKUP again.": "La copia de este aparato no muestra el protector. Instálalo antes (PROTECTOR, o M-Flasher en el chip de flash nuevo) y luego haz COPIA otra vez.",
         "NOT HERE": "AQUÍ NO",
         "This page can't put a backup back, so use M-Flasher for that.": "Esta página no puede restaurar una copia, así que usa M-Flasher para eso.",
         "PUT THE UNIT IN MIDI MODE": "PON EL APARATO EN MODO MIDI",
         "The protector is in the unit, but it is not in its MIDI mode now.\n\n1. Switch the unit off.\n2. Hold PLAY while switching it on.\n3. Choose MIDI mode on its screen.\n4. Press CONNECT here, then INSTALL again.": "El protector está en el aparato, pero ahora no está en su modo MIDI.\n\n1. Apaga el aparato.\n2. Mantén PLAY al encenderlo.\n3. Elige el modo MIDI en su pantalla.\n4. Pulsa CONECTAR aquí y luego INSTALAR otra vez.",
-        "BACK THE UNIT UP AGAIN": "HAZ OTRA COPIA DEL APARATO",
         "Checking the package against this unit's chip key…": "Comprobando el paquete con la clave de chip de este aparato…",
         "HOW IT GOES": "CÓMO SE HACE",
         "BEFORE ANYTHING IS WRITTEN": "ANTES DE ESCRIBIR NADA",
@@ -3986,7 +3990,7 @@
         [/^(\d+) of (\d+) sectors hold data$/, "$1 de $2 sectores con datos"],
         [/^from the backup of (.+)$/, "de la copia del $1"],
         [/^The protector is already in this unit \((.+)\)\.$/, "El protector ya está en este aparato ($1)."],
-        [/^The backup shows another protector than the one running now \((.+)\)\. BACKUP once more so the page can check this one\.$/, "La copia muestra otro protector que el que corre ahora ($1). Haz COPIA una vez más para que la página compruebe este."],
+        [/^The backup shows another protector than the one running now \((.+)\), so the page needs a new one to check this one\. Back it up now\? In the protector's MIDI mode it takes about a minute, and then the install goes on\.$/, "La copia muestra otro protector que el que corre ahora ($1), así que la página necesita una nueva para comprobar este. ¿Hacer la copia ahora? En el modo MIDI del protector tarda alrededor de un minuto, y después sigue la instalación."],
         [/^Install (.+) on the real FM-1\? Its present firmware is replaced \(and its saved patches with it, unless you restore your backup\)\.( This unit has the newer flash chip, which has had little testing\.)? The unit checks the package before it erases anything and only writes the firmware area, never the boot area\.$/, (m, a, b) => "¿Instalar " + a + " en el FM-1 real? Su firmware actual se sustituye (y sus sonidos guardados con él, salvo que restaures tu copia)." + (b ? " Este aparato tiene el chip de flash nuevo, poco probado." : "") + " El aparato comprueba el paquete antes de borrar nada y solo escribe el área del firmware, nunca el área de arranque."],
         [/^this package says it is for (.+)$/, "este paquete dice que es para $1"],
         [/^(.+)\. Look at the unit's screen: it says why it refused or stopped \(a package for another chip key, a damaged one, a flash error\)\. Nothing is erased before the unit has checked the whole package\.$/, (m, a) => tr(a) + ". Mira la pantalla del aparato: dice por qué lo rechazó o se paró (un paquete para otra clave de chip, uno dañado, un error de flash). No se borra nada antes de que el aparato haya comprobado el paquete entero."],
