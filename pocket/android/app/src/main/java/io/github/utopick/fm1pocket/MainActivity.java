@@ -54,6 +54,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void fx(boolean on) { AudioThread.tap = on; }
         /** The page has something to say or ask (a lower clock, an error): show it over the native play screen. */
         @JavascriptInterface public void page() { runOnUiThread(() -> showFace(false)); }
+        /** The page's EXIT: the app closes and leaves the recent apps. */
+        @JavascriptInterface public void exit() { runOnUiThread(MainActivity.this::finishAndRemoveTask); }
     }
 
     private static byte[] decode(String b64) { return b64 == null || b64.isEmpty() ? null : Base64.decode(b64, Base64.DEFAULT); }

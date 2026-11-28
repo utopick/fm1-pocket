@@ -697,6 +697,7 @@
   </head>
   <body data-view="complete">
     <div id="rail">
+      <button id="railExit" hidden title="Close the app (it runs full screen, with no window buttons)">EXIT</button>
       <button id="logo" title="Open the menu, with the firmware, look, options and about pages" aria-label="Menu">FM1<b>.</b><i>OPTIONS</i></button>
       <button id="power" title="Turn the FM-1 on with the chosen firmware, or turn it off" aria-label="Power" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.6 6.6a7.6 7.6 0 1 0 10.8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg></button>
       <button id="flip" title="Switch between three views: the whole FM-1, the keys with the upper part shrunk above them, or only the upper part (knobs, screen and buttons) on the full screen">KEYS</button>
@@ -10980,7 +10981,8 @@ onmessage = ({ data: d }) => {   // once, from the page: its port for the workle
         const i = REAL.info, have = [REAL.saved, REAL.stored].filter((r) => r && (!i?.uid || r.uid === i.uid));
         if (!have.length) return backupFirst(f, "This browser has no backup of this unit yet, and a custom firmware is only installed when a backup shows the protector in it.");
         if (!have.some((r) => r.protector?.installed)) {
-          return realNotice("NO PROTECTOR, NO CUSTOM FIRMWARE", "The backup of this unit does not show the protector. Install it first (PROTECTOR, or M-Flasher on the newer flash chip), then BACKUP again.");
+          if (!REAL.fw || REAL.saved?.jedec === 0xb36014) return realNotice("NO PROTECTOR, NO CUSTOM FIRMWARE", "The backup of this unit does not show the protector. Install it first (PROTECTOR, or M-Flasher on the newer flash chip), then BACKUP again.");
+          return sure("The backup of this unit does not show the protector, and a custom firmware is only installed with it in the unit. Install the protector now? It asks before it writes anything.", (pick) => pick === 0 && $("#realProt").onclick(), ["INSTALL THE PROTECTOR", "NOT NOW"]); // (its own checks and question)
         }
         if (f.id === "backup") return realNotice("NOT HERE", "This page can't put a backup back, so use M-Flasher for that.");
         if (!i?.mboot || i.kind !== "bootloader") return realNotice("PUT THE UNIT IN MIDI MODE", "The protector is in the unit, but it is not in its MIDI mode now.\n\n1. Switch the unit off.\n2. Hold PLAY while switching it on.\n3. Choose MIDI mode on its screen.\n4. Press CONNECT here, then INSTALL again.");
@@ -11014,10 +11016,11 @@ onmessage = ({ data: d }) => {   // once, from the page: its port for the workle
       // ======================================================================
       const PWA = { ev: window.pocketInstall || null, done: false };
       // EXIT: an app that runs full screen has no window buttons. window.close() ends an installed app where the browser allows it; else leave full screen and say how
-      const exitShow = () => ($("#appExit").hidden = !(matchMedia("(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)").matches || navigator.standalone === true || document.fullscreenElement));
+      const exitShow = () => { const no = !(window.FM1Native?.exit || matchMedia("(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)").matches || navigator.standalone === true || document.fullscreenElement); $("#appExit").hidden = $("#railExit").hidden = no; };
       document.addEventListener("fullscreenchange", exitShow);
       exitShow();
-      $("#appExit").onclick = () => {
+      $("#appExit").onclick = $("#railExit").onclick = () => {
+        if (window.FM1Native?.exit) return window.FM1Native.exit(); // the Android app: the activity ends (and its sound with it)
         window.close();
         setTimeout(() => {
           document.fullscreenElement && document.exitFullscreen().catch(() => {});
@@ -11735,6 +11738,8 @@ onmessage = ({ data: d }) => {   // once, from the page: its port for the workle
         "Backup file saved": "Archivo de la copia guardado",
         "Choose a firmware in FIRMWARE first": "Elige antes un firmware en FIRMWARE",
         "NO PROTECTOR, NO CUSTOM FIRMWARE": "SIN PROTECTOR NO HAY FIRMWARE PROPIO",
+        "The backup of this unit does not show the protector, and a custom firmware is only installed with it in the unit. Install the protector now? It asks before it writes anything.": "La copia de este aparato no muestra el protector, y un firmware propio solo se instala con él dentro. ¿Instalar el protector ahora? Pregunta antes de escribir nada.",
+        "INSTALL THE PROTECTOR": "INSTALAR EL PROTECTOR",
         "The backup of this unit does not show the protector. Install it first (PROTECTOR, or M-Flasher on the newer flash chip), then BACKUP again.": "La copia de este aparato no muestra el protector. Instálalo antes (PROTECTOR, o M-Flasher en el chip de flash nuevo) y luego haz COPIA otra vez.",
         "NOT HERE": "AQUÍ NO",
         "This page can't put a backup back, so use M-Flasher for that.": "Esta página no puede restaurar una copia, así que usa M-Flasher para eso.",
