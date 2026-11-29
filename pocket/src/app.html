@@ -141,6 +141,7 @@
       .scr[data-fx="crt"]::after { background: radial-gradient(ellipse at center, transparent 55%, #000c 100%), repeating-linear-gradient(0deg, transparent 0 2px, #00000066 2px 3px), repeating-linear-gradient(90deg, #ff000012 0 1px, #00ff0012 1px 2px, #0000ff12 2px 3px); box-shadow: inset 0 0 calc(30 * var(--u)) #000; }
       .knobs { display: grid; justify-items: center; }
       #L .knobs { --d: calc(88 * var(--u)); grid-template-columns: repeat(2, auto); gap: calc(40 * var(--u)) calc(52 * var(--u)); }
+      #R { padding-inline: calc(32 * var(--u)); } /* (the right group keeps a margin from the screen and the edge, as the left one does; where the room is short its knobs and buttons shrink) */
       #R .knobs { --d: calc(88 * var(--u)); width: min(100%, calc(424 * var(--u))); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(24 * var(--u)); } /* (bigger than the unit's 72, a finger turns them, but no wider than the right half) */
       #R .kn { width: min(var(--d), 100%); }
       .kn { display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--u)); width: var(--d); cursor: ns-resize; }
@@ -237,6 +238,8 @@
       #car .ct { display: flex; flex-direction: column; gap: 2px; min-height: 0; }
       #car .ct b { font-size: 15px; }
       #car .ct span { opacity: 0.7; font-size: 11px; }
+      #car .carMan { display: none; align-self: center; margin-top: 4px; min-width: 50%; height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid rgb(255 255 255 / 0.28); background: rgb(255 255 255 / 0.12); color: #eee; }
+      #car .cc.on .carMan { display: block; } /* (only the middle card's: a tap on a side card brings it to the middle) */
       #car .ct small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; opacity: 0.85; }
       #carHint { position: absolute; left: 130px; right: 130px; bottom: 14px; margin: 0; text-align: center; font-size: 11px; opacity: 0.6; pointer-events: none; }
       #car:has(#carQ:not([hidden])) #carHint { display: none; } /* (the search field takes its room) */
@@ -704,14 +707,13 @@
   </head>
   <body data-view="complete">
     <div id="rail">
-      <button id="railExit" hidden title="Close the app (it runs full screen, with no window buttons)">EXIT</button>
       <button id="logo" title="Open the menu, with the firmware, look, options and about pages" aria-label="Menu">FM1<b>.</b><i>OPTIONS</i></button>
       <button id="power" title="Turn the FM-1 on with the chosen firmware, or turn it off" aria-label="Power" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.6 6.6a7.6 7.6 0 1 0 10.8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg></button>
       <button id="flip" title="Switch between three views: the whole FM-1, the keys with the upper part shrunk above them, or only the upper part (knobs, screen and buttons) on the full screen">KEYS</button>
       <button id="railUsb" title="Link the real FM-1 on USB, or unlink it. The light is green while a unit is linked" aria-label="USB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h17M19.5 12l-3-2.2v4.4zM7 12l3.2-4.6h3.3M10.5 12l3 4.6h2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><circle cx="3" cy="12" r="1.9" fill="currentColor" /><rect x="13.3" y="5.9" width="2.9" height="2.9" fill="currentColor" /><circle cx="17" cy="16.6" r="1.5" fill="currentColor" /></svg></button>
       <button id="railMidi" title="Play together with the real FM-1: what you play goes to both, and its notes and clock come here" aria-pressed="false">MIDI</button>
       <button id="railTether" title="Make the real FM-1 the panel of this one with the Tether firmware, or install Tether on it. The light is green while it is">TETHER</button>
-      <button id="helpFw" title="Open the manual of the running firmware, taken from its own repository, or this app's manual" aria-label="Manual">?</button>
+      <button id="railExit" title="Close the app (it runs full screen, with no window buttons)">EXIT</button>
       <button id="railScreen" hidden title="With Tether, show this screen on the real FM-1, or use the FM-1 only as a controller, which makes the link lighter"></button>
       <button id="railSound" hidden title="With Tether, play this page's sound on the real FM-1's own output, or here"></button>
       <div class="grow"><span id="status" role="status"></span></div>
@@ -2082,7 +2084,10 @@
         if (!carHave(f)) pic.append(el("div", "rib", "NOT DOWNLOADED"));
         if (fast && f.rfm1) pic.append(el("div", "rib fast", "FAST BUILD"));
         t.append(el("b", "", f.name + (f.version ? " " + f.version : "")), el("span", "", f === backup ? "your FM-1" : f === local ? "your file" : (f.author || "?") + (f.license ? " · " + f.license : "")), notr(el("small", "", (f.about || "").replace(/\*\*/g, "")), f !== backup && f !== local));
-        c.append(pic, t);
+        const man = el("button", "carMan", "MANUAL");
+        man.title = T("Read this firmware's manual", "Lee el manual de este firmware");
+        man.onclick = () => carManual(f);
+        c.append(pic, t, man);
         c.dataset.k = k;
         c.style.left = k * car.step - car.w / 2 + "px";
         return c;
@@ -2133,7 +2138,7 @@
         car.shot = node ? $("#lcd").toDataURL("image/png") : "";
         ($("#carQ").value = ""), ($("#carQ").hidden = true);
         $("#car").hidden = false;
-        car.w = Math.round(Math.min($("#car").offsetHeight - 150, $("#car").offsetWidth * 0.6, 380));
+        car.w = Math.round(Math.min($("#car").offsetHeight - 200, $("#car").offsetWidth * 0.6, 380));
         car.step = car.w + 14;
         $("#car").style.setProperty("--cw", car.w + "px");
         carFilter();
@@ -2174,7 +2179,7 @@
       };
       $("#carQ").oninput = () => carFilter();
       $("#car").addEventListener("pointerdown", (e) => {
-        if (e.target.closest("#carUi")) return; // its buttons and the search field take their own taps
+        if (e.target.closest("#carUi, .cc.on .carMan")) return; // its buttons, the search field and the middle card's MANUAL take their own taps
         car.p = { id: e.pointerId, x: bodyX(e), y: upY(e), axis: "" };
         $("#car").setPointerCapture(e.pointerId);
       });
@@ -2208,7 +2213,8 @@
       $("#car").addEventListener("pointerup", carUp);
       $("#car").addEventListener("pointercancel", carUp);
       $("#find").onclick = (e) => e.target === $("#find") && findShow(false);
-      $("#helpFw").onclick = () => (current() && current().repo ? showManual(current()) : ((manPart = "fm"), menuShow(true), menuTab("man"), manual()));
+      // a card's MANUAL: the firmware's own manual from its repository, or this app's manual for one without (your FM-1's backup, your file)
+      const carManual = (f) => (carClose(false), f.repo ? showManual(f) : ((manPart = "fm"), menuShow(true), menuTab("man"), manual()));
       $("#sureNo").onclick = () => { const back = sureCancel; sureClose(); back ? back() : toast("Cancelled"); };
       $("#forget").onclick = () =>
         sure("Delete every downloaded firmware and your opened file from this device? Their saves stay, and so does the backup of your FM-1. They can be downloaded again when online.", async () => {
@@ -3180,7 +3186,7 @@
       // ======================================================================
       const PWA = { ev: window.pocketInstall || null, done: false };
       // EXIT: an app that runs full screen has no window buttons. window.close() ends an installed app where the browser allows it; else leave full screen and say how
-      const exitShow = () => { const no = !(window.FM1Native?.exit || matchMedia("(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)").matches || navigator.standalone === true || document.fullscreenElement); $("#appExit").hidden = $("#railExit").hidden = no; };
+      const exitShow = () => { const no = !(window.FM1Native?.exit || matchMedia("(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)").matches || navigator.standalone === true || document.fullscreenElement); $("#appExit").hidden = no; }; // (the rail's EXIT is always there: where the browser won't close the page, its toast says how)
       document.addEventListener("fullscreenchange", exitShow);
       exitShow();
       $("#appExit").onclick = $("#railExit").onclick = () => {
@@ -3321,7 +3327,7 @@
           "A phone is always played sideways, so if you hold it upright the FM-1 is drawn turned and you just need to turn the phone.",
           "## The menu (the FM1. button)",
           "**FIRMWARE** has a card for each firmware. **USE** runs it, and **DOWNLOAD** keeps it on this device so it runs with no connection (it is then marked ●). **OPEN FIRMWARE FILE** runs your own .fwsc file, and **LOAD DX7 BANK** puts a DX7 bank of 32 voices (.syx) into M-VAVE's own firmware. The list updates itself when the app opens with a connection, and **UPDATE FIRMWARES** does it again at once, which helps when a download fails because its link has changed. **Tether**, our own firmware, is built into the app and comes first. It makes no sound of its own, because it is the firmware that makes a real FM-1 the panel of this one.",
-          "**Press the screen** for a carousel of every firmware. Slide left and right to go through them. Swipe a card **down**, or tap it, to run it here, and swipe it **up** to install it on your real FM-1, which asks you first. A tap outside, or on the firmware that is already running, closes it. A ribbon says when a firmware is not downloaded yet, and another when it has a fast build. The cards go round with no end. **ALL**, at the lower left, switches to only the firmwares downloaded to this device and back, and the magnifier at the lower right searches by name, author or description. On a keyboard the left and right arrows go round fast, Enter runs the middle one and Escape closes.",
+          "**Press the screen** for a carousel of every firmware. Slide left and right to go through them. Swipe a card **down**, or tap it, to run it here, and swipe it **up** to install it on your real FM-1, which asks you first. A tap outside, or on the firmware that is already running, closes it. A ribbon says when a firmware is not downloaded yet, and another when it has a fast build. The cards go round with no end. **MANUAL**, under the middle card, opens that firmware's manual. **ALL**, at the lower left, switches to only the firmwares downloaded to this device and back, and the magnifier at the lower right searches by name, author or description. On a keyboard the left and right arrows go round fast, Enter runs the middle one and Escape closes.",
           "If this device cannot keep up and the sound breaks up, the app offers to restart the firmware at a lower clock. **CPU CLOCK**, in OPTIONS, lets you choose it yourself: the real FM-1 runs at 240 MHz and the app starts at 100 (the Android app at 240), so lower it if the sound breaks up and raise it if this device has power to spare. Your choice is kept on this device.",
           "Over a hundred firmwares also have a fast build, and their cards say **FAST**. A fast build is the firmware's own code made to run on a computer, built by Quixotic7 for RemoteFM1, so the app runs it directly instead of emulating the FM-1's chip, and it plays smoothly even on a slow phone. It can behave a little differently from the real FM-1, and it may be an older or newer version than the package, because it is built separately. It keeps its own saves, apart from the emulator's. **FAST BUILDS**, in OPTIONS, turns them off so that every firmware runs on the emulator, and if a fast build fails to start the app uses the emulator by itself.",
           "**ERASE**, on a card, forgets what that firmware saved, and **CLEAR DATA** deletes the downloaded firmwares. Both ask you to slide to confirm. What a firmware saves (patches, songs, settings) is kept on this device, separately for each exact version of it.",
@@ -3334,7 +3340,7 @@
           "**PROTECTOR** installs m-bootloader (MIT, by jvitkauskas) in the boot area. It gives the unit a checked start, a recovery menu (hold PLAY at power-on) and a MIDI mode that reinstalls firmware over USB. Because it writes the boot area, do it with the unit on a steady USB port. On the newer flash chip, use M-Flasher instead.",
           "**INSTALL ON MY FM-1** appears on each firmware card only when the unit is in the protector's MIDI mode and a backup of it shows the protector, so there is no custom firmware without the protector. The unit checks the package before it erases anything. To go back, use M-Flasher with your backup.",
           "## Firmwares",
-          "Type in the box at the top of FIRMWARE to search by name, author or text. **MANUAL** on a card shows the README of the firmware's repository, and keeps it on this device once read. The **?** button in the left column opens the manual of the running firmware.",
+          "Type in the box at the top of FIRMWARE to search by name, author or text. **MANUAL** on a card shows the README of the firmware's repository, and keeps it on this device once read. In the carousel (press the screen) the middle card has its own **MANUAL** button too.",
           "## PEDALS and LIVE FX (this app only)",
           "The two tabs on the right edge of the FM-1, **PEDALS** and **LIVE FX**, are not part of the FM-1: they are an expansion this app adds, so the sound of any firmware can go through pedals and effects before it reaches the speakers. Tap a tab, or swipe left from the edge; swipe right (or tap **FM-1**) to come back.",
           "**PEDALS** has the units of PLAY.Pocket's pedal board: pedals, amps and cabs, drawn as they are in PLAY. Tap a unit in the list to choose it and tap it again, or **ON**, or the footswitch on the drawing, to turn it on. Drag the knobs of the drawing up or down, and **EARLIER** and **LATER** move the unit in the chain, which is shown along the bottom. **BOARD**, at the right of PEDALS, AMPS and CABS, opens the pedal board: every unit as a square in the order of the chain. Tap a square to turn it on or off, drag it onto another place to move it (the chain changes the same as with EARLIER and LATER), and hold it to open it. **LIVE FX** has twenty-four pads for the whole sound: octave up and down, unison, fifth, choir, alien, robot and megaphone, filters, radio, phone, underwater, lo-fi, tape, crunch, drive, flanger, stutter, gate, echo and reverb. With **LATCH** a tap turns one on or off, and with **HOLD** it plays while you hold it.",
@@ -3360,7 +3366,7 @@
           "En el móvil siempre se toca en horizontal, así que si lo pones en vertical el FM-1 se dibuja girado y solo tienes que girar el móvil.",
           "## El menú (el botón FM1.)",
           "**FIRMWARE** tiene una tarjeta por firmware. **USAR** lo ejecuta, y **DESCARGAR** lo guarda en este dispositivo para usarlo sin conexión (entonces sale marcado con ●). **ABRIR FIRMWARE** ejecuta tu propio archivo .fwsc, y **CARGAR BANCO DX7** carga un banco DX7 de 32 voces (.syx) en el firmware de M-VAVE. La lista se actualiza sola cuando la app se abre con conexión, y **ACTUALIZAR FIRMWARES** lo hace otra vez en el momento, lo que ayuda cuando una descarga falla porque su enlace ha cambiado. **Tether**, nuestro propio firmware, viene dentro de la app y sale primero. No suena por sí mismo, porque es el firmware que convierte un FM-1 real en el panel de este.",
-          "**Pulsa la pantalla** para ver un carrusel con todos los firmwares. Desliza a izquierda y derecha para recorrerlos. Desliza una tarjeta **hacia abajo**, o tócala, para ejecutarla aquí, y **hacia arriba** para instalarla en tu FM-1 real, que te pregunta antes. Un toque fuera, o en el firmware que ya está sonando, lo cierra. Una cinta avisa si un firmware aún no está descargado, y otra si tiene versión rápida. Las tarjetas dan la vuelta sin fin. **TODO**, abajo a la izquierda, cambia a solo los firmwares descargados en este dispositivo y vuelve, y la lupa de abajo a la derecha busca por nombre, autor o descripción. Con un teclado, las flechas izquierda y derecha giran rápido, Enter ejecuta la del centro y Escape lo cierra.",
+          "**Pulsa la pantalla** para ver un carrusel con todos los firmwares. Desliza a izquierda y derecha para recorrerlos. Desliza una tarjeta **hacia abajo**, o tócala, para ejecutarla aquí, y **hacia arriba** para instalarla en tu FM-1 real, que te pregunta antes. Un toque fuera, o en el firmware que ya está sonando, lo cierra. Una cinta avisa si un firmware aún no está descargado, y otra si tiene versión rápida. Las tarjetas dan la vuelta sin fin. **MANUAL**, bajo la tarjeta del centro, abre el manual de ese firmware. **TODO**, abajo a la izquierda, cambia a solo los firmwares descargados en este dispositivo y vuelve, y la lupa de abajo a la derecha busca por nombre, autor o descripción. Con un teclado, las flechas izquierda y derecha giran rápido, Enter ejecuta la del centro y Escape lo cierra.",
           "Si este dispositivo no da abasto y el sonido se corta, la app ofrece reiniciar el firmware con un reloj más lento. **RELOJ CPU**, en OPCIONES, te deja elegirlo: el FM-1 real va a 240 MHz y la app empieza a 100 (la app de Android a 240), así que bájalo si el sonido se corta y súbelo si este dispositivo tiene potencia de sobra. Tu elección se guarda en este dispositivo.",
           "Más de cien firmwares tienen además una versión rápida, y su tarjeta dice **FAST**. Una versión rápida es el propio código del firmware hecho para funcionar en un ordenador, compilado por Quixotic7 para RemoteFM1, así que la app lo ejecuta directamente en vez de emular el chip del FM-1, y suena fluido incluso en un móvil lento. Puede comportarse un poco distinto del FM-1 real, y puede ser una versión más antigua o más nueva que el paquete, porque se compila aparte. Guarda sus propios datos, separados de los del emulador. **VERSIONES RÁPIDAS**, en OPCIONES, las apaga para que todos los firmwares usen el emulador, y si una versión rápida no arranca, la app usa el emulador por sí sola.",
           "**BORRAR**, en una tarjeta, borra lo que ha guardado ese firmware, y **BORRAR DATOS** borra los firmwares descargados. Los dos piden deslizar para confirmar. Lo que guarda un firmware (sonidos, canciones, ajustes) se queda en este dispositivo, por separado para cada versión exacta.",
@@ -3373,7 +3379,7 @@
           "**PROTECTOR** instala m-bootloader (MIT, de jvitkauskas) en el área de arranque. Le da al aparato un arranque comprobado, un menú de recuperación (mantén PLAY al encender) y un modo MIDI que reinstala firmware por USB. Como escribe el área de arranque, hazlo con el aparato en un USB estable. Con el chip de flash nuevo, usa M-Flasher.",
           "**INSTALAR EN MI FM-1** aparece en cada tarjeta de firmware solo cuando el aparato está en el modo MIDI del protector y una copia suya muestra el protector, así que sin protector no hay firmware propio. El aparato comprueba el paquete antes de borrar nada. Para volver atrás, usa M-Flasher con tu copia.",
           "## Firmwares",
-          "Escribe en la caja de arriba de FIRMWARE para buscar por nombre, autor o texto. **MANUAL** en una tarjeta muestra el README del repositorio del firmware, y lo guarda en este dispositivo al leerlo. El botón **?** de la columna de la izquierda abre el manual del firmware que está en marcha.",
+          "Escribe en la caja de arriba de FIRMWARE para buscar por nombre, autor o texto. **MANUAL** en una tarjeta muestra el README del repositorio del firmware, y lo guarda en este dispositivo al leerlo. En el carrusel (pulsa la pantalla) la tarjeta del centro también tiene su botón **MANUAL**.",
           "## PEDALS y LIVE FX (solo esta app)",
           "Las dos pestañas del borde derecho del FM-1, **PEDALS** y **LIVE FX**, no son parte del FM-1: son una ampliación que añade esta app, para que el sonido de cualquier firmware pase por pedales y efectos antes de llegar a los altavoces. Toca una pestaña, o desliza a la izquierda desde el borde; desliza a la derecha (o toca **FM-1**) para volver.",
           "**PEDALS** tiene las unidades de la pedalera de PLAY.Pocket: pedales, amplis y cajas, dibujados como en PLAY. Toca una unidad de la lista para elegirla y tócala otra vez, o **ON**, o el pedal de pie del dibujo, para encenderla. Arrastra arriba o abajo los mandos del dibujo, y **ANTES** y **DESPUÉS** mueven la unidad en la cadena, que se ve abajo. **BOARD**, a la derecha de PEDALS, AMPS y CABS, abre la pedalera: cada unidad es un cuadrado, en el orden de la cadena. Toca un cuadrado para encenderlo o apagarlo, arrástralo a otro sitio para moverlo (la cadena cambia igual que con ANTES y DESPUÉS) y mantenlo pulsado para abrirlo. **LIVE FX** tiene veinticuatro pads para todo el sonido: octava arriba y abajo, unísono, quinta, coro, alien, robot y megáfono, filtros, radio, teléfono, bajo el agua, lo-fi, cinta, crunch, drive, flanger, stutter, puerta, eco y reverb. Con **LATCH** un toque enciende o apaga uno, y con **HOLD** suena mientras lo mantienes pulsado.",
