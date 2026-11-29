@@ -61,8 +61,8 @@ try:
     d.execute_cdp_cmd("Emulation.setTouchEmulationEnabled", {"enabled": False}); time.sleep(0.4)
     # sideways: the one button goes round the whole FM-1, the keys, the upper part
     size(844, 390, "complete"); parts(1, 1, "complete"); assert js("return document.querySelectorAll('#kb .krow').length") == 1
-    m = js("const r = s => document.querySelector(s).getBoundingClientRect(), f = r('#fm'), a = r('#knL'), b = r('#knR'), t = r('#rail'); return [t.left, a.left - t.right, t.top - a.top, t.bottom - r('#oct').bottom, r('#scr').left - a.right]")
-    assert abs(m[0] - m[1]) < 2 and abs(m[4] - m[1]) < 2 and m[1] > 12 and abs(m[2]) < 1 and abs(m[3]) < 1, "edge, rail, knobs, screen: the same space between them, and the rail from the knobs' top to OCT's bottom: %s" % m
+    m = js("const r = s => document.querySelector(s).getBoundingClientRect(), f = r('#fm'), a = r('#knL'), b = r('#knR'), t = r('#rail'); return [t.left, a.left - t.right, a.top - t.top, t.bottom - r('#oct').bottom, r('#scr').left - a.right]")
+    assert abs(m[0] - m[1]) < 2 and abs(m[4] - m[1]) < 2 and m[1] > 12 and m[2] > -1 and abs(m[2] - m[3]) < 2, "edge, rail, knobs, screen: the same space between them, and the knobs and OCT in the middle of the rail's height: %s" % m
     flip = lambda: js("document.querySelector('#flip').click()")
     flip(); flip(); parts(1, 0, "upper part"); size(844, 390, "switch-top")
     flip(); parts(1, 1, "complete again"); flip(); parts(1, 1, "keys"); assert shown("#fm > #rail button") == 7, "no rail over the keys"
