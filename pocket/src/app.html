@@ -139,20 +139,21 @@
       .scr[data-fx="crt"]::after { background: radial-gradient(ellipse at center, transparent 55%, #000c 100%), repeating-linear-gradient(0deg, transparent 0 2px, #00000066 2px 3px), repeating-linear-gradient(90deg, #ff000012 0 1px, #00ff0012 1px 2px, #0000ff12 2px 3px); box-shadow: inset 0 0 calc(30 * var(--u)) #000; }
       .knobs { display: grid; justify-items: center; }
       #L .knobs { --d: calc(88 * var(--u)); grid-template-columns: repeat(2, auto); gap: calc(40 * var(--u)) calc(52 * var(--u)); }
-      #R .knobs { --d: calc(88 * var(--u)); grid-template-columns: repeat(4, auto); gap: calc(24 * var(--u)); } /* (bigger than the unit's 72: a finger, not a hand, turns them) */
+      #R .knobs { --d: calc(88 * var(--u)); width: min(100%, calc(424 * var(--u))); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(24 * var(--u)); } /* (bigger than the unit's 72, a finger turns them, but no wider than the right half) */
+      #R .kn { width: min(var(--d), 100%); }
       .kn { display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--u)); width: var(--d); cursor: ns-resize; }
       .kn label { font: 500 max(7px, calc(14 * var(--u))) system-ui, sans-serif; letter-spacing: 1px; color: var(--silk); pointer-events: none; white-space: nowrap; }
       /* a knob, lit from above: the knurled rim (::before) and the mark (::after) turn, the light on it (i) stays where it is */
-      .kn .cap { width: var(--d); height: var(--d); border-radius: 50%; position: relative; pointer-events: none; background: var(--cap); box-shadow: 0 calc(10 * var(--u)) calc(10 * var(--u)) #000b, 0 calc(2 * var(--u)) calc(2 * var(--u)) #000c, 0 0 0 1px #000a; transition: box-shadow 0.15s; }
+      .kn .cap { width: 100%; aspect-ratio: 1; border-radius: 50%; position: relative; pointer-events: none; background: var(--cap); box-shadow: 0 calc(10 * var(--u)) calc(10 * var(--u)) #000b, 0 calc(2 * var(--u)) calc(2 * var(--u)) #000c, 0 0 0 1px #000a; transition: box-shadow 0.15s; }
       .kn .cap::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(color-mix(in srgb, var(--cap), #000 35%) 0 5deg, color-mix(in srgb, var(--cap), #fff 22%) 5deg 10deg); transform: rotate(var(--a, 0deg)); }
       .kn .cap i { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle closest-side at 50% 28%, #ffffff26, transparent), radial-gradient(closest-side, var(--cap) 70%, color-mix(in srgb, var(--cap), #000 45%) 76%, transparent 78%), conic-gradient(#ffffff3d, transparent 90deg, #00000066 180deg, transparent 270deg, #ffffff3d); box-shadow: inset 0 0 0 1px #ffffff14; }
       .kn .cap::after { content: ""; position: absolute; left: 50%; top: 14%; width: 8%; height: 26%; margin-left: -4%; border-radius: 99px; background: var(--keyline); box-shadow: 0 0 2px #0008; transform-origin: 50% 138.5%; transform: rotate(var(--a, 0deg)); transition: background 0.15s; }
       .kn.turn .cap { box-shadow: 0 calc(10 * var(--u)) calc(10 * var(--u)) #000b, 0 0 0 1px #000a, 0 0 calc(16 * var(--u)) color-mix(in srgb, var(--lit) 70%, transparent); }
       .kn.turn .cap::after { background: var(--lit); box-shadow: 0 0 4px var(--lit); }
       .tray { background: var(--tray); border-radius: calc(20 * var(--u)); padding: calc(12 * var(--u)); display: grid; box-shadow: inset 0 0 0 1px var(--rim), inset 0 2px 5px #000a; }
-      /* OCT and the twelve buttons are larger than the unit's (OCT 44 units tall, the buttons 60 x 68): on a phone they are pressed with a fingertip, and the right half had the room */
+      /* OCT and the twelve buttons are larger than the unit's (OCT 44 units tall, the buttons 60 x 68): on a phone they are pressed with a fingertip, and the right half had the room. Where the width sets the scale the right half is narrower, so the buttons take at most its width */
       #oct { grid-template-columns: repeat(2, calc(112 * var(--u))); grid-auto-rows: calc(72 * var(--u)); gap: calc(12 * var(--u)); }
-      #btns { grid-template-columns: repeat(6, calc(72 * var(--u))); grid-auto-rows: calc(108 * var(--u)); gap: calc(12 * var(--u)) calc(8 * var(--u)); }
+      #btns { width: min(100%, calc(496 * var(--u))); grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: calc(108 * var(--u)); gap: calc(12 * var(--u)) calc(8 * var(--u)); }
       .pb { --led: 0; --glow: 0 0 calc(var(--led) * 20 * var(--u)) color-mix(in srgb, var(--tint, var(--lit)) calc(var(--led) * 75%), transparent); --skirt: color-mix(in srgb, var(--btn2), #000 45%); position: relative; transition: transform 0.05s; min-width: 0; padding: 0; border: 0; border-radius: calc(12 * var(--u)); cursor: pointer; font: 800 max(7px, calc(16 * var(--u))) system-ui, sans-serif; letter-spacing: 0; color: color-mix(in srgb, var(--ink), #2a1a03 calc(var(--led) * 100%)); background: linear-gradient(color-mix(in srgb, var(--btn1), var(--tint, var(--lit)) calc(var(--led) * 85%)), color-mix(in srgb, var(--btn2), var(--tint, var(--lit)) calc(var(--led) * 70%))); box-shadow: inset 0 0 0 1px var(--rim), inset 0 1px 0 #ffffff33, inset 0 calc(-4 * var(--u)) calc(5 * var(--u)) #0004, 0 calc(4 * var(--u)) 0 var(--skirt), 0 calc(7 * var(--u)) calc(6 * var(--u)) #000c, var(--glow); }
       .pb.down { transform: translateY(calc(3 * var(--u))); box-shadow: inset 0 0 0 1px var(--rim), inset 0 calc(3 * var(--u)) calc(6 * var(--u)) #000a, 0 calc(1 * var(--u)) 0 var(--skirt), var(--glow); }
       .pb.go { --tint: var(--go); }
@@ -212,8 +213,8 @@
         #L { flex-direction: row; justify-content: center; align-items: center; gap: calc(16 * var(--u)); }
         #L .knobs { grid-template-columns: repeat(4, auto); gap: calc(14 * var(--u)); }
         #oct { grid-template-columns: calc(112 * var(--u)); grid-auto-rows: calc(44 * var(--u)); }
-        #btns { grid-template-columns: repeat(6, calc(60 * var(--u))); grid-auto-rows: calc(68 * var(--u)); } /* (upright there is no room to spare: the unit's sizes) */
-        #R .knobs { --d: calc(72 * var(--u)); }
+        #btns { width: auto; grid-template-columns: repeat(6, calc(60 * var(--u))); grid-auto-rows: calc(68 * var(--u)); } /* (upright there is no room to spare: the unit's sizes) */
+        #R .knobs { --d: calc(72 * var(--u)); width: auto; grid-template-columns: repeat(4, auto); }
         .krow { margin: 0 4.5%; }
       }
       /* ---- the menu: the whole screen, a tab for each subject, each tab laid out across the width so nothing scrolls
