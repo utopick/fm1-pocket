@@ -242,6 +242,14 @@
       #car .cc.on .carMan { display: block; } /* (only the middle card's: a tap on a side card brings it to the middle) */
       #car .ct small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; opacity: 0.85; }
       #carHint { position: absolute; left: 130px; right: 130px; bottom: 14px; margin: 0; text-align: center; font-size: 11px; opacity: 0.6; pointer-events: none; }
+      /* the grid: every firmware of the ring as a small tile (picture and name), scrolling; a tap goes back to the carousel on it */
+      #carGridBox { display: none; position: absolute; inset: 12px 12px 58px; overflow-y: auto; touch-action: pan-y; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; align-content: start; }
+      #car.grid #carGridBox { display: grid; }
+      #car.grid #carStrip, #car.grid #carHint { display: none; }
+      #carGridBox .gt { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 0; border: 0; background: none; color: #eee; font: 600 12px/1.2 system-ui, sans-serif; text-align: center; cursor: pointer; }
+      #carGridBox .gt img { width: 100%; aspect-ratio: 1; object-fit: cover; image-rendering: pixelated; border-radius: 8px; background: #000; }
+      #carGridBox .gt.on img { outline: 2px solid #eee; outline-offset: 2px; }
+      #carGridBox .gt span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       #car:has(#carQ:not([hidden])) #carHint { display: none; } /* (the search field takes its room) */
       #carUi { position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; }
       #carUi > * { pointer-events: auto; display: flex; gap: 6px; align-items: center; }
@@ -771,7 +779,7 @@
       </div>
     </div>
 
-    <div id="car" hidden><div id="carStrip"></div><p id="carHint">Swipe up to install it on your FM-1 · down or tap to run it here</p><div id="carUi"><div><button id="carOnly" title="Show every firmware, or only the ones downloaded to this device">ALL</button></div><div><input id="carQ" type="search" placeholder="Name, author…" title="Search the firmwares by name, author or description" hidden /><button id="carFind" title="Search the firmwares"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2.5" /><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg></button></div></div></div>
+    <div id="car" hidden><div id="carStrip"></div><div id="carGridBox"></div><p id="carHint">Swipe up to install it on your FM-1 · down or tap to run it here</p><div id="carUi"><div><button id="carOnly" title="Show every firmware, or only the ones downloaded to this device">ALL</button><button id="carGrid" title="Show the firmwares as a grid of pictures and names, to find one quickly, or as the carousel">GRID</button></div><div><input id="carQ" type="search" placeholder="Name, author…" title="Search the firmwares by name, author or description" hidden /><button id="carFind" title="Search the firmwares"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2.5" /><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg></button></div></div></div>
     <div id="menu" hidden>
       <div class="card" role="dialog" aria-modal="true" aria-label="Menu">
         <div class="tabs" role="tablist">
@@ -2109,6 +2117,23 @@
         carSlide(-n * car.step, ms);
         car.t = setTimeout(() => ((car.at = carMod(car.at + n)), carDraw()), ms);
       }
+      // the grid: the same ring (ALL / DOWNLOADED and the search apply), the middle card outlined; a tap brings that card to the middle of the carousel
+      function carGridDraw() {
+        const on = stored("fm1.cargrid") === "1";
+        $("#car").classList.toggle("grid", on);
+        $("#carGrid").textContent = on ? "CAROUSEL" : "GRID";
+        if (!on) return $("#carGridBox").replaceChildren();
+        if (!car.list.length) return $("#carGridBox").replaceChildren(el("p", "carNone", "No firmware matches"));
+        $("#carGridBox").replaceChildren(...car.list.map((f, i) => {
+          const t = el("button", "gt" + (i === car.at ? " on" : "")), img = el("img");
+          shotOf(img, f);
+          t.title = f.name;
+          t.append(img, el("span", "", f.name));
+          t.onclick = () => ((car.at = i), store("fm1.cargrid", "0"), carDraw(), carGridDraw());
+          return t;
+        }));
+        $("#carGridBox .gt.on")?.scrollIntoView({ block: "center" });
+      }
       function carFilter() {
         const cur = car.list[car.at], q = $("#carQ").value.trim().toLowerCase();
         car.list = car.all.filter((f) => (!car.only || carHave(f)) && (!q || (f.name + " " + (f.author || "") + " " + (f.about || "")).toLowerCase().includes(q)));
@@ -2116,6 +2141,7 @@
         $("#carOnly").textContent = car.only ? "DOWNLOADED" : "ALL";
         $("#carOnly").classList.toggle("on", car.only);
         carDraw();
+        carGridDraw();
       }
       // the picture flies between the FM-1's screen and the middle card (the two rects are turned back into the page's coordinates)
       const carFly = (back) => {
@@ -2166,6 +2192,7 @@
         if (e.key === "Escape") return e.preventDefault(), carClose(carRunning(car.list[car.at]));
       }
       $("#scr").addEventListener("click", () => (carOpen(), toast("Swipe up to install · down or tap to run")));
+      $("#carGrid").onclick = () => (store("fm1.cargrid", stored("fm1.cargrid") === "1" ? "0" : "1"), carGridDraw(), toast(stored("fm1.cargrid") === "1" ? "A grid: tap a firmware to bring it to the middle" : "The carousel"));
       $("#carOnly").onclick = () => ((car.only = !car.only), carFilter(), toast(car.only ? "Only the firmwares on this device" : "Every firmware"));
       $("#carFind").onclick = () => {
         const q = $("#carQ");
@@ -2174,7 +2201,7 @@
       };
       $("#carQ").oninput = () => carFilter();
       $("#car").addEventListener("pointerdown", (e) => {
-        if (e.target.closest("#carUi, .cc.on .carMan")) return; // its buttons, the search field and the middle card's MANUAL take their own taps
+        if (e.target.closest("#carUi, .cc.on .carMan, #carGridBox")) return; // its buttons, the search field, the middle card's MANUAL and the grid take their own taps
         car.p = { id: e.pointerId, x: bodyX(e), y: upY(e), axis: "" };
         $("#car").setPointerCapture(e.pointerId);
       });
@@ -2206,6 +2233,16 @@
         carRunning(f) ? carClose(true) : carRun(f);
       };
       $("#car").addEventListener("pointerup", carUp);
+      // the mouse wheel (or a trackpad, either way) goes round the carousel a card a notch; in the grid it just scrolls the grid
+      let carWheel = 0;
+      $("#car").addEventListener("wheel", (e) => {
+        if ($("#car").classList.contains("grid")) return;
+        e.preventDefault();
+        carWheel += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 40 : 1); // (lines or pages: about a notch each)
+        if (Math.abs(carWheel) < 40) return;
+        carGo(Math.sign(carWheel), 110);
+        carWheel = 0;
+      }, { passive: false });
       $("#car").addEventListener("pointercancel", carUp);
       $("#find").onclick = (e) => e.target === $("#find") && findShow(false);
       // a card's MANUAL: the firmware's own manual from its repository, else the manual tab
@@ -3319,7 +3356,7 @@
           "A phone is always played sideways, so if you hold it upright the FM-1 is drawn turned and you just need to turn the phone.",
           "## The menu (the FM1. button)",
           "**FIRMWARE** has a card for each firmware. **USE** runs it, and **DOWNLOAD** keeps it on this device so it runs with no connection (it is then marked ●). **OPEN FIRMWARE FILE** runs your own .fwsc file, and **LOAD DX7 BANK** puts a DX7 bank of 32 voices (.syx) into M-VAVE's own firmware. The list updates itself when the app opens with a connection, and **UPDATE FIRMWARES** does it again at once, which helps when a download fails because its link has changed. **Tether**, our own firmware, is built into the app and comes first. It is the firmware that makes a real FM-1 the panel of this one, and on the real unit without the app it is a USB MIDI keyboard with a soft piano, which goes quiet while this app is linked or another app plays through it.",
-          "**Press the screen** for a carousel of every firmware. Slide left and right to go through them. Swipe a card **down**, or tap it, to run it here, and swipe it **up** to install it on your real FM-1, which asks you first and walks you through what is missing. A tap outside, or on the firmware that is already running, closes it. A ribbon says when a firmware is not downloaded yet, and another when it has a fast build. The cards go round with no end. **MANUAL**, under the middle card, opens that firmware's manual, this app's manual for Tether, and the FM-1's manual for your own file or backup. **ALL**, at the lower left, switches to only the firmwares downloaded to this device and back, and the magnifier at the lower right searches by name, author or description. On a keyboard the left and right arrows go round fast, Enter runs the middle one and Escape closes.",
+          "**Press the screen** for a carousel of every firmware. Slide left and right to go through them. Swipe a card **down**, or tap it, to run it here, and swipe it **up** to install it on your real FM-1, which asks you first and walks you through what is missing. A tap outside, or on the firmware that is already running, closes it. A ribbon says when a firmware is not downloaded yet, and another when it has a fast build. The cards go round with no end. **MANUAL**, under the middle card, opens that firmware's manual, this app's manual for Tether, and the FM-1's manual for your own file or backup. **ALL**, at the lower left, switches to only the firmwares downloaded to this device and back. **GRID**, beside it, shows them all as small pictures with their names, which is quicker for finding one, and a tap on one brings it back to the middle of the carousel, and the magnifier at the lower right searches by name, author or description. The mouse wheel goes round the carousel and scrolls the grid. On a keyboard the left and right arrows go round fast, Enter runs the middle one and Escape closes.",
           "If this device cannot keep up and the sound breaks up, the app offers to restart the firmware at a lower clock. **CPU CLOCK**, in OPTIONS, lets you choose it yourself: the real FM-1 runs at 240 MHz and the app starts at 100 (the Android app at 240), so lower it if the sound breaks up and raise it if this device has power to spare. Your choice is kept on this device.",
           "Over a hundred firmwares also have a fast build, and their cards say **FAST**. A fast build is the firmware's own code made to run on a computer, built by Quixotic7 for RemoteFM1, so the app runs it directly instead of emulating the FM-1's chip, and it plays smoothly even on a slow phone. It can behave a little differently from the real FM-1, and it may be an older or newer version than the package, because it is built separately. It keeps its own saves, apart from the emulator's. **FAST BUILDS**, in OPTIONS, turns them off so that every firmware runs on the emulator, and if a fast build fails to start the app uses the emulator by itself.",
           "**ERASE**, on a card, forgets what that firmware saved, and it can delete the downloaded firmware along with it. **DELETE DOWNLOADS** deletes every downloaded firmware and your opened file, but keeps what they saved and the backup of your FM-1. Both ask you to slide to confirm. What a firmware saves (patches, songs, settings) is kept on this device, separately for each exact version of it.",
@@ -3358,7 +3395,7 @@
           "En el móvil siempre se toca en horizontal, así que si lo pones en vertical el FM-1 se dibuja girado y solo tienes que girar el móvil.",
           "## El menú (el botón FM1.)",
           "**FIRMWARE** tiene una tarjeta por firmware. **USAR** lo ejecuta, y **DESCARGAR** lo guarda en este dispositivo para usarlo sin conexión (entonces sale marcado con ●). **ABRIR FIRMWARE** ejecuta tu propio archivo .fwsc, y **CARGAR BANCO DX7** carga un banco DX7 de 32 voces (.syx) en el firmware de M-VAVE. La lista se actualiza sola cuando la app se abre con conexión, y **ACTUALIZAR FIRMWARES** lo hace otra vez en el momento, lo que ayuda cuando una descarga falla porque su enlace ha cambiado. **Tether**, nuestro propio firmware, viene dentro de la app y sale primero. Es el firmware que convierte un FM-1 real en el panel de este, y en el aparato real sin la app es un teclado MIDI USB con un piano suave, que calla mientras esta app está conectada o otra app toca a través de él.",
-          "**Pulsa la pantalla** para ver un carrusel con todos los firmwares. Desliza a izquierda y derecha para recorrerlos. Desliza una tarjeta **hacia abajo**, o tócala, para ejecutarla aquí, y **hacia arriba** para instalarla en tu FM-1 real, que te pregunta antes y te guía por lo que falte. Un toque fuera, o en el firmware que ya está sonando, lo cierra. Una cinta avisa si un firmware aún no está descargado, y otra si tiene versión rápida. Las tarjetas dan la vuelta sin fin. **MANUAL**, bajo la tarjeta del centro, abre el manual de ese firmware, el manual de esta app con Tether, y el manual del FM-1 con tu propio archivo o tu copia. **TODO**, abajo a la izquierda, cambia a solo los firmwares descargados en este dispositivo y vuelve, y la lupa de abajo a la derecha busca por nombre, autor o descripción. Con un teclado, las flechas izquierda y derecha giran rápido, Enter ejecuta la del centro y Escape lo cierra.",
+          "**Pulsa la pantalla** para ver un carrusel con todos los firmwares. Desliza a izquierda y derecha para recorrerlos. Desliza una tarjeta **hacia abajo**, o tócala, para ejecutarla aquí, y **hacia arriba** para instalarla en tu FM-1 real, que te pregunta antes y te guía por lo que falte. Un toque fuera, o en el firmware que ya está sonando, lo cierra. Una cinta avisa si un firmware aún no está descargado, y otra si tiene versión rápida. Las tarjetas dan la vuelta sin fin. **MANUAL**, bajo la tarjeta del centro, abre el manual de ese firmware, el manual de esta app con Tether, y el manual del FM-1 con tu propio archivo o tu copia. **TODO**, abajo a la izquierda, cambia a solo los firmwares descargados en este dispositivo y vuelve. **CUADRÍCULA**, a su lado, los muestra todos como imágenes pequeñas con su nombre, lo que es más rápido para encontrar uno, y un toque en uno lo devuelve al centro del carrusel, y la lupa de abajo a la derecha busca por nombre, autor o descripción. La rueda del ratón gira el carrusel y desplaza la cuadrícula. Con un teclado, las flechas izquierda y derecha giran rápido, Enter ejecuta la del centro y Escape lo cierra.",
           "Si este dispositivo no da abasto y el sonido se corta, la app ofrece reiniciar el firmware con un reloj más lento. **RELOJ CPU**, en OPCIONES, te deja elegirlo: el FM-1 real va a 240 MHz y la app empieza a 100 (la app de Android a 240), así que bájalo si el sonido se corta y súbelo si este dispositivo tiene potencia de sobra. Tu elección se guarda en este dispositivo.",
           "Más de cien firmwares tienen además una versión rápida, y su tarjeta dice **FAST**. Una versión rápida es el propio código del firmware hecho para funcionar en un ordenador, compilado por Quixotic7 para RemoteFM1, así que la app lo ejecuta directamente en vez de emular el chip del FM-1, y suena fluido incluso en un móvil lento. Puede comportarse un poco distinto del FM-1 real, y puede ser una versión más antigua o más nueva que el paquete, porque se compila aparte. Guarda sus propios datos, separados de los del emulador. **VERSIONES RÁPIDAS**, en OPCIONES, las apaga para que todos los firmwares usen el emulador, y si una versión rápida no arranca, la app usa el emulador por sí sola.",
           "**BORRAR**, en una tarjeta, borra lo que ha guardado ese firmware, y puede borrar también el firmware descargado. **BORRAR DESCARGAS** borra todos los firmwares descargados y tu archivo abierto, pero conserva lo que guardaron y la copia de tu FM-1. Los dos piden deslizar para confirmar. Lo que guarda un firmware (sonidos, canciones, ajustes) se queda en este dispositivo, por separado para cada versión exacta.",
@@ -3596,6 +3633,11 @@
         "Search the firmwares by name, author or description": "Busca los firmwares por nombre, autor o descripción",
         "Search the firmwares": "Busca los firmwares",
         "Only the firmwares on this device": "Solo los firmwares de este dispositivo",
+        "GRID": "CUADRÍCULA",
+        "CAROUSEL": "CARRUSEL",
+        "Show the firmwares as a grid of pictures and names, to find one quickly, or as the carousel": "Muestra los firmwares como una cuadrícula de imágenes y nombres, para encontrar uno rápido, o como el carrusel",
+        "A grid: tap a firmware to bring it to the middle": "Una cuadrícula: toca un firmware para traerlo al centro",
+        "The carousel": "El carrusel",
         "Every firmware": "Todos los firmwares",
         "Type a name, an author or a word": "Escribe un nombre, un autor o una palabra",
         "Swipe up to install it on your FM-1 · down or tap to run it here": "Desliza hacia arriba para instalarlo en tu FM-1 · hacia abajo o toca para ejecutarlo aquí",
