@@ -5,7 +5,7 @@ keeps working without internet once you've installed it.
 
 **Open it: https://utopick.github.io/fm1-pocket/pocket/**
 
-![The whole FM-1 in FM1.Pocket, running Tether](docs/tether-screen.png)
+![The whole FM-1 in FM1.Pocket, running Tether](docs/main-tether.png)
 
 ## What it is
 
@@ -16,10 +16,16 @@ FM-1 emulator by Joakim Eriksson ([fm1-emu](https://github.com/joakimeriksson/fm
 ## What you can do
 
 Hold your phone sideways and play it like the real thing: tap the keys and buttons, and drag a knob up or down to
-turn it. You can use several fingers at once. One button switches between the whole FM-1, bigger keys, or just the
-top part with the knobs and screen.
+turn it. You can use several fingers at once. KNOB1 to KNOB4, OCT and the twelve buttons are drawn bigger than on
+the real unit so a fingertip finds them easily, and the twelve buttons sit in four columns under the four knobs.
 
-<img src="docs/piano-keys.png" width="420" alt="The bigger keys, as a piano"> <img src="docs/top-white-blue.png" width="420" alt="Only the top part, in the white and blue colours">
+The column on the left holds the app's own buttons. **FM1.** opens the menu, the power button switches the FM-1 on and
+off, and the next one switches between the whole FM-1, bigger keys, or just the top part with the knobs and screen.
+The plug, **MIDI** and **TETHER** work with a real FM-1 (see below), and **EXIT** closes the app. Press the FM-1's screen to
+get a carousel of every firmware: slide through them, tap one to run it, swipe it up to install it on a real FM-1, or
+press **MANUAL** under the middle card to read its manual.
+
+<img src="docs/keys-piano.png" width="420" alt="The bigger keys, as a piano"> <img src="docs/top-wblue.png" width="420" alt="Only the top part, in the white and blue colours">
 
 In LOOK you can swap the FM-1's keys for piano keys, pick any of the colours the FM-1 is sold in (or a few of ours),
 and choose how the screen looks.
@@ -61,6 +67,11 @@ with Android 7.0 or newer. How it is built and how it works are in [`android/REA
 
 ## Using a real FM-1
 
+With a cable plugged in, three buttons in the left column of the main screen are enough for playing. The plug links
+the unit or unlinks it, **MIDI** plays the two together (what you play goes to both, and the real FM-1's notes and
+clock come here), and **TETHER** makes the real FM-1 the panel of this one, as explained in the Tether section below.
+A light on the plug and on TETHER shows when they're linked.
+
 If you own an FM-1, you can connect it with a USB cable and put a firmware on it from OPTIONS, under REAL FM-1. This
 needs Chrome or Edge on a computer, or an Android phone; it doesn't work on iPhone or iPad. There are four steps, shown along the top of the screen:
 
@@ -97,6 +108,10 @@ six per unit. When you later install that same firmware again, in the same versi
 so the firmware returns with everything it had saved. A copy can't go back onto a newer version of the firmware, because
 the new version might keep its data differently, so then the app installs it clean.
 
+This is the whole path of an install, with the questions the app asks on the way:
+
+![The install flow: the protector in a backup, the unit in MIDI mode, presets put back and saved, then the new firmware starts](docs/install-flow.png)
+
 The same menu is also your way out of trouble: if a firmware ever doesn't start, holding PLAY at power-on still opens
 the protector, because it runs before the firmware. WARNINGS (under MORE) explains what to do from there.
 
@@ -112,7 +127,13 @@ real keys and a real screen without installing it on the unit, and the sound can
 too.
 
 The second job starts when the app isn't open. Then the FM-1 becomes an ordinary USB MIDI keyboard that you can use
-with any music app or program, on a computer or an Android phone. This is what it sends:
+with any music app or program, on a computer or an Android phone. On its own it also plays a soft piano on its
+speaker, so you can tell it works, and that piano goes quiet by itself while FM1.Pocket is linked or while another app
+plays sound or MIDI through the unit. It comes back 3 seconds after the last message, so you never have to switch it:
+
+![Tether's three states: on its own, the app's panel, and another app playing through it](docs/tether-states.png)
+
+This is what it sends:
 
 | On the FM-1 | What it sends |
 |---|---|
@@ -135,13 +156,12 @@ the FM-1's screen shows what each knob and pad does in that app.
 The [Tether manual](firmware/MANUAL.md), in English and Spanish, explains all of this step by step.
 
 To install Tether, put the FM-1 in the protector's MIDI mode (switch it off, hold PLAY while switching it on, and
-choose MIDI mode), then open OPTIONS, go to REAL FM-1, press CONNECT, and press **PLAY WITH THE REAL FM-1**, which now
-says INSTALL TETHER ON THIS FM-1. It takes the same safe steps as any other firmware, with a backup and the protector
-first. If you want M-VAVE's original firmware back, download
+choose MIDI mode), then press **TETHER** in the left column of the main screen. It takes the same safe steps as any
+other firmware, with a backup and the protector first. Once Tether is on the unit, the same TETHER button links it,
+and its light stays green while it's linked. If you want M-VAVE's original firmware back, download
 FM-1.fwsc from M-VAVE, open it with OPEN FIRMWARE FILE and install it the same way.
 
-Tether works on Mac and Android, both as a controller and as a sound output. The screen and lights described above
-are new in version 0.9. It is built on [Dinghy](https://github.com/zvenson/dinghy) by zvenson, which comes from
+Tether works on Mac and Android, both as a controller and as a sound output. This is version 1.2. It is built on [Dinghy](https://github.com/zvenson/dinghy) by zvenson, which comes from
 [Felucca](https://github.com/hugelton/Felucca) by Leo Kuroshita and [SLOOP](https://github.com/isod89/sloop-fm1) by
 isod89, and like them it is GPL-3.0. Its code and the full list of who made what are in [`firmware/`](firmware/README.md),
 and the messages it understands are described in [`firmware/PROTOCOL.md`](firmware/PROTOCOL.md).
@@ -171,7 +191,7 @@ python pocket/tests/smoke.py path/to/firmware.fwsc   # needs selenium and Chrome
 python pocket/tests/real.py                          # the REAL FM-1 pane, against a fake unit
 python pocket/tests/manual.py                        # the manual, and the app in Spanish
 python pocket/tests/fx.py                            # the FX and PEDALS screens and the sound's wiring (no firmware needed)
-node --test pocket/tests/real-fm1.test.js pocket/tests/tether.test.js
+node --test --test-force-exit pocket/tests/*.test.js     # the unit's protocol, Tether, the fast builds
 ```
 
 - Edit `src/app.html`, never `index.html`.

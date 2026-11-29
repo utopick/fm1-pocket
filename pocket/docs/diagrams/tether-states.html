@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tether's three states</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --paper: #0d0f12; --ink: #e8ecf1; --muted: #8a94a3; --sans: system-ui, sans-serif; --mono: ui-monospace, monospace; }
+    body { font-family: var(--sans); background: var(--paper); color: var(--ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--mono); font-size: 1rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">State machine · FM1.Pocket</p>
+    <h1>Tether's three states</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 40 960 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tether-states-title tether-states-desc">
+        <title id="tether-states-title">Tether's three states</title>
+        <desc id="tether-states-desc">State machine of the Tether firmware: on its own it is a USB MIDI keyboard with a soft piano, it becomes FM1.Pocket's panel while the app links it, and it silences its piano while another app plays through it, each time going back on its own after 3 seconds without messages.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8a94a3"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3aa8d8"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a3b8f0"/></marker>
+        </defs>
+        <rect x="0" y="40" width="960" height="340" fill="#0d0f12"/>
+
+        <!-- Transitions (behind the states) -->
+        <line x1="480" y1="72" x2="480" y2="156" stroke="#8a94a3" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- On its own ⇄ Linked -->
+        <line x1="364" y1="196" x2="272" y2="196" stroke="#8a94a3" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="268" y1="224" x2="360" y2="224" stroke="#8a94a3" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <!-- On its own ⇄ Another app plays -->
+        <line x1="596" y1="196" x2="688" y2="196" stroke="#3aa8d8" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <line x1="692" y1="224" x2="600" y2="224" stroke="#8a94a3" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+
+        <!-- Transition labels -->
+        <rect x="488" y="108" width="68" height="12" rx="2" fill="#0d0f12"/>
+        <text x="522" y="117" fill="#7d8796" font-size="8" font-family="ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">POWER ON</text>
+        <rect x="276" y="172" width="84" height="12" rx="2" fill="#0d0f12"/>
+        <text x="318" y="181" fill="#7d8796" font-size="8" font-family="ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">APP LINKS</text>
+        <rect x="276" y="236" width="84" height="12" rx="2" fill="#0d0f12"/>
+        <text x="318" y="245" fill="#7d8796" font-size="8" font-family="ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">3 S, NO PING</text>
+        <rect x="600" y="172" width="84" height="12" rx="2" fill="#0d0f12"/>
+        <text x="642" y="181" fill="#3aa8d8" font-size="8" font-family="ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SOUND/MIDI IN</text>
+        <rect x="600" y="236" width="84" height="12" rx="2" fill="#0d0f12"/>
+        <text x="642" y="245" fill="#7d8796" font-size="8" font-family="ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">3 S QUIET</text>
+
+        <!-- Start dot -->
+        <circle cx="480" cy="64" r="6" fill="#e8ecf1"/>
+
+        <!-- State: linked -->
+        <rect x="24" y="160" width="244" height="100" rx="8" fill="#0d0f12"/>
+        <rect x="24" y="160" width="244" height="100" rx="8" fill="#161a20" stroke="#e8ecf1" stroke-width="1"/>
+        <rect x="32" y="168" width="40" height="12" rx="2" fill="transparent" stroke="rgba(232,236,241,0.40)" stroke-width="0.8"/>
+        <text x="52" y="177" fill="#e8ecf1" font-size="7" font-family="ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STATE</text>
+        <text x="146" y="204" fill="#e8ecf1" font-size="14" font-weight="600" font-family="system-ui, sans-serif" text-anchor="middle">The app's panel</text>
+        <text x="146" y="222" fill="#8a94a3" font-size="9" font-family="ui-monospace, monospace" text-anchor="middle">keys and knobs play FM1.Pocket</text>
+        <text x="146" y="236" fill="#8a94a3" font-size="9" font-family="ui-monospace, monospace" text-anchor="middle">its screen shows the app's</text>
+        <text x="146" y="250" fill="#8a94a3" font-size="9" font-family="ui-monospace, monospace" text-anchor="middle">piano quiet</text>
+
+        <!-- State: on its own -->
+        <rect x="364" y="160" width="232" height="100" rx="8" fill="#0d0f12"/>
+        <rect x="364" y="160" width="232" height="100" rx="8" fill="#161a20" stroke="#e8ecf1" stroke-width="1"/>
+        <rect x="372" y="168" width="40" height="12" rx="2" fill="transparent" stroke="rgba(232,236,241,0.40)" stroke-width="0.8"/>
+        <text x="392" y="177" fill="#e8ecf1" font-size="7" font-family="ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STATE</text>
+        <text x="480" y="204" fill="#e8ecf1" font-size="14" font-weight="600" font-family="system-ui, sans-serif" text-anchor="middle">On its own</text>
+        <text x="480" y="222" fill="#8a94a3" font-size="9" font-family="ui-monospace, monospace" text-anchor="middle">a USB MIDI keyboard</text>
+        <text x="480" y="236" fill="#8a94a3" font-size="9" font-family="ui-monospace, monospace" text-anchor="middle">a soft piano on its speaker</text>
+
+        <!-- State: another app plays (focal, new in 1.2) -->
+        <rect x="692" y="160" width="244" height="100" rx="8" fill="#0d0f12"/>
+        <rect x="692" y="160" width="244" height="100" rx="8" fill="rgba(58,168,216,0.12)" stroke="#3aa8d8" stroke-width="1"/>
+        <rect x="700" y="168" width="40" height="12" rx="2" fill="transparent" stroke="rgba(58,168,216,0.50)" stroke-width="0.8"/>
+        <text x="720" y="177" fill="#3aa8d8" font-size="7" font-family="ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STATE</text>
+        <text x="814" y="204" fill="#e8ecf1" font-size="14" font-weight="600" font-family="system-ui, sans-serif" text-anchor="middle">Another app plays</text>
+        <text x="814" y="222" fill="#8a94a3" font-size="9" font-family="ui-monospace, monospace" text-anchor="middle">still a MIDI keyboard</text>
+        <text x="814" y="236" fill="#8a94a3" font-size="9" font-family="ui-monospace, monospace" text-anchor="middle">piano quiet, so only the</text>
+        <text x="814" y="250" fill="#8a94a3" font-size="9" font-family="ui-monospace, monospace" text-anchor="middle">app's sound comes out</text>
+
+        <!-- Legend -->
+        <line x1="24" y1="304" x2="936" y2="304" stroke="rgba(232,236,241,0.12)" stroke-width="0.8"/>
+        <text x="24" y="324" fill="#8a94a3" font-size="8" font-family="ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+        <line x1="24" y1="346" x2="52" y2="346" stroke="#8a94a3" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="60" y="349" fill="#8a94a3" font-size="9" font-family="system-ui, sans-serif">A message arrives</text>
+        <line x1="216" y1="346" x2="244" y2="346" stroke="#8a94a3" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <text x="252" y="349" fill="#8a94a3" font-size="9" font-family="system-ui, sans-serif">Back on its own after 3 s of silence</text>
+        <rect x="496" y="340" width="24" height="12" rx="2" fill="rgba(58,168,216,0.12)" stroke="#3aa8d8" stroke-width="1"/>
+        <text x="528" y="349" fill="#8a94a3" font-size="9" font-family="system-ui, sans-serif">New in Tether 1.2</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
