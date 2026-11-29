@@ -23,7 +23,9 @@ The column on the left holds the app's own buttons. **FM1.** opens the menu, the
 off, and the next one switches between the whole FM-1, bigger keys, or just the top part with the knobs and screen.
 The plug, **MIDI** and **TETHER** work with a real FM-1 (see below), and **EXIT** closes the app. Press the FM-1's screen to
 get a carousel of every firmware: slide through them, tap one to run it, swipe it up to install it on a real FM-1, or
-press **MANUAL** under the middle card to read its manual.
+press **MANUAL** under the middle card to read its manual. **GRID**, next to **ALL**, shows them instead as small
+pictures with their names, which is quicker when you know what you're looking for, and a tap on one brings it back to the
+middle of the carousel. With a mouse, the wheel turns the carousel and scrolls the grid.
 
 <img src="docs/keys-piano.png" width="420" alt="The bigger keys, as a piano"> <img src="docs/top-wblue.png" width="420" alt="Only the top part, in the white and blue colours">
 
@@ -36,6 +38,14 @@ FIRMWARE lists the community's firmwares. Once you download one, it works offlin
 author's manual. You can also open a firmware file you already have, or load a bank of DX7 sounds.
 
 <img src="docs/firmware-list.png" width="420" alt="FIRMWARE: the list, with DOWNLOAD, MANUAL and ERASE on each one">
+
+Most firmwares also have a fast build, marked FAST on their card. A fast build is the firmware's own code made to run on
+a computer or phone, so the app doesn't have to emulate the FM-1's chip instruction by instruction, and it plays
+smoothly even on slow phones. When you tap a firmware that has one, the app uses it. If you'd rather hear the firmware
+exactly as the chip runs it, switch FAST BUILDS off in OPTIONS, because a fast build can behave a little differently
+from the real unit. If a fast build fails to start, the app tells you and runs that firmware on the emulator instead.
+
+![How a firmware runs: with FAST BUILDS on and a fast build available, its own code runs; otherwise, or if it fails to start, the emulator](docs/firmware-run.png)
 
 If you have a MIDI keyboard, plug it in and its keys will play the FM-1, while its knobs and pads work the FM-1's
 knobs and buttons. In OPTIONS, DEVICE shows a drawing of your keyboard, and MAP helps you set it up step by step.
@@ -180,6 +190,10 @@ and the messages it understands are described in [`firmware/PROTOCOL.md`](firmwa
   [FM1Backups](https://github.com/Quixotic7/FM1Backups), which the app points to for bringing a unit back, and
   [RemoteFM1](https://github.com/Quixotic7/RemoteFM1), another way to play the FM-1's firmwares on a computer or phone,
   whose notes on pacing the emulator's sound we learned from.
+- The fast builds: the `.rfm1` format is RemoteFM1's, by Quixotic7. Most builds come from RemoteFM1FW's release, made
+  with Quixotic7's FM1VST, and the rest we built the same way. Each one carries its firmware's licence and the exact
+  source it was built from. They run with `vendor/rfm1.js` from Jake Handy's
+  [FM-1 Browser Simulator](https://github.com/jakehandy/fm1-browser-simulator), MIT (`vendor/LICENSE-fm1-browser-simulator`).
 - Menu icons: [Open Game Icons](https://open-game-icons.net/), CC BY 3.0, by Lorc and Delapouite.
 - Not affiliated with M-VAVE.
 

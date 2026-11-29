@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How a firmware runs</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --paper: #0d0f12; --ink: #e8ecf1; --muted: #8a94a3; --sans: system-ui, sans-serif; --mono: ui-monospace, monospace; }
+    body { font-family: var(--sans); background: var(--paper); color: var(--ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--mono); font-size: 1rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 736px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Flowchart · FM1.Pocket</p>
+    <h1>How a firmware runs</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 88 736 368" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="firmware-run-title firmware-run-desc">
+        <title id="firmware-run-title">How a firmware runs</title>
+        <desc id="firmware-run-desc">Flowchart of what happens when you tap a firmware in FM1.Pocket: if FAST BUILDS is on and the firmware has a fast build, its own code runs as WebAssembly; otherwise, or if the fast build does not start, the emulator runs the FM-1's chip.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8a94a3"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3aa8d8"/></marker>
+        </defs>
+        <rect x="0" y="88" width="736" height="368" fill="#0d0f12"/>
+
+        <!-- Arrows (behind the nodes) -->
+        <line x1="160" y1="160" x2="208" y2="160" stroke="#8a94a3" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="372" y1="160" x2="476" y2="160" stroke="#3aa8d8" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <path d="M 292 216 V 316 Q 292 324 300 324 H 476" fill="none" stroke="#8a94a3" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="596" y1="196" x2="596" y2="284" stroke="#8a94a3" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+
+        <!-- Arrow labels -->
+        <rect x="410" y="140" width="28" height="12" rx="2" fill="#0d0f12"/>
+        <text x="424" y="149" fill="#3aa8d8" font-size="8" font-family="ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">YES</text>
+        <rect x="300" y="254" width="24" height="12" rx="2" fill="#0d0f12"/>
+        <text x="312" y="263" fill="#7d8796" font-size="8" font-family="ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">NO</text>
+        <rect x="604" y="234" width="84" height="12" rx="2" fill="#0d0f12"/>
+        <text x="646" y="243" fill="#7d8796" font-size="8" font-family="ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">DID NOT START</text>
+
+        <!-- Start -->
+        <rect x="24" y="136" width="136" height="48" rx="20" fill="rgba(232,236,241,0.03)" stroke="rgba(232,236,241,0.30)" stroke-width="1"/>
+        <text x="92" y="158" fill="#e8ecf1" font-size="12" font-weight="600" font-family="system-ui, sans-serif" text-anchor="middle">Tap a firmware</text>
+        <text x="92" y="173" fill="#8a94a3" font-size="9" font-family="ui-monospace, monospace" text-anchor="middle">carousel or FIRMWARE</text>
+
+        <!-- Decision -->
+        <polygon points="292,104 372,160 292,216 212,160" fill="#161a20" stroke="#e8ecf1" stroke-width="1"/>
+        <text x="292" y="157" fill="#e8ecf1" font-size="12" font-weight="600" font-family="system-ui, sans-serif" text-anchor="middle">FAST BUILDS on</text>
+        <text x="292" y="172" fill="#e8ecf1" font-size="12" font-weight="600" font-family="system-ui, sans-serif" text-anchor="middle">and FAST on it?</text>
+
+        <!-- Fast build (focal) -->
+        <rect x="480" y="124" width="232" height="72" rx="6" fill="#0d0f12"/>
+        <rect x="480" y="124" width="232" height="72" rx="6" fill="rgba(58,168,216,0.12)" stroke="#3aa8d8" stroke-width="1"/>
+        <text x="596" y="152" fill="#e8ecf1" font-size="14" font-weight="600" font-family="system-ui, sans-serif" text-anchor="middle">Fast build</text>
+        <text x="596" y="169" fill="#8a94a3" font-size="9" font-family="ui-monospace, monospace" text-anchor="middle">its own code, as WebAssembly</text>
+        <text x="596" y="183" fill="#8a94a3" font-size="9" font-family="ui-monospace, monospace" text-anchor="middle">smooth even on slow phones</text>
+
+        <!-- Emulator -->
+        <rect x="480" y="288" width="232" height="72" rx="6" fill="#0d0f12"/>
+        <rect x="480" y="288" width="232" height="72" rx="6" fill="#161a20" stroke="#e8ecf1" stroke-width="1"/>
+        <text x="596" y="316" fill="#e8ecf1" font-size="14" font-weight="600" font-family="system-ui, sans-serif" text-anchor="middle">Emulator</text>
+        <text x="596" y="333" fill="#8a94a3" font-size="9" font-family="ui-monospace, monospace" text-anchor="middle">the FM-1's chip, as on the unit</text>
+        <text x="596" y="347" fill="#8a94a3" font-size="9" font-family="ui-monospace, monospace" text-anchor="middle">its speed: CPU CLOCK</text>
+
+        <!-- Legend -->
+        <line x1="24" y1="392" x2="712" y2="392" stroke="rgba(232,236,241,0.12)" stroke-width="0.8"/>
+        <text x="24" y="412" fill="#8a94a3" font-size="8" font-family="ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+        <rect x="24" y="428" width="24" height="12" rx="2" fill="rgba(58,168,216,0.12)" stroke="#3aa8d8" stroke-width="1"/>
+        <text x="56" y="438" fill="#8a94a3" font-size="9" font-family="system-ui, sans-serif">Used whenever it can be</text>
+        <line x1="216" y1="434" x2="244" y2="434" stroke="#8a94a3" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <text x="252" y="438" fill="#8a94a3" font-size="9" font-family="system-ui, sans-serif">Only if the fast build fails to start</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
