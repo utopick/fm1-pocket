@@ -256,16 +256,15 @@ class Real(unittest.TestCase):
         self.js("document.querySelector('#menuClose').click(); offered = null; REAL.sync = false")
         self.js("realOffer()")
         self.assertFalse(self.js("return document.querySelector('#sure').hidden"), "the main screen asks")
-        self.assertIn("USE THE REAL FM-1", self.text("#sureOpt"))
+        self.assertIn("LINK THE REAL FM-1", self.text("#sureOpt"))
         self.js("document.querySelector('#sureNo') && document.querySelector('#sureNo').click()")
         self.js("realOffer()")
         self.assertTrue(self.js("return document.querySelector('#sure').hidden"), "once per unit")
 
-    def test_exit_shows_only_when_the_app_runs_full_screen(self):
-        self.assertTrue(self.js("return document.querySelector('#appExit').hidden"), "a browser tab: no EXIT")
-        self.js("document.documentElement.requestFullscreen().catch(() => {})"); time.sleep(0.8)
-        if self.js("return !!document.fullscreenElement"):
-            self.assertFalse(self.js("return document.querySelector('#appExit').hidden"), "full screen: EXIT shows")
+    def test_exit_is_on_the_rail_and_closes_the_android_app(self):
+        self.assertFalse(self.js("return document.querySelector('#railExit').hidden"), "EXIT is always at the foot of the rail")
+        self.js("window.FM1Native = { exit: () => (window.__exited = true) }; document.querySelector('#railExit').click()")
+        self.assertTrue(self.js("return window.__exited === true"), "the Android app is asked to close"); self.js("delete window.FM1Native")
 
     def test_sound_that_drops_out_with_time_to_spare_offers_a_larger_buffer(self):
         late = "soundLate = () => true; run = { f: { name: 'X' } }; Object.assign(perf, { busy: 0, span: 0, emu: 0, idle: 0, t: 0, secs: 9, bad: 2, asked: false }); keepUp({ busy: 9, quanta: 10, frames: 128, emulated: 29, idle: 0 })"
