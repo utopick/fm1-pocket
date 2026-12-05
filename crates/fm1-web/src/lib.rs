@@ -121,6 +121,7 @@ impl Machine {
         soc.periph.skip_idle = true;
         soc.lcd_timed = unsafe { LCD_TIMED };
         soc.cpu1_survives = unsafe { CPU1_SURVIVES };
+        if unsafe { USB } { soc.usb_plug(); }
         // (before the boot: the board sets the flash chip's id from it)
         soc.set_flash_part(flash_part(unsafe { FLASH_PART }));
         let mut cpu = Cpu::new(entry);
@@ -194,6 +195,12 @@ impl Machine {
 
 static mut M: Option<Machine> = None;
 static mut JIT: bool = false;
+/// `fm1_usb`: the next boot's machine has a USB cable to a host
+static mut USB: bool = false;
+/// The firmware's MIDI clock, start, continue and stop bytes over USB since the page last read them
+const MIDI_OUT_CAP: usize = 256;
+static mut MIDI_OUT: [u8; MIDI_OUT_CAP] = [0; MIDI_OUT_CAP];
+static mut MIDI_OUT_LEN: u32 = 0;
 static mut JIT_PER_RENDER: u32 = 0;
 static mut AHEAD: u32 = 0;
 /// `fm1_lcd_timed`: the next boot's `Soc::lcd_timed`
@@ -411,6 +418,18 @@ pub extern "C" fn fm1_render(frames: u32, max_insns: u32) -> u32 {
         m.audio.extend(m.soc.periph.audio.drain(..));
     }
     m.pace.end();
+    if m.soc.usb.cable {
+        // what the firmware sends the host: its clock, start, continue and stop are kept for the page (fm1_midi_out),
+        // the rest is dropped so it does not pile up
+        for msg in m.soc.usb.midi_take() {
+            if let [b @ (0xf8 | 0xfa | 0xfb | 0xfc)] = msg[..] {
+                unsafe {
+                    if (MIDI_OUT_LEN as usize) < MIDI_OUT_CAP { MIDI_OUT[MIDI_OUT_LEN as usize] = b; MIDI_OUT_LEN += 1; }
+                }
+            }
+        }
+        m.soc.usb.events.clear();
+    }
     unsafe { INSNS += spent as u64 };
     let have = (m.audio.len() / 2).min(frames);
     #[allow(static_mut_refs)]
@@ -450,6 +469,30 @@ fn flash_part(n: u32) -> fm1_soc::FlashPart {
 pub extern "C" fn fm1_flash_part(part: u32) {
     unsafe { FLASH_PART = part };
     if let Some(m) = machine() { m.soc.set_flash_part(flash_part(part)); }
+}
+
+/// A USB cable to a host (usb.rs) from the next boot on, or none (0, the default). Without one the chip's
+/// USB never answers, and a firmware that keeps trying to start it stalls each time: Dinghy's usb.c tries
+/// once a second and waits 25 ms, which empties Demake's 17 ms of sound (a gap a second).
+#[no_mangle]
+pub extern "C" fn fm1_usb(on: u32) {
+    unsafe { USB = on != 0 };
+}
+
+/// Where the firmware's MIDI clock bytes are (with a USB cable: `fm1_usb`); read them right after `fm1_midi_out_len`.
+#[no_mangle]
+pub extern "C" fn fm1_midi_out() -> *const u8 {
+    std::ptr::addr_of!(MIDI_OUT) as *const u8
+}
+
+/// How many clock, start, continue and stop bytes the firmware sent since the last call (and they count as read).
+#[no_mangle]
+pub extern "C" fn fm1_midi_out_len() -> u32 {
+    unsafe {
+        let n = MIDI_OUT_LEN;
+        MIDI_OUT_LEN = 0;
+        n
+    }
 }
 
 /// Before the boot, or for the machine running.
