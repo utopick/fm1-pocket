@@ -595,20 +595,24 @@
       .xpbar .name b { color: var(--lit); }
       .xpbar .gap { flex: 1; }
       .xpTabs { display: flex; gap: 6px; }
-      .xpTabs button { width: 86px; }
+      .xpTabs button { width: 80px; }
       .xpLed { display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; background: #0c1016; color: #5f7a6b; font: 800 10px ui-monospace, Menlo, monospace; letter-spacing: 1px; min-width: 84px; justify-content: center; }
       .xpLed::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2a3a31; }
       .xpLed.act { color: #9fd8b4; }
       .xpLed.act::before { background: var(--go); box-shadow: 0 0 7px var(--go); }
-      .xpTrack { flex: 1; min-height: 0; display: flex; width: 400%; transition: transform 0.25s ease; }
-      #xp[data-pane="2"] .xpTrack { transform: translateX(-25%); }
-      #xp[data-pane="3"] .xpTrack { transform: translateX(-50%); }
-      #xp[data-pane="4"] .xpTrack { transform: translateX(-75%); }
-      .xpTrack > section { flex: 0 0 25%; width: 25%; min-width: 0; min-height: 0; padding: 0 2px; display: grid; gap: 8px; visibility: hidden; }
-      #xp[data-pane="1"] #panePed, #xp[data-pane="2"] #paneFx, #xp[data-pane="3"] #paneSmp, #xp[data-pane="4"] #paneSeq { visibility: visible; }
+      .xpTrack { flex: 1; min-height: 0; display: flex; width: 500%; transition: transform 0.25s ease; }
+      #xp[data-pane="2"] .xpTrack { transform: translateX(-20%); }
+      #xp[data-pane="3"] .xpTrack { transform: translateX(-40%); }
+      #xp[data-pane="4"] .xpTrack { transform: translateX(-60%); }
+      #xp[data-pane="5"] .xpTrack { transform: translateX(-80%); }
+      .xpTrack > section { flex: 0 0 20%; width: 20%; min-width: 0; min-height: 0; padding: 0 2px; display: grid; gap: 8px; visibility: hidden; }
+      #xp[data-pane="1"] #panePed, #xp[data-pane="2"] #paneFx, #xp[data-pane="3"] #paneSmp, #xp[data-pane="4"] #paneSeq, #xp[data-pane="5"] #paneSong { visibility: visible; }
       /* SAMPLER: eight pads on the left, the chosen pad on the right, a bar under both */
-      #paneSmp { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 46px; }
+      #paneSmp { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 46px minmax(0, 1fr) 46px; }
       #paneSmp .xpFoot { grid-column: 1 / -1; }
+      #xp #smpSync { width: 190px; }
+      #smpPads .xpad.wait::before { background: var(--lit); opacity: 0.45; animation: smpBlink 0.5s steps(2) infinite; }
+      @keyframes smpBlink { 50% { opacity: 1; } }
       #smpPads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px; }
       #smpPads .xpad.sel { outline: 2px solid var(--lit); outline-offset: 1px; }
       #smpPads .xpad.empty { opacity: 0.55; }
@@ -632,6 +636,23 @@
       #xp #seqGrid .st.on { background: linear-gradient(color-mix(in srgb, var(--btn1), var(--lit) 70%), color-mix(in srgb, var(--btn2), var(--lit) 55%)); }
       #xp #seqGrid .st.now { box-shadow: inset 0 0 0 2px #fff, 0 3px 0 #0009; }
       #xp #seqGrid .row-loop .st, #xp #seqGrid .row-off .st, #xp #seqGrid .row-none .st { opacity: 0.35; }
+      /* SONG: the transport on the left, the squares read left to right and top to bottom, each with its loop sign under it */
+      #paneSong { position: relative; grid-template-columns: 96px minmax(0, 1fr); }
+      #songSide { display: flex; flex-direction: column; gap: 6px; }
+      #songSide button { flex: 1; min-height: 30px !important; padding: 2px !important; }
+      #songSide .xpLcd { flex: none; text-align: center; padding: 4px 2px; white-space: normal; font-size: 10px; }
+      #songGrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 5px; }
+      #songGrid .slot { display: flex; flex-direction: column; gap: 2px; min-width: 0; min-height: 0; }
+      #xp #songGrid button { flex: 1; min-height: 0; min-width: 0; padding: 1px; border-radius: 6px; font-size: 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; line-height: 1.15; }
+      #xp #songGrid button.empty { background: #0000; box-shadow: inset 0 0 0 1px var(--rim); color: var(--silk); opacity: 0.45; }
+      #xp #songGrid button.pat { background: linear-gradient(color-mix(in srgb, var(--btn1), var(--go) 40%), color-mix(in srgb, var(--btn2), var(--go) 30%)); }
+      #xp #songGrid button.now { box-shadow: inset 0 0 0 2px #fff, 0 3px 0 #0009; }
+      #songGrid button small { font: 600 7px system-ui, sans-serif; opacity: 0.8; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      #songGrid .mk { flex: none; height: 13px; text-align: center; font: 900 10px/13px ui-monospace, Menlo, monospace; color: var(--lit); white-space: nowrap; }
+      #songPick { position: absolute; inset: 0 2px; z-index: 3; display: flex; flex-direction: column; gap: 8px; background: var(--tray); }
+      #songPick[hidden] { display: none; }
+      #songPickList { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 6px; }
+      #songPickList button small { display: block; font: 600 8px system-ui, sans-serif; opacity: 0.75; }
       #xp #seqGrid .row-loop .st { background: linear-gradient(color-mix(in srgb, var(--btn1), var(--go) 45%), color-mix(in srgb, var(--btn2), var(--go) 35%)); }
       .xpWell { background: var(--tray); border-radius: 14px; padding: 8px; box-shadow: inset 0 0 0 1px var(--rim), inset 0 2px 6px #000a; min-width: 0; min-height: 0; }
       .xpLcd { background: #0c1016; color: #9fd8b4; border-radius: 6px; padding: 5px 9px; font: 700 11px ui-monospace, Menlo, monospace; letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: inset 0 0 0 1px #000, inset 0 2px 6px #000; }
@@ -772,10 +793,7 @@
       <div id="kb"></div>
       <div id="xpDock" data-notr>
         <span class="tag">APP ONLY</span>
-        <button id="dockPed" title="PEDALS">PEDALS</button>
-        <button id="dockFx" title="LIVE FX">LIVE FX</button>
-        <button id="dockSmp" title="SAMPLER">SAMPLER</button>
-        <button id="dockSeq" title="SEQ">SEQ</button>
+        <button id="xpOpen" title="FM-1 EXP">PEDALS · FX · SAMPLER · SEQ · SONG</button>
       </div>
     </div>
     <div id="xp" data-notr inert aria-hidden="true" data-pane="1">
@@ -787,6 +805,7 @@
           <button id="tabFx" title="LIVE FX">LIVE FX</button>
           <button id="tabSmp" title="SAMPLER">SAMPLER</button>
           <button id="tabSeq" title="SEQ">SEQ</button>
+          <button id="tabSong" title="SONG">SONG</button>
         </div>
         <span class="gap"></span>
         <span id="xpLed" class="xpLed" role="status">BYPASS</span>
@@ -816,6 +835,11 @@
           </div>
         </section>
         <section id="paneSmp">
+          <div class="xpFoot xpWell" style="grid-column: 1 / -1">
+            <button id="smpLooper" title="LOOPER"></button>
+            <button id="smpSync" title="SYNC TO START"></button>
+            <div class="xpLcd" id="smpLoops"></div>
+          </div>
           <div id="smpPads" class="xpWell"></div>
           <div id="smpCard" class="xpWell">
             <canvas id="smpWave" width="480" height="120"></canvas>
@@ -837,6 +861,18 @@
             <button id="seqClear" title="CLEAR">CLEAR</button>
           </div>
           <div id="seqGrid" class="xpWell"></div>
+        </section>
+        <section id="paneSong">
+          <div id="songSide" class="xpWell">
+            <button id="songPlay" title="PLAY"></button>
+            <div class="xpLcd" id="songInfo"></div>
+            <button id="songClear" title="CLEAR"></button>
+          </div>
+          <div id="songGrid" class="xpWell"></div>
+          <div id="songPick" class="xpWell" hidden>
+            <div class="xpLcd" id="songPickInfo"></div>
+            <div id="songPickList"></div>
+          </div>
         </section>
       </div>
     </div>
@@ -3435,12 +3471,14 @@
           "**INSTALL ON MY FM-1** appears on each firmware card once the unit is in the protector's MIDI mode and a backup of it shows the protector, so there is no custom firmware without the protector. The app walks you through whatever is missing: it offers to make the backup, and on a unit without the protector it offers to install it right there. Before it installs, it offers to save the presets and songs of the firmware on the unit in this browser, and when you later install that same firmware again, in the same version, it offers to put them back. The unit checks the package before it erases anything. To put the unit's original flash back, use M-Flasher with your backup.",
           "## Firmwares",
           "**SEARCH FIRMWARE** searches by name, author or text, with two filters: the firmwares that save on FM-1s with the newer flash chip, and the ones with a fast build. **MANUAL** on a card shows the firmware's own manual from its repository, or its README when it has none, and keeps it on this device once read. In the carousel (press the screen) the middle card has its own **MANUAL** button too.",
-          "## PEDALS, LIVE FX, SAMPLER and SEQ (this app only)",
-          "The four tabs on the right edge of the FM-1, **PEDALS**, **LIVE FX**, **SAMPLER** and **SEQ**, are not part of the FM-1: they are an expansion this app adds, so the sound of any firmware can go through pedals and effects before it reaches the speakers. Tap a tab, or swipe left from the edge; swipe right (or tap **FM-1**) to come back.",
+          "## PEDALS, LIVE FX, SAMPLER, SEQ and SONG (this app only)",
+          "The button on the right edge of the FM-1 opens the **FM-1 EXP** panel, which is not part of the FM-1: it is an expansion this app adds, with five tabs, **PEDALS**, **LIVE FX**, **SAMPLER**, **SEQ** and **SONG**, so the sound of any firmware can go through pedals and effects, be recorded, and be played back in patterns and songs. Tap the button, or swipe left from the edge, and it opens on the tab you saw last. Swipe left and right to go from tab to tab, and swipe right from the first one (or tap **FM-1**) to come back.",
           "**PEDALS** has the units of PLAY.Pocket's pedal board: pedals, amps and cabs, drawn as they are in PLAY. Tap a unit in the list to choose it and tap it again, or **ON**, or the footswitch on the drawing, to turn it on. Drag the knobs of the drawing up or down, and **EARLIER** and **LATER** move the unit in the chain, which is shown along the bottom. **BOARD**, at the right of PEDALS, AMPS and CABS, opens the pedal board: every unit as a square in the order of the chain. Tap a square to turn it on or off, drag it onto another place to move it (the chain changes the same as with EARLIER and LATER), and hold it to open it. **LIVE FX** has twenty-four pads for the whole sound: octave up and down, unison, fifth, choir, alien, robot and megaphone, filters, radio, phone, underwater, lo-fi, tape, crunch, drive, flanger, stutter, gate, echo and reverb. With **LATCH** a tap turns one on or off, and with **HOLD** it plays while you hold it.",
           "With nothing on (**BYPASS** at the top right) the sound goes out exactly as the FM-1 made it. Your pedals are kept on this device. In the Android app they work too, but while something is on the sound comes about 50 ms later, because it goes through the page.",
           "**SAMPLER** records the FM-1's sound, as you hear it with its pedals and effects, onto eight pads. Choose a pad, press **REC** and play: the recording lasts the length shown (1, 2, 4 or 8 bars at the tempo), or with **FREE** until you press REC again. With **QUANT ON** a recording starts on the next bar while the sequencer plays, and a FREE one ends on a whole beat, so it loops cleanly. A pad keeps the name of the firmware it came from and stays on this device, so you can record a bass from one firmware, switch to another and play over it. Tap a pad to hear it and again to stop it, and **CLEAR** erases it. **MAIN REC ON** puts a **REC** button on the left rail of the main screen, which records onto the chosen pad, or the first empty one, without opening SAMPLER.",
           "**SEQ** plays the pads in time. Each pad has a row of sixteen steps (one bar), and its first button switches it between **STEP** (it plays on the lit steps), **LOOP** (it plays whole, again and again, from each bar it fits) and **OFF**. **PLAY** starts and stops it, **−** and **+** change the tempo (hold for ten at a time), **TAP** sets it from four taps, and **CLEAR** turns every step off. When a MIDI clock comes in, from a controller or the real FM-1, the sequencer follows it, with its start and stop, and goes back to its own tempo when the clock stops. A pad recorded at another tempo plays faster or slower to fit, and higher or lower too, as on a hardware sampler. The pads are not recorded again and do not go through the pedals.",
+          "At the top of SAMPLER, **LOOPER** makes the pads loop: tap a pad and it starts on the next beat and keeps playing, again and again in time, until you tap it again, when it stops on the next beat. Tap several pads to layer them. With **SYNC TO START** they start and stop at the start of the next bar instead. If nothing was playing, the first loop starts the clock, and the clock stops when the last loop does.",
+          "**SONG** puts the pads and the SEQ pattern in order. It has forty-eight squares, and the song reads them from left to right and from top to bottom, each one playing for its length (a pad for its beats, the pattern for one bar). Tap an empty square to choose what goes in it. Tap a full one to hear it and to change the sign under it, which goes round no sign, **‖: START** (a loop starts here) and **:‖ ×1** to **×4**: when the song reaches a repeat sign it goes back to the nearest start sign before it (or to the first square) that many times, and then goes on. Hold a full square to change it or empty it. **PLAY** plays the song from the first square and it stops at the end, and **CLEAR** empties every square. If SEQ or the looper is already playing, the song joins them on the next bar.",
           "## MIDI",
           "**CONNECT MIDI** finds your keyboards and controllers, and their keys play the FM-1 through its MIDI IN. On known controllers (Akai MPK mini, Launchkey) the knobs and pads start on the FM-1's controls. Knobs 1 to 4 are MASTER, SELECT, PRESETS and ALGORITHM, and knobs 5 to 8 are KNOB1 to KNOB4. Pads 1 to 4 are HOME, SAVE, ARP and SEQ, and pads 5 to 8 are FX, SEL, ENV and LFO. While you hold the sustain pedal, which is the MOD key, pads 1 to 6 become PLAY, REC, the view, the power, EDIT and GLO, and pad 8 opens the menu. A Launchkey with 16 pads has the FM-1's twelve buttons on its first six columns, then OCT- and OCT+ over the view and the menu.",
           "**DEVICE** shows a drawing of your controller. Tap a control on it, choose what it does and press LEARN to bind the real one. A controller's knob has ends but the FM-1's knobs have none, so turn it back and forth to keep going. **MAP** learns your controller step by step and saves the result, **MOD** turns the second set of pads and knobs that the sustain pedal gives on or off, and **LIGHTS** shows the FM-1's button lights on the pads of a controller that has them, such as the Launchkey.",
@@ -3476,12 +3514,14 @@
           "**INSTALAR EN MI FM-1** aparece en cada tarjeta de firmware cuando el aparato está en el modo MIDI del protector y una copia suya muestra el protector, así que sin protector no hay firmware propio. La app te guía por lo que falte: ofrece hacer la copia, y en un aparato sin protector ofrece instalarlo ahí mismo. Antes de instalar, ofrece guardar en este navegador los sonidos y canciones del firmware que tiene el aparato, y cuando más tarde vuelves a instalar ese mismo firmware, en la misma versión, ofrece devolverlos. El aparato comprueba el paquete antes de borrar nada. Para devolver la flash original del aparato, usa M-Flasher con tu copia.",
           "## Firmwares",
           "**BUSCAR FIRMWARE** busca por nombre, autor o texto, con dos filtros: los firmwares que guardan en los FM-1 con el chip de flash nuevo, y los que tienen versión rápida. **MANUAL** en una tarjeta muestra el manual del firmware sacado de su repositorio, o su README si no tiene, y lo guarda en este dispositivo al leerlo. En el carrusel (pulsa la pantalla) la tarjeta del centro también tiene su botón **MANUAL**.",
-          "## PEDALS, LIVE FX, SAMPLER y SEQ (solo esta app)",
-          "Las cuatro pestañas del borde derecho del FM-1, **PEDALS**, **LIVE FX**, **SAMPLER** y **SEQ**, no son parte del FM-1: son una ampliación que añade esta app, para que el sonido de cualquier firmware pase por pedales y efectos antes de llegar a los altavoces. Toca una pestaña, o desliza a la izquierda desde el borde; desliza a la derecha (o toca **FM-1**) para volver.",
+          "## PEDALS, LIVE FX, SAMPLER, SEQ y SONG (solo esta app)",
+          "El botón del borde derecho del FM-1 abre el panel **FM-1 EXP**, que no es parte del FM-1: es una ampliación que añade esta app, con cinco pestañas, **PEDALS**, **LIVE FX**, **SAMPLER**, **SEQ** y **SONG**, para que el sonido de cualquier firmware pase por pedales y efectos, se grabe y vuelva a sonar en patrones y canciones. Toca el botón, o desliza a la izquierda desde el borde, y se abre en la pestaña que viste la última vez. Desliza a izquierda y derecha para pasar de una pestaña a otra, y a la derecha desde la primera (o toca **FM-1**) para volver.",
           "**PEDALS** tiene las unidades de la pedalera de PLAY.Pocket: pedales, amplis y cajas, dibujados como en PLAY. Toca una unidad de la lista para elegirla y tócala otra vez, o **ON**, o el pedal de pie del dibujo, para encenderla. Arrastra arriba o abajo los mandos del dibujo, y **ANTES** y **DESPUÉS** mueven la unidad en la cadena, que se ve abajo. **BOARD**, a la derecha de PEDALS, AMPS y CABS, abre la pedalera: cada unidad es un cuadrado, en el orden de la cadena. Toca un cuadrado para encenderlo o apagarlo, arrástralo a otro sitio para moverlo (la cadena cambia igual que con ANTES y DESPUÉS) y mantenlo pulsado para abrirlo. **LIVE FX** tiene veinticuatro pads para todo el sonido: octava arriba y abajo, unísono, quinta, coro, alien, robot y megáfono, filtros, radio, teléfono, bajo el agua, lo-fi, cinta, crunch, drive, flanger, stutter, puerta, eco y reverb. Con **LATCH** un toque enciende o apaga uno, y con **HOLD** suena mientras lo mantienes pulsado.",
           "Sin nada encendido (**BYPASS** arriba a la derecha) el sonido sale exactamente como lo hace el FM-1. Tus pedales se guardan en este dispositivo. En la app de Android también funcionan, pero mientras algo está encendido el sonido llega unos 50 ms más tarde, porque pasa por la página.",
           "**SAMPLER** graba el sonido del FM-1, tal como lo oyes con sus pedales y efectos, en ocho pads. Elige un pad, pulsa **REC** y toca: la grabación dura lo que pone (1, 2, 4 u 8 compases al tempo), o con **LIBRE** hasta que pulses REC otra vez. Con **CUANT. SÍ** una grabación empieza en el próximo compás mientras suena el secuenciador, y una LIBRE acaba en un tiempo entero, así que hace bucle limpio. Un pad guarda el nombre del firmware del que viene y se queda en este dispositivo, así que puedes grabar un bajo con un firmware, cambiar a otro y tocar encima. Toca un pad para oírlo y otra vez para pararlo, y **BORRAR** lo elimina. **REC PRINC. SÍ** pone un botón **REC** en la barra izquierda de la pantalla principal, que graba en el pad elegido, o en el primero vacío, sin abrir SAMPLER.",
           "**SEQ** toca los pads a tiempo. Cada pad tiene una fila de dieciséis pasos (un compás), y su primer botón lo cambia entre **STEP** (suena en los pasos encendidos), **LOOP** (suena entero, una y otra vez, desde cada compás en que cabe) y **OFF**. **PLAY** lo arranca y lo para, **−** y **+** cambian el tempo (mantén para ir de diez en diez), **TAP** lo fija con cuatro toques, y **BORRAR** apaga todos los pasos. Cuando llega un reloj MIDI, de un controlador o del FM-1 real, el secuenciador lo sigue, con su arranque y su parada, y vuelve a su propio tempo cuando el reloj deja de llegar. Un pad grabado a otro tempo suena más rápido o más lento para encajar, y también más agudo o más grave, como en un sampler de verdad. Los pads no se vuelven a grabar y no pasan por los pedales.",
+          "Arriba en SAMPLER, **LOOPER** hace que los pads suenen en bucle: toca un pad y empieza en el próximo tiempo y sigue sonando, una y otra vez a tiempo, hasta que lo vuelvas a tocar, y entonces para en el próximo tiempo. Toca varios pads para juntarlos. Con **AL COMPÁS** empiezan y paran al principio del próximo compás. Si no sonaba nada, el primer bucle arranca el reloj, y el reloj para cuando para el último bucle.",
+          "**SONG** pone en orden los pads y el patrón de SEQ. Tiene cuarenta y ocho cuadros, y la canción los lee de izquierda a derecha y de arriba abajo, y cada uno suena lo que dura (un pad sus tiempos, el patrón un compás). Toca un cuadro vacío para elegir qué va en él. Toca uno lleno para oírlo y cambiar el signo que tiene debajo, que pasa por ningún signo, **‖: START** (aquí empieza un bucle) y **:‖ ×1** a **×4**: cuando la canción llega a un signo de repetición vuelve al signo de inicio más cercano antes de él (o al primer cuadro) ese número de veces, y luego sigue. Mantén un cuadro lleno para cambiarlo o vaciarlo. **PLAY** toca la canción desde el primer cuadro y para al final, y **BORRAR** vacía todos los cuadros. Si SEQ o el looper ya suenan, la canción se une a ellos en el próximo compás.",
           "## MIDI",
           "**CONECTAR MIDI** busca tus teclados y controladores, y sus teclas tocan el FM-1 por su MIDI IN. En los controladores conocidos (Akai MPK mini, Launchkey) los potes y los pads empiezan en los controles del FM-1. Los potes 1 a 4 son MASTER, SELECT, PRESETS y ALGORITHM, y los potes 5 a 8 son KNOB1 a KNOB4. Los pads 1 a 4 son HOME, SAVE, ARP y SEQ, y los pads 5 a 8 son FX, SEL, ENV y LFO. Mientras mantienes el pedal de sustain, que es la tecla MOD, los pads 1 a 6 pasan a ser PLAY, REC, la vista, el encendido, EDIT y GLO, y el pad 8 abre el menú. Un Launchkey con 16 pads tiene los doce botones del FM-1 en sus seis primeras columnas, y luego OCT- y OCT+ sobre la vista y el menú.",
           "**DISPOSITIVO** muestra un dibujo de tu controlador. Toca un control, elige qué hace y pulsa LEARN para enlazar el real. El pote de un controlador tiene topes pero los del FM-1 no, así que gíralo adelante y atrás para seguir. **MAPEAR** aprende tu controlador paso a paso y guarda el resultado, **MOD** activa o desactiva el segundo juego de pads y potes que da el pedal de sustain, y **LUCES** muestra las luces de los botones del FM-1 en los pads de un controlador que las tenga, como el Launchkey.",
@@ -4306,7 +4346,8 @@
       const saveRack = () => store("fm1.rack", JSON.stringify(rack));
       const live = new Set(); // the live FX pads that are on now (not saved: they are played)
       const held = new Map(); // pointer -> pad, in HOLD mode
-      let xp = 0, // 0 the device, 1 FX, 2 PEDALS
+      let xpLast = 1; // the screen the dock opens: the last one seen
+      let xp = 0, // 0 the device, 1 PEDALS, 2 FX, 3 SAMPLER, 4 SEQ, 5 SONG
         fxe = null, // the engine, while the sound runs
         fxOn = false, // is the chain wired between the emulator and the speakers?
         pKind = "pedal",
@@ -4329,8 +4370,7 @@
         $("#xpLed").textContent = n ? T("ACTIVE · ", "ACTIVO · ") + n : T("BYPASS", "BYPASS");
         $("#xpLed").classList.toggle("act", n > 0);
         $("#xpLed").title = n ? T("The sound goes through " + n + " pedals and effects", "El sonido pasa por " + n + " pedales y efectos") : T("Nothing is on: the sound goes straight out, as the FM-1 makes it", "Nada está encendido: el sonido sale directo, tal como lo hace el FM-1");
-        $("#dockFx").classList.toggle("lit", live.size > 0);
-        $("#dockPed").classList.toggle("lit", FXE.FX.some((p) => rack.u[p.id].on));
+        dockLit();
       }
       window.fxInfo = () => ({ active: fxOn, chain: fxe ? fxe.chain.slice() : [], rack: JSON.parse(JSON.stringify(rack)) }); // for tests/fx.py
       // ---- the screens
@@ -4340,9 +4380,10 @@
         o.classList.toggle("open", n > 0);
         o.inert = n === 0;
         o.setAttribute("aria-hidden", n === 0);
-        if (n) o.dataset.pane = n;
-        ["#tabPed", "#tabFx", "#tabSmp", "#tabSeq"].forEach((t, i) => $(t).classList.toggle("on", n === i + 1));
+        if (n) (o.dataset.pane = n), (xpLast = n);
+        ["#tabPed", "#tabFx", "#tabSmp", "#tabSeq", "#tabSong"].forEach((t, i) => $(t).classList.toggle("on", n === i + 1));
         if (n === 3 && say) toast(T("SAMPLER: record the FM-1's sound onto a pad, then play it here or in SEQ", "SAMPLER: graba el sonido del FM-1 en un pad, y luego tócalo aquí o en SEQ"));
+        else if (n === 5 && say) toast(T("SONG: tap a square to fill it, tap a full one to hear it and set its loop sign, hold it to change it", "SONG: toca un cuadro para llenarlo, toca uno lleno para oírlo y poner su signo de bucle, mantenlo para cambiarlo"));
         else if (n === 4 && say) toast(T("SEQ: the pads on sixteen steps, or as loops, in time", "SEQ: los pads en dieciséis pasos, o en bucle, a tiempo"));
         else if (n && say) toast(n === 2 ? T("LIVE FX: live effects on the whole sound. Tap a pad, or hold it", "LIVE FX: efectos en vivo sobre todo el sonido. Toca un pad, o mantenlo pulsado") : T("PEDALS: pedals, amps and cabs, in the order the sound goes through them", "PEDALS: pedales, amplis y cajas, en el orden por el que pasa el sonido"));
         else if (!n && say) toast(T("Back to the FM-1", "De vuelta al FM-1"));
@@ -4363,17 +4404,15 @@
         });
         for (const t of ["pointerup", "pointercancel"]) elm.addEventListener(t, () => (p = null));
       }
-      swipe($("#xpDock"), (d) => d > 0 && !xp && xpGo(1));
-      swipe($("#xp"), (d) => xpGo(Math.max(0, Math.min(4, xp + d))), ".kn, .knob, .xpad, #unitGrid button, #chain button, #xpBoard, #seqGrid");
-      $("#dockPed").onclick = () => xpGo(xp === 1 ? 0 : 1);
-      $("#dockFx").onclick = () => xpGo(xp === 2 ? 0 : 2);
+      swipe($("#xpDock"), (d) => d > 0 && !xp && xpGo(xpLast));
+      swipe($("#xp"), (d) => xpGo(Math.max(0, Math.min(5, xp + d))), ".kn, .knob, .xpad, #unitGrid button, #chain button, #xpBoard, #seqGrid, #songGrid, #songPick");
+      $("#xpOpen").onclick = () => xpGo(xp ? 0 : xpLast);
       $("#xpBack").onclick = () => xpGo(0);
       $("#tabPed").onclick = () => xpGo(1);
       $("#tabFx").onclick = () => xpGo(2);
-      $("#dockSmp").onclick = () => xpGo(xp === 3 ? 0 : 3);
-      $("#dockSeq").onclick = () => xpGo(xp === 4 ? 0 : 4);
       $("#tabSmp").onclick = () => xpGo(3);
       $("#tabSeq").onclick = () => xpGo(4);
+      $("#tabSong").onclick = () => xpGo(5);
       // ---- FX: the live pads
       function fxFace() {
         $("#fxPads").replaceChildren(
@@ -4689,10 +4728,11 @@
       // play on top. The pads are kept on this device in IndexedDB (smp:0 to smp:7) with the name of the firmware they came from, the
       // grid and the settings in fm1.seq. The tempo is the sequencer's own, or the MIDI clock of a controller or the real FM-1 while one comes.
       // ======================================================================
+      const SLOTS = 48, PAT = 8; // the song's squares; in a square, 0 to 7 is a pad, PAT the SEQ pattern, -1 nothing
       const PADS = 8, STEPS = 16, LENS = [0, 1, 2, 4, 8]; // record lengths in bars (0: FREE, until REC is pressed again)
       const MODES = ["step", "loop", "off"]; // a row plays its steps, or its pad as a loop from each bar it fits, or nothing
       const SQ = (() => {
-        const d = { bpm: 120, len: 2, quant: true, main: false, sel: 0, mode: Array(PADS).fill("step"), steps: Array.from({ length: PADS }, () => Array(STEPS).fill(false)) };
+        const d = { bpm: 120, len: 2, quant: true, main: false, sel: 0, looper: false, syncBar: false, song: Array(SLOTS).fill(-1), mark: Array(SLOTS).fill(0), mode: Array(PADS).fill("step"), steps: Array.from({ length: PADS }, () => Array(STEPS).fill(false)) };
         try { // read back, and checked: a hand-edited or old fm1.seq cannot break the screen
           const s = JSON.parse(stored("fm1.seq") || "null");
           if (s && typeof s === "object") {
@@ -4702,6 +4742,10 @@
             d.main = s.main === true;
             if (Number.isInteger(s.sel) && s.sel >= 0 && s.sel < PADS) d.sel = s.sel;
             if (Array.isArray(s.mode)) d.mode = d.mode.map((m, i) => (MODES.includes(s.mode[i]) ? s.mode[i] : m));
+            d.looper = s.looper === true;
+            d.syncBar = s.syncBar === true;
+            if (Array.isArray(s.song)) d.song = d.song.map((v, i) => (Number.isInteger(s.song[i]) && s.song[i] >= 0 && s.song[i] <= PAT ? s.song[i] : -1));
+            if (Array.isArray(s.mark)) d.mark = d.mark.map((v, i) => (Number.isInteger(s.mark[i]) && s.mark[i] >= -1 && s.mark[i] <= 4 ? s.mark[i] : 0)); // -1 start of a loop, 1 to 4 go back that many times
             if (Array.isArray(s.steps)) d.steps = d.steps.map((r, i) => r.map((_, j) => Array.isArray(s.steps[i]) && s.steps[i][j] === true));
           }
         } catch {}
@@ -4714,7 +4758,7 @@
         Number.isInteger(p.beats) && p.beats >= 1 && p.beats <= 128 && Number.isFinite(p.bpm) && p.bpm >= 20 && p.bpm <= 300 && Number.isFinite(p.sr) && p.sr >= 8000 && p.sr <= 192000
           ? { fw: String(p.fw || "").slice(0, 40), beats: p.beats, bpm: p.bpm, sr: p.sr, l: p.l, r: p.r }
           : null;
-      const tp = { on: false, ext: false, n: 0, next: 0, timer: 0, draw: 0, ticks: 0, lastTick: -1e9, gaps: [], heads: [], voices: Array(PADS).fill(null), taps: [] }; // the transport
+      const tp = { on: false, what: "seq", sg: null, ext: false, n: 0, next: 0, timer: 0, draw: 0, ticks: 0, lastTick: -1e9, gaps: [], heads: [], voices: Array(PADS).fill(null), taps: [] }; // the transport
       const sctx = () => (window.FM1Native ? nac : ac); // the context the firmware's sound plays in (the Android app: the page's own small one)
       const sixteenth = () => 15 / SQ.bpm;
       let sOut = null; // the pads' way to the speakers (not through the pedals, and not recorded again)
@@ -4758,14 +4802,74 @@
         if (v) try { v.stop(t); } catch {}
       }
       // the sixteenth n since PLAY, at time t: the steps that are on, the loops that start, and a recording waiting for the bar
+      // (tp.what: "seq" the grid, "song" the song, "loops" only the looper's pads)
       function stepAt(n, t) {
         const k = n % STEPS;
         if (take && take.t0 == null && k === 0) takeFrom(t);
+        if (tp.what === "seq") gridStep(n, t);
+        else if (tp.what === "song") songStep(n, t);
+        loopStep(n, t);
+        tp.heads.push([k, t, tp.what === "song" ? tp.sg.cur : -1]);
+      }
+      function gridStep(n, t) { // the SEQ grid's sixteenth n
         for (let i = 0; i < PADS; i++) {
           const p = pads[i];
-          if (p && (SQ.mode[i] === "loop" ? n % (p.beats * 4) === 0 : SQ.mode[i] === "step" && SQ.steps[i][k])) voice(i, t);
+          if (p && (SQ.mode[i] === "loop" ? n % (p.beats * 4) === 0 : SQ.mode[i] === "step" && SQ.steps[i][n % STEPS])) voice(i, t);
         }
-        tp.heads.push([k, t]);
+      }
+      // the song: a square plays for its length (a pad its beats, the pattern a bar), then the next full one. After a square with a
+      // repeat sign it goes back to the nearest start sign before it (or the first square), as many times as the sign says
+      const slotOk = (j) => SQ.song[j] === PAT || (SQ.song[j] >= 0 && !!pads[SQ.song[j]]);
+      const nextFull = (from) => { for (let j = from; j < SLOTS; j++) if (slotOk(j)) return j; return -1; };
+      function songNext(g) {
+        const c = g.cur;
+        if (c >= 0 && SQ.mark[c] > 0) {
+          if ((g.count[c] || 0) < SQ.mark[c]) {
+            g.count[c] = (g.count[c] || 0) + 1;
+            let b = c - 1;
+            while (b > 0 && SQ.mark[b] !== -1) b--;
+            return nextFull(Math.max(0, b));
+          }
+          g.count[c] = 0; // passed: it counts again next time the song comes here
+        }
+        return nextFull(c + 1);
+      }
+      function songStep(n, t) {
+        const g = tp.sg;
+        if (g.wait && n % STEPS) return; // started while the clock ran: from the next bar
+        g.wait = false;
+        if (g.left <= 0) {
+          const nx = songNext(g);
+          if (nx < 0) { // the end: the looper's pads go on, else everything stops when the last square ends
+            tp.what = "loops";
+            if (!lp.size) setTimeout(() => tp.on && tp.what === "loops" && !lp.size && sqStop(), Math.max(0, (t - sctx().currentTime) * 1000));
+            return setTimeout(sqFace);
+          }
+          g.cur = nx;
+          g.pat = 0;
+          const v = SQ.song[nx];
+          g.left = v === PAT ? STEPS : pads[v].beats * 4;
+          if (v !== PAT) voice(v, t);
+        }
+        if (SQ.song[g.cur] === PAT) gridStep(g.pat++, t);
+        g.left--;
+      }
+      // the looper: a pad pressed with LOOPER on starts on the next beat (on the next bar with SYNC TO START) and plays again and again
+      // in time; pressed again it stops on the next beat or bar
+      const lp = new Map(); // pad -> { n0 (the sixteenth it started on, null while it waits), stop }
+      function loopStep(n, t) {
+        const edge = SQ.syncBar ? n % STEPS === 0 : n % 4 === 0;
+        let changed = false;
+        for (const [i, L] of lp) {
+          const p = pads[i];
+          if (!p) { lp.delete(i); continue; }
+          if (L.n0 == null) {
+            if (edge) (L.n0 = n), voice(i, t), (changed = true);
+          } else if (L.stop && edge) (hush(i, t), lp.delete(i), (changed = true));
+          else if ((n - L.n0) % (p.beats * 4) === 0) voice(i, t);
+        }
+        if (changed) setTimeout(() => (padsLit(), loopsFace()), Math.max(0, (t - sctx().currentTime) * 1000));
+        if (changed && tp.what === "loops" && !lp.size) setTimeout(() => tp.on && tp.what === "loops" && !lp.size && sqStop(), Math.max(0, (t - sctx().currentTime) * 1000) + 30);
       }
       function pump() { // the sequencer's own clock: the steps of the next 120 ms are set in the audio clock, so a busy page does not shift them
         const c = sctx();
@@ -4774,12 +4878,13 @@
         while (tp.next < c.currentTime + 0.12) stepAt(tp.n++, tp.next), (tp.next += sixteenth());
       }
       const extNow = () => performance.now() - tp.lastTick < 400; // a MIDI clock is coming in
-      function sqPlay(ext) {
+      const songFrom = (wait) => ({ cur: -1, left: 0, pat: 0, count: {}, wait });
+      function sqPlay(ext, what = tp.what) {
         const c = sctx();
         if (!c || !padOut()) return toast(T("Turn the FM-1 on first", "Enciende primero el FM-1"));
         clearInterval(tp.timer);
         clearInterval(tp.draw);
-        Object.assign(tp, { on: true, ext: !!ext, n: 0, ticks: 0, next: c.currentTime + 0.05, heads: [] });
+        Object.assign(tp, { on: true, ext: !!ext, what, sg: songFrom(false), n: 0, ticks: 0, next: c.currentTime + 0.05, heads: [] });
         if (!tp.ext) (tp.timer = setInterval(pump, 25)), pump();
         tp.draw = setInterval(drawHead, 40);
         sqFace();
@@ -4789,8 +4894,11 @@
         clearInterval(tp.draw);
         tp.on = false;
         tp.heads = [];
+        lp.clear();
         for (let i = 0; i < PADS; i++) hush(i);
         padsLit();
+        for (const b of $$("#songGrid .now")) b.classList.remove("now");
+        loopsFace();
         if (take && take.t0 == null) takeEnd(true); // a recording still waiting for its bar
         for (const b of $$("#seqGrid .now")) b.classList.remove("now");
         sqFace();
@@ -4798,7 +4906,7 @@
       // the MIDI clock of a controller or the real FM-1: 24 ticks a beat, start, continue, stop
       function midiClock(st) {
         const now = performance.now();
-        if (st === 0xfa) return sqPlay(true);
+        if (st === 0xfa) return sqPlay(true, tp.what === "loops" ? "seq" : tp.what);
         if (st === 0xfb) return tp.on || ((tp.on = true), (tp.ext = true), (tp.draw = setInterval(drawHead, 40)), sqFace());
         if (st === 0xfc) return tp.on && sqStop();
         const gap = now - tp.lastTick;
@@ -4818,11 +4926,18 @@
         const c = sctx();
         if (!c) return sqStop();
         if (tp.ext && !extNow()) ((tp.ext = false), (tp.next = c.currentTime + 0.02), (tp.timer = setInterval(pump, 25)), sqFace());
-        let k = -1;
-        while (tp.heads.length && tp.heads[0][1] <= c.currentTime) k = tp.heads.shift()[0];
-        if (k < 0 || xp !== 4) return;
-        for (const b of $$("#seqGrid .now")) b.classList.remove("now");
-        for (const b of $$('#seqGrid .st[data-k="' + k + '"]')) b.classList.add("now");
+        let h = null;
+        while (tp.heads.length && tp.heads[0][1] <= c.currentTime) h = tp.heads.shift();
+        if (!h) return;
+        if (xp === 4) {
+          for (const b of $$("#seqGrid .now")) b.classList.remove("now");
+          for (const b of $$('#seqGrid .st[data-k="' + h[0] + '"]')) b.classList.add("now");
+        }
+        if (xp === 5 && !$('#songGrid button.now[data-j="' + h[2] + '"]')) {
+          for (const b of $$("#songGrid .now")) b.classList.remove("now");
+          if (h[2] >= 0) $('#songGrid button[data-j="' + h[2] + '"]').classList.add("now");
+          songInfo(h[2]);
+        }
       }
 
       // ---- recording: a worklet hears what reaches the speakers from the firmware and sends it in blocks with the time of each
@@ -4917,6 +5032,7 @@
         saveSq();
         smpFace();
         seqGridFace();
+        songFace();
         toast(T("Pad " + (t.i + 1) + ": " + p.beats + " beats of " + (p.fw || "the FM-1"), "Pad " + (t.i + 1) + ": " + p.beats + " tiempos de " + (p.fw || "el FM-1")) + (peak < 1e-3 ? T(" (silent: play while it records)", " (en silencio: toca mientras graba)") : ""), 2500);
       }
       function mainRec() { // the REC on the rail: the chosen pad if it is empty, else the first empty one
@@ -4931,7 +5047,33 @@
       const lenName = () => (SQ.len ? SQ.len + T(SQ.len > 1 ? " BARS" : " BAR", SQ.len > 1 ? " COMP." : " COMP.") : T("FREE", "LIBRE"));
       const clockName = () => (Math.round(SQ.bpm * 10) / 10) + " BPM · " + (tp.on && tp.ext ? T("MIDI CLOCK", "RELOJ MIDI") : extNow() ? T("MIDI CLOCK, STOPPED", "RELOJ MIDI, PARADO") : T("OWN CLOCK", "RELOJ PROPIO"));
       function padsLit() {
-        for (const b of $$("#smpPads .xpad")) b.classList.toggle("on", !!tp.voices[+b.dataset.i]);
+        for (const b of $$("#smpPads .xpad")) {
+          const L = lp.get(+b.dataset.i);
+          b.classList.toggle("on", !!tp.voices[+b.dataset.i] || !!(L && L.n0 != null));
+          b.classList.toggle("wait", !!L && (L.n0 == null || L.stop));
+        }
+      }
+      function loopsFace() {
+        $("#smpLooper").textContent = SQ.looper ? T("LOOPER ON", "LOOPER SÍ") : T("LOOPER OFF", "LOOPER NO");
+        $("#smpLooper").classList.toggle("on", SQ.looper);
+        $("#smpLooper").title = T("LOOPER: a pad you press keeps playing in a loop, in time, until you press it again. Tap to switch", "LOOPER: un pad que pulses sigue sonando en bucle, a tiempo, hasta que lo pulses otra vez. Toca para cambiar");
+        $("#smpSync").textContent = SQ.syncBar ? T("SYNC TO START ON", "AL COMPÁS SÍ") : T("SYNC TO START OFF", "AL COMPÁS NO");
+        $("#smpSync").classList.toggle("on", SQ.syncBar);
+        $("#smpSync").title = T("SYNC TO START: the looper's pads start and stop at the start of the bar, not on the next beat. Tap to switch", "AL COMPÁS: los pads del looper empiezan y paran al principio del compás, no en el próximo tiempo. Toca para cambiar");
+        const on = [...lp.keys()].sort((a, b) => a - b);
+        $("#smpLoops").textContent = !SQ.looper && !on.length ? T("PADS PLAY ONCE", "LOS PADS SUENAN UNA VEZ") : on.length ? T("LOOPING: PAD ", "EN BUCLE: PAD ") + on.map((i) => i + 1).join(" ") : T("TAP A PAD TO LOOP IT", "TOCA UN PAD PARA HACER BUCLE");
+      }
+      function loopPad(i) { // LOOPER: start or stop pad i's loop, on the next beat or bar; the clock starts if it was stopped
+        const L = lp.get(i);
+        if (!L) {
+          lp.set(i, { n0: null, stop: false });
+          if (!tp.on) sqPlay(extNow(), "loops");
+          if (!tp.on) return lp.delete(i);
+          toast(T("Pad " + (i + 1) + " loops from the next ", "Pad " + (i + 1) + " en bucle desde el próximo ") + (SQ.syncBar ? T("bar", "compás") : T("beat", "tiempo")), 900);
+        } else if (L.n0 == null) lp.delete(i);
+        else (L.stop = !L.stop), L.stop && toast(T("Pad " + (i + 1) + " stops on the next ", "Pad " + (i + 1) + " para en el próximo ") + (SQ.syncBar ? T("bar", "compás") : T("beat", "tiempo")), 900);
+        padsLit();
+        loopsFace();
       }
       function smpFace() {
         $("#smpPads").replaceChildren(
@@ -4944,6 +5086,8 @@
           }),
         );
         recFace();
+        loopsFace();
+        padsLit();
         drawWave();
       }
       function recFace() {
@@ -5005,11 +5149,18 @@
         for (let i = 0; i < PADS; i++) for (const b of $$('#seqGrid .st[data-i="' + i + '"]')) b.classList.add("row-" + (pads[i] ? SQ.mode[i] : "none"));
       }
       function sqFace() {
-        $("#seqPlay").textContent = tp.on ? T("STOP", "PARAR") : T("PLAY", "PLAY");
-        $("#seqPlay").classList.toggle("on", tp.on);
-        $("#seqPlay").title = tp.on ? T("Stop the sequencer", "Parar el secuenciador") : T("Start the sequencer: the pads play on their steps, and the LOOP rows in time, while you play the FM-1. A MIDI clock that comes in (a controller, the real FM-1) leads it", "Arrancar el secuenciador: los pads suenan en sus pasos, y las filas LOOP a tiempo, mientras tocas el FM-1. Un reloj MIDI que llegue (un controlador, el FM-1 real) lo lleva");
+        const seqOn = tp.on && tp.what === "seq", songOn = tp.on && tp.what === "song";
+        $("#seqPlay").textContent = seqOn ? T("STOP", "PARAR") : T("PLAY", "PLAY");
+        $("#seqPlay").classList.toggle("on", seqOn);
+        $("#songPlay").textContent = songOn ? T("STOP", "PARAR") : T("PLAY", "PLAY");
+        $("#songPlay").classList.toggle("on", songOn);
+        $("#songPlay").title = songOn ? T("Stop the song", "Parar la canción") : T("Play the song from the first square: left to right, top to bottom, with its loops. A MIDI clock that comes in leads it", "Tocar la canción desde el primer cuadro: de izquierda a derecha y de arriba abajo, con sus bucles. Un reloj MIDI que llegue la lleva");
+        $("#songClear").textContent = T("CLEAR", "BORRAR");
+        $("#songClear").title = T("Empty every square of the song (the pads stay)", "Vaciar todos los cuadros de la canción (los pads se quedan)");
+        if (!songOn) songInfo(-1);
+        $("#seqPlay").title = seqOn ? T("Stop the sequencer", "Parar el secuenciador") : T("Start the sequencer: the pads play on their steps, and the LOOP rows in time, while you play the FM-1. A MIDI clock that comes in (a controller, the real FM-1) leads it", "Arrancar el secuenciador: los pads suenan en sus pasos, y las filas LOOP a tiempo, mientras tocas el FM-1. Un reloj MIDI que llegue (un controlador, el FM-1 real) lo lleva");
         $("#smpPlay").textContent = $("#seqPlay").textContent;
-        $("#smpPlay").classList.toggle("on", tp.on);
+        $("#smpPlay").classList.toggle("on", seqOn);
         $("#smpPlay").title = $("#seqPlay").title;
         $("#seqInfo").textContent = clockName();
         $("#seqDown").title = T("Slower: one BPM less (hold for ten)", "Más lento: un BPM menos (mantén para diez)");
@@ -5017,8 +5168,7 @@
         $("#seqTap").title = T("Tap the tempo: four taps or more in time set the BPM", "Marca el tempo: cuatro toques o más a tiempo fijan el BPM");
         $("#seqClear").title = T("Turn every step off (the pads stay)", "Apagar todos los pasos (los pads se quedan)");
         $("#seqClear").textContent = T("CLEAR", "BORRAR");
-        $("#dockSeq").classList.toggle("lit", tp.on);
-        $("#dockSmp").classList.toggle("lit", pads.some(Boolean));
+        dockLit();
         recFace();
       }
       function bpmBy(d) {
@@ -5032,10 +5182,20 @@
         if (!b) return;
         const i = +b.dataset.i;
         if (i !== SQ.sel) ((SQ.sel = i), saveSq());
-        if (pads[i]) tp.voices[i] ? hush(i) : voice(i, 0);
+        if (pads[i] && SQ.looper) loopPad(i);
+        else if (pads[i]) tp.voices[i] ? hush(i) : voice(i, 0);
         smpFace();
       });
       $("#smpRec").onclick = () => takeStart(SQ.sel);
+      $("#smpLooper").onclick = () => {
+        SQ.looper = !SQ.looper;
+        if (!SQ.looper) for (const [i, L] of lp) L.n0 == null ? lp.delete(i) : (L.stop = true); // its loops end on the next beat or bar
+        saveSq();
+        loopsFace();
+        padsLit();
+        toast(SQ.looper ? T("LOOPER: tap a pad to loop it, again to stop it", "LOOPER: toca un pad para hacer bucle, otra vez para pararlo") : T("LOOPER off: the pads play once", "LOOPER apagado: los pads suenan una vez"));
+      };
+      $("#smpSync").onclick = () => ((SQ.syncBar = !SQ.syncBar), saveSq(), loopsFace(), toast(SQ.syncBar ? T("Loops start and stop at the start of the bar", "Los bucles empiezan y paran al principio del compás") : T("Loops start and stop on the next beat", "Los bucles empiezan y paran en el próximo tiempo")));
       $("#railRec").onclick = mainRec;
       $("#smpLen").onclick = () => ((SQ.len = LENS[(LENS.indexOf(SQ.len) + 1) % LENS.length]), saveSq(), recFace(), toast(T("Records ", "Graba ") + lenName()));
       $("#smpQ").onclick = () => ((SQ.quant = !SQ.quant), saveSq(), recFace(), toast(SQ.quant ? T("Quantize on: on the bar, whole beats", "Cuantizar: en el compás, tiempos enteros") : T("Quantize off: as you press", "Sin cuantizar: según pulsas")));
@@ -5047,13 +5207,23 @@
           hush(i);
           pads[i] = null;
           kvDel("smp:" + i).catch(() => {});
+          lp.delete(i);
           smpFace();
           seqGridFace();
+          songFace();
           sqFace();
           toast(T("Pad " + (i + 1) + " erased", "Pad " + (i + 1) + " borrado"));
         });
       };
-      $("#smpPlay").onclick = $("#seqPlay").onclick = () => (tp.on ? sqStop() : (sqPlay(extNow()), tp.on && toast(tp.ext ? T("Playing with the MIDI clock", "Suena con el reloj MIDI") : T("Playing at " + Math.round(SQ.bpm) + " BPM", "Suena a " + Math.round(SQ.bpm) + " BPM"))));
+      function playPart(what) { // SEQ or SONG: stop it if it plays, join the running clock (on the next bar), or start the clock
+        if (tp.on && tp.what === what) return sqStop();
+        if (what === "song" && nextFull(0) < 0) return toast(T("The song is empty: tap a square in SONG to fill it", "La canción está vacía: toca un cuadro en SONG para llenarlo"), 2500);
+        if (tp.on) (tp.what = what), (tp.sg = songFrom(true)), sqFace();
+        else sqPlay(extNow(), what);
+        if (tp.on) toast((what === "song" ? T("Song", "Canción") : "SEQ") + " · " + (tp.ext ? T("with the MIDI clock", "con el reloj MIDI") : Math.round(SQ.bpm) + " BPM"));
+      }
+      $("#smpPlay").onclick = $("#seqPlay").onclick = () => playPart("seq");
+      $("#songPlay").onclick = () => playPart("song");
       for (const [id, d] of [["#seqDown", -1], ["#seqUp", 1]]) {
         let hold = 0;
         $(id).onclick = () => (hold ? (hold = 0) : bpmBy(d));
@@ -5096,34 +5266,143 @@
         saveSq();
         if (b.classList.contains("head")) seqGridFace();
       });
+      // ---- SONG
+      const markName = (m) => (m === -1 ? "‖: START" : m > 0 ? ":‖ ×" + m : "");
+      function songInfo(j) {
+        const n = SQ.song.filter((v, i) => slotOk(i)).length;
+        $("#songInfo").textContent = j >= 0 ? T("SQUARE ", "CUADRO ") + (j + 1) + (SQ.mark[j] > 0 ? " · " + markName(SQ.mark[j]) : "") : n + T(" SQUARES · ", " CUADROS · ") + Math.round(SQ.bpm) + " BPM";
+      }
+      function slotName(v) {
+        return v === PAT ? ["SEQ", T("PATTERN · 1 BAR", "PATRÓN · 1 COMP.")] : pads[v] ? ["PAD " + (v + 1), padName(v) + " · " + pads[v].beats + T(" B", " T")] : ["PAD " + (v + 1), T("EMPTY", "VACÍO")];
+      }
+      function songFace() {
+        $("#songGrid").replaceChildren(
+          ...SQ.song.map((v, j) => {
+            const box = el("div", "slot"),
+              b = el("button", v < 0 ? "empty" : v === PAT ? "pat" : "");
+            b.dataset.j = j;
+            if (v < 0) {
+              b.append(String(j + 1));
+              b.title = T("Square " + (j + 1) + ", empty: tap to put a pad or the SEQ pattern in it", "Cuadro " + (j + 1) + ", vacío: toca para poner un pad o el patrón de SEQ");
+            } else {
+              const [a, sub] = slotName(v);
+              b.append(a, el("small", "", sub));
+              b.title = T("Square " + (j + 1) + ": " + a + ". Tap to hear it and change its sign (none, start of a loop, go back 1 to 4 times). Hold to change or empty it", "Cuadro " + (j + 1) + ": " + a + ". Toca para oírlo y cambiar su signo (nada, inicio de bucle, volver de 1 a 4 veces). Mantenlo para cambiarlo o vaciarlo");
+            }
+            box.append(b, el("span", "mk", v < 0 ? "" : markName(SQ.mark[j])));
+            return box;
+          }),
+        );
+        songInfo(-1);
+      }
+      function songPick(j) { // the list of what can go in square j
+        const v = SQ.song[j], list = [];
+        const put = (w) => {
+          SQ.song[j] = w;
+          if (w < 0) SQ.mark[j] = 0;
+          saveSq();
+          $("#songPick").hidden = true;
+          songFace();
+          toast(w < 0 ? T("Square " + (j + 1) + " emptied", "Cuadro " + (j + 1) + " vaciado") : T("Square " + (j + 1) + ": ", "Cuadro " + (j + 1) + ": ") + slotName(w)[0]);
+        };
+        for (let i = 0; i < PADS; i++)
+          if (pads[i]) {
+            const b = el("button", i === v ? "on" : "", "PAD " + (i + 1));
+            b.append(el("small", "", padName(i) + " · " + pads[i].beats + T(" BEATS", " TIEMPOS")));
+            b.title = T("Put pad " + (i + 1) + " in square " + (j + 1), "Poner el pad " + (i + 1) + " en el cuadro " + (j + 1));
+            b.onclick = () => put(i);
+            list.push(b);
+          }
+        const pat = el("button", v === PAT ? "on" : "", "SEQ");
+        pat.append(el("small", "", T("THE PATTERN, 1 BAR", "EL PATRÓN, 1 COMPÁS")));
+        pat.title = T("Put the SEQ pattern (one bar of its steps) in square " + (j + 1), "Poner el patrón de SEQ (un compás de sus pasos) en el cuadro " + (j + 1));
+        pat.onclick = () => put(PAT);
+        list.push(pat);
+        if (v >= 0) {
+          const e = el("button", "", T("EMPTY", "VACIAR"));
+          e.title = T("Empty square " + (j + 1), "Vaciar el cuadro " + (j + 1));
+          e.onclick = () => put(-1);
+          list.push(e);
+        }
+        const no = el("button", "", T("CANCEL", "CANCELAR"));
+        no.title = T("Close this list and change nothing", "Cerrar esta lista sin cambiar nada");
+        no.onclick = () => ($("#songPick").hidden = true);
+        list.push(no);
+        $("#songPickList").replaceChildren(...list);
+        $("#songPickInfo").textContent = T("SQUARE ", "CUADRO ") + (j + 1) + (pads.some(Boolean) ? T(" · CHOOSE A PAD OR THE PATTERN", " · ELIGE UN PAD O EL PATRÓN") : T(" · NO PADS YET: RECORD THEM IN SAMPLER", " · AÚN NO HAY PADS: GRÁBALOS EN SAMPLER"));
+        $("#songPick").hidden = false;
+      }
+      function songTap(j) { // a full square: hear it, and its sign goes round none, start, go back 1 to 4 times
+        const v = SQ.song[j];
+        if (v < 0) return songPick(j);
+        if (!tp.on) {
+          const c = sctx();
+          if (v === PAT && c) for (let k = 0; k < STEPS; k++) gridStep(k, c.currentTime + 0.03 + k * sixteenth());
+          else if (pads[v]) voice(v, 0);
+        }
+        SQ.mark[j] = SQ.mark[j] === 0 ? -1 : SQ.mark[j] === -1 ? 1 : SQ.mark[j] === 4 ? 0 : SQ.mark[j] + 1;
+        saveSq();
+        $('#songGrid button[data-j="' + j + '"]').nextSibling.textContent = markName(SQ.mark[j]);
+        toast(T("Square " + (j + 1) + ": ", "Cuadro " + (j + 1) + ": ") + (SQ.mark[j] === -1 ? T("a loop starts here", "aquí empieza un bucle") : SQ.mark[j] > 0 ? T("go back to the start sign " + SQ.mark[j] + (SQ.mark[j] > 1 ? " times" : " time"), "volver al signo de inicio " + SQ.mark[j] + (SQ.mark[j] > 1 ? " veces" : " vez")) : T("no sign", "sin signo")), 1200);
+      }
+      {
+        let hold = null, held = false;
+        const g = $("#songGrid");
+        g.addEventListener("pointerdown", (e) => {
+          const b = e.target.closest("button");
+          held = false;
+          clearTimeout(hold);
+          if (b && SQ.song[+b.dataset.j] >= 0) hold = setTimeout(() => ((held = true), songPick(+b.dataset.j)), 600);
+        });
+        for (const t of ["pointerup", "pointercancel", "pointerleave"]) g.addEventListener(t, () => clearTimeout(hold));
+        g.addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b || held) return void (held = false);
+          songTap(+b.dataset.j);
+        });
+      }
+      $("#songClear").onclick = () => {
+        if (!SQ.song.some((v) => v >= 0)) return toast(T("The song is already empty", "La canción ya está vacía"));
+        sure(T("Slide to empty every square of the song. The pads stay.", "Desliza para vaciar todos los cuadros de la canción. Los pads se quedan."), () => {
+          if (tp.what === "song") sqStop();
+          SQ.song.fill(-1);
+          SQ.mark.fill(0);
+          saveSq();
+          songFace();
+          toast(T("Song emptied", "Canción vaciada"));
+        });
+      };
+      function dockLit() { // the dock's light: something of the expansion is on
+        $("#xpOpen").classList.toggle("lit", live.size > 0 || FXE.FX.some((p) => rack.u[p.id].on) || tp.on);
+      }
       // the kept pads, read back and checked
       Promise.all(pads.map((_, i) => kvGet("smp:" + i))).then((got) => {
         got.forEach((p, i) => (pads[i] = vetPad(p)));
         smpFace();
         seqGridFace();
+        songFace();
         sqFace();
       });
-      window.sqInfo = () => ({ SQ: JSON.parse(JSON.stringify(SQ)), pads: pads.map((p) => p && { fw: p.fw, beats: p.beats, bpm: p.bpm, sr: p.sr, frames: p.l.length, peak: p.l.reduce((m, v) => Math.max(m, Math.abs(v)), 0) }), on: tp.on, ext: tp.ext, n: tp.n, take: !!take, playing: tp.voices.map(Boolean) }); // for tests/fx.py
+      window.sqInfo = () => ({ SQ: JSON.parse(JSON.stringify(SQ)), pads: pads.map((p) => p && { fw: p.fw, beats: p.beats, bpm: p.bpm, sr: p.sr, frames: p.l.length, peak: p.l.reduce((m, v) => Math.max(m, Math.abs(v)), 0) }), on: tp.on, ext: tp.ext, n: tp.n, take: !!take, playing: tp.voices.map(Boolean), what: tp.what, cur: tp.sg ? tp.sg.cur : -1, loops: [...lp].map(([i, L]) => [i, L.n0 != null, L.stop]) }); // for tests/fx.py
       window.sqClock = midiClock; // (tests/fx.py plays a MIDI clock with it)
       // the words that change with the language
       function xpFace() {
-        $("#xpDock").title = T("An expansion made by this app, not part of the FM-1: pedals, live effects, a sampler and a sequencer for the sound of any firmware", "Una ampliación hecha por esta app, que no es parte del FM-1: pedales, efectos en vivo, un sampler y un secuenciador para el sonido de cualquier firmware");
+        $("#xpDock").title = T("An expansion made by this app, not part of the FM-1: pedals, live effects, a sampler, a sequencer and a song maker for the sound of any firmware", "Una ampliación hecha por esta app, que no es parte del FM-1: pedales, efectos en vivo, un sampler, un secuenciador y un creador de canciones para el sonido de cualquier firmware");
         $("#xpDock .tag").textContent = T("APP ONLY", "SOLO APP");
-        $("#dockFx").title = T("LIVE FX: effects on the whole sound (lo-fi, tape, echo, stutter...). App only, not part of the FM-1. Tap, or swipe left from this edge", "LIVE FX: efectos en vivo sobre todo el sonido (lo-fi, cinta, eco, stutter...). Solo de la app, no es parte del FM-1. Toca, o desliza a la izquierda desde este borde");
-        $("#dockPed").title = T("PEDALS: a pedal board with amps and cabs for the sound of any firmware. App only, not part of the FM-1. Tap, or swipe left from this edge", "PEDALS: una pedalera con amplis y cajas para el sonido de cualquier firmware. Solo de la app, no es parte del FM-1. Toca, o desliza a la izquierda desde este borde");
+        $("#xpOpen").title = T("Slide in the expansion: PEDALS, LIVE FX, SAMPLER, SEQ and SONG. App only, not part of the FM-1. Tap, or swipe left from this edge", "Abre la ampliación: PEDALS, LIVE FX, SAMPLER, SEQ y SONG. Solo de la app, no es parte del FM-1. Toca, o desliza a la izquierda desde este borde");
         $("#xpBack").title = T("Back to the FM-1 (or swipe right)", "Volver al FM-1 (o desliza a la derecha)");
         $("#tabFx").title = T("Live effects: pads to latch or hold", "Efectos en vivo: pads para fijar o mantener");
         $("#tabPed").title = T("Pedals, amps and cabs, and their order", "Pedales, amplis y cajas, y su orden");
         $("#tabSmp").title = T("Sampler: record the FM-1's sound onto eight pads", "Sampler: graba el sonido del FM-1 en ocho pads");
         $("#tabSeq").title = T("Sequencer: the pads on steps or as loops, with its own tempo or a MIDI clock", "Secuenciador: los pads en pasos o en bucle, con su propio tempo o un reloj MIDI");
-        $("#dockSmp").title = T("SAMPLER: record the sound of any firmware onto pads, kept on this device. App only, not part of the FM-1", "SAMPLER: graba el sonido de cualquier firmware en pads, guardados en este dispositivo. Solo de la app, no es parte del FM-1");
-        $("#dockSeq").title = T("SEQ: play the pads on steps or as loops, to layer firmwares. App only, not part of the FM-1", "SEQ: toca los pads en pasos o en bucle, para juntar firmwares. Solo de la app, no es parte del FM-1");
+        $("#tabSong").title = T("Song: the pads and the SEQ pattern in order, with loops to repeat parts", "Canción: los pads y el patrón de SEQ en orden, con bucles para repetir partes");
         $("#unitEarlier").textContent = T("◀ EARLIER", "◀ ANTES");
         $("#unitLater").textContent = T("LATER ▶", "DESPUÉS ▶");
         fxFace();
         pedFace();
         smpFace();
         seqGridFace();
+        songFace();
         sqFace();
       }
       xpFace();
