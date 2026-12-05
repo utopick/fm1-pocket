@@ -1,5 +1,6 @@
-> **This is a fork** of [joakimeriksson/fm1-emu](https://github.com/joakimeriksson/fm1-emu) by Joakim Eriksson.
-> It adds one folder, [`pocket/`](pocket/README.md), with **FM1.Pocket**: his FM-1 emulator made for phones. You can
+> **FM1.Pocket** is built on [joakimeriksson/fm1-emu](https://github.com/joakimeriksson/fm1-emu) by Joakim Eriksson
+> (MIT). It started as a fork and now stands on its own: it keeps his code and its history, and it no longer follows his
+> repository. The app lives in one folder, [`pocket/`](pocket/README.md): his FM-1 emulator made for phones. You can
 > play it sideways, give it the FM-1's colours, plug in a MIDI keyboard, install it as an app that works offline, and
 > put firmwares on a real FM-1.
 > **Open it: https://utopick.github.io/fm1-pocket/pocket/**
