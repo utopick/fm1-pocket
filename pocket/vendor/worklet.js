@@ -276,6 +276,8 @@ class Fm1 extends AudioWorkletProcessor {
     const { l, r } = this.views;
     out[0].set(l);
     if (out[1]) out[1].set(r);
+    const mo = x.fm1_midi_out_len?.();   // the firmware's MIDI clock, start and stop over the USB cable (the page's SEQ follows it)
+    if (mo) this.port.postMessage({ type: "midiout", seq: this.seq, bytes: Array.from(new Uint8Array(buffer, x.fm1_midi_out(), mo)) });
     if (have > 0 && !this.playing) {
       this.playing = true;
       if (this.ahead > 0) this.budget = budgets(this.mhz, n).play;

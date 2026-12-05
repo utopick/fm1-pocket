@@ -196,6 +196,21 @@ try:
     for _ in range(40):
         time.sleep(0.5)
         if "dest" in emu_to(): break
+    # banks: 48 pads, eight at a time; SEQ shows the same bank
+    assert js("return sqInfo().pads.length") == 48 and js("return document.querySelectorAll('#smpPads .xpad').length") == 8
+    click('#smpPads [data-bank="1"]'); assert js("return [...document.querySelectorAll('#smpPads .xpad')].map(b => +b.dataset.i).join()") == "8,9,10,11,12,13,14,15"
+    assert js("return sqInfo().SQ.bank") == 1 and js("return document.querySelector('#seqGrid .head').dataset.i") == "8"
+    click('#smpPads [data-bank="0"]'); assert js("return document.querySelector('#smpPads .xpad').textContent").startswith("PAD A1")
+    # REC ON PLAY: REC waits for the firmware's PLAY, and records from there
+    click("#smpOnPlay"); assert js("return sqInfo().SQ.onPlay") is True
+    click('#smpPads .xpad[data-i="2"]'); click("#smpRec"); time.sleep(0.8)
+    assert js("return sqInfo().take") and "PLAY" in js("return document.querySelector('#smpInfo').textContent") and not js("return sqInfo().pads[2]")
+    js("setKey(12, true); setKey(12, false)")
+    for _ in range(30):
+        time.sleep(0.2)
+        if not js("return sqInfo().take"): break
+    assert js("return sqInfo().pads[2] && sqInfo().pads[2].beats") == 4, js("return sqInfo().pads[2]")
+    click("#smpOnPlay")
     # LOOPER: a pad loops in time from the next beat and stops on the next beat; the clock it started stops with the last loop
     click("#xpOpen"); click("#tabSmp"); click("#smpLooper"); assert js("return sqInfo().SQ.looper") is True; fits("#xp", "SAMPLER with the looper")
     click('#smpPads .xpad[data-i="0"]'); time.sleep(0.7); i = js("return sqInfo()")
@@ -223,7 +238,7 @@ try:
     click('#songGrid button[data-j="0"]'); assert not js("return document.querySelector('#songPick').hidden"); fits("#xp", "the song's list"); shot("11-song-list")
     js("document.querySelector('#songPickList button').click()"); assert js("return sqInfo().SQ.song[0]") == 0 and js("return document.querySelector('#songPick').hidden")
     click('#songGrid button[data-j="1"]'); js("[...document.querySelectorAll('#songPickList button')].find(b => b.textContent.startsWith('SEQ')).click()")
-    assert js("return sqInfo().SQ.song.slice(0, 3)") == [0, 8, -1]
+    assert js("return sqInfo().SQ.song.slice(0, 3)") == [0, 48, -1]
     click('#songGrid button[data-j="0"]'); click('#songGrid button[data-j="1"]'); click('#songGrid button[data-j="1"]')
     assert js("return sqInfo().SQ.mark.slice(0, 2)") == [-1, 1] and js("return document.querySelectorAll('#songGrid .mk')[1].textContent") == ":‖ ×1"
     click("#songPlay"); seen = []
@@ -241,10 +256,10 @@ try:
     size(844, 360); fits("#xp", "SONG, a short phone"); click("#tabSeq"); fits("#xp", "SEQ, a short phone"); click("#tabSmp"); fits("#xp", "SAMPLER, a short phone"); size(844, 390)
     js("document.querySelector('#power').click()"); assert not js("return sqInfo().on")
     # what is read back is checked: a hostile fm1.seq and pad are cleaned, not trusted
-    js("""localStorage.setItem('fm1.seq', JSON.stringify({bpm: 1e9, len: 3, sel: 99, mode: ['<img>', 'loop'], steps: [[1, true, '<b>']], song: [9, 'x', 3, -1], mark: [7, -1, '1']}))""")
+    js("""localStorage.setItem('fm1.seq', JSON.stringify({bpm: 1e9, len: 3, sel: 99, mode: ['<img>', 'loop'], steps: [[1, true, '<b>']], song: [9, 'x', 3, 8], mark: [7, -1, '1']}))""")
     d.refresh(); time.sleep(1.5)
     i = js("return sqInfo()")
-    assert js("return __errs") == [] and i["SQ"]["bpm"] == 240 and i["SQ"]["len"] == 2 and i["SQ"]["sel"] == 0 and i["SQ"]["mode"][:2] == ["step", "loop"] and i["SQ"]["steps"][0][:3] == [False, True, False] and i["SQ"]["song"][:4] == [-1, -1, 3, -1] and i["SQ"]["mark"][:3] == [0, -1, 0], i["SQ"]
+    assert js("return __errs") == [] and i["SQ"]["bpm"] == 240 and i["SQ"]["len"] == 2 and i["SQ"]["sel"] == 0 and i["SQ"]["mode"][:2] == ["step", "loop"] and i["SQ"]["steps"][0][:3] == [False, True, False] and i["SQ"]["song"][:4] == [-1, -1, 3, 48] and i["SQ"]["mark"][:3] == [0, -1, 0], i["SQ"]
     js("localStorage.removeItem('fm1.seq')")
     # Spanish, and a desktop window
     js("localStorage.setItem('fm1.lang', 'es'); localStorage.removeItem('fm1.rack')"); d.get(URL); time.sleep(1.5)

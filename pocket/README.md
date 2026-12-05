@@ -55,12 +55,14 @@ part of the real FM-1: it is an expansion this app adds. Tap it, or swipe left f
 PLAY.Pocket's pedals, amps and cabs, or through twenty-four live effects such as octave up and down, choir, lo-fi, tape, echo and stutter. The pedals are drawn as they are in PLAY.Pocket, and a BOARD button opens the pedal board, where you drag the units to change the order of the chain. With nothing switched on
 the sound goes out exactly as the FM-1 makes it. They work in the browser and are hidden in the Android app.
 
-SAMPLER records the FM-1's sound, as you hear it, onto eight pads that stay on your device, so you can record a part with one
+SAMPLER records the FM-1's sound, as you hear it, onto 48 pads in six banks that stay on your device, so you can record a part with one
 firmware, switch to another and play on top of it. Recordings can start on the bar and end on a whole beat, and a REC button
 can sit on the main screen. SEQ plays the pads on a sixteen-step grid or as loops in time, at its own tempo or following the
 MIDI clock of a controller or a real FM-1. With LOOPER on, a pad you tap keeps looping in time from the next beat (or the next
 bar) until you tap it again. SONG lays the pads and the SEQ pattern out on forty-eight squares that play from left to right and
-top to bottom, with start and repeat signs to play a part up to four more times.
+top to bottom, with start and repeat signs to play a part up to four more times. REC ON PLAY starts a recording on the
+firmware's own PLAY, FM-1 CLOCK lets SEQ follow the clock of firmwares that send one (such as x0x), and KEY REC in SEQ puts
+each key you play into a pad of its own, trimmed to its sound.
 
 MANUAL explains both this app and the FM-1 itself. The button at the top left of the menu switches the whole app
 between English and Spanish. You can also install FM1.Pocket as an app from OPTIONS, so it gets its own icon and
@@ -211,6 +213,7 @@ python3 pocket/build.py                              # builds pocket/index.html 
 python pocket/tests/smoke.py path/to/firmware.fwsc   # needs selenium and Chrome
 python pocket/tests/real.py                          # the REAL FM-1 pane, against a fake unit
 python pocket/tests/manual.py                        # the manual, and the app in Spanish
+python pocket/tests/clock.py ../fm1-firmwares/x0x/<version>.fwsc   # FM-1 CLOCK: SEQ follows a firmware's own MIDI clock
 python pocket/tests/fx.py                            # the PEDALS, FX, SAMPLER, SEQ and SONG screens and the sound's wiring (no firmware needed)
 node --test --test-force-exit pocket/tests/*.test.js     # the unit's protocol, Tether, the fast builds
 ```

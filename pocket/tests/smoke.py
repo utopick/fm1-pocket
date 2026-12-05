@@ -125,6 +125,13 @@ try:
     pd = js("return sqInfo().pads[0]")
     assert pd and pd["beats"] == 4 and pd["peak"] > 0.005 and pd["fw"], "the sampler recorded no sound: %s" % pd
     js("document.querySelector('#smpClear').click()"); slide(100); assert js("return sqInfo().pads[0]") is None
+    # KEY REC: a key played goes into a pad by itself, trimmed to its sound, and onto its row's first step
+    js("document.querySelector('#seqKey').click()"); time.sleep(0.8); assert js("return sqInfo().keyRec") is True
+    js("setKey(21, true)"); time.sleep(0.6); js("setKey(21, false)"); time.sleep(3.5)
+    pd = js("return sqInfo().pads[0]")
+    assert pd and pd["peak"] > 0.005 and pd["frames"] < pd["sr"] * 2.7 and js("return sqInfo().SQ.steps[0][0]"), "KEY REC: %s" % pd
+    js("document.querySelector('#seqKey').click()"); time.sleep(0.3); assert js("return sqInfo().keyRec") is False
+    js("document.querySelector('#smpClear').click()"); slide(100)
     # a finger on a key holds it, and lets go
     k = d.find_element(By.CSS_SELECTOR, '.k[data-k="30"]')
     webdriver.ActionChains(d).move_to_element(k).click_and_hold().perform(); assert js("return down[30]") == 1
