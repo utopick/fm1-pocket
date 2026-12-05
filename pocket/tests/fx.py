@@ -1,4 +1,4 @@
-"""The PEDALS and FX screens: the dock, swiping and tapping between them, the sound's wiring (a true bypass until something is on), the saved settings.
+"""The PEDALS, FX, SAMPLER and SEQ screens: the dock, swiping and tapping between them, the sound's wiring (a true bypass until something is on), the saved settings.
 
     python3 pocket/build.py && python pocket/tests/fx.py      (needs: pip install selenium, Chrome; no firmware needed: it runs Tether, which is built in)
 SHOT=/some/folder saves a screenshot of the device and of each screen.
@@ -50,7 +50,7 @@ try:
     assert js("return document.querySelector('#xp').inert") and pane() == 0
     fits("#xpDock", "the dock"); shot("1-device")
     # tapping: the dock opens each screen, the tabs and BACK move between them
-    assert js("return [...document.querySelectorAll('#xpDock button, .xpTabs button')].map(b => b.textContent).join()") == "PEDALS,LIVE FX,PEDALS,LIVE FX"
+    assert js("return [...document.querySelectorAll('#xpDock button, .xpTabs button')].map(b => b.textContent).join()") == "PEDALS,LIVE FX,SAMPLER,SEQ,PEDALS,LIVE FX,SAMPLER,SEQ"
     click("#dockFx"); assert pane() == 2 and not js("return document.querySelector('#xp').inert"); fits("#xp", "FX"); shot("2-fx")
     live = js("return [...document.querySelectorAll('#fxPads .xpad')].map(p => p.dataset.live)")
     assert len(live) == 24 and len(set(live)) == 24 and {"o1", "o2", "uni", "fif", "choir", "alien", "mega", "flo", "fhi", "drv", "fln", "g8"} <= set(live), live
@@ -167,12 +167,59 @@ try:
     assert "dest" not in emu_to() and js("return fxInfo().chain") == ["od"], emu_to()
     click("#unitOn"); assert emu_to().count("dest") == 1 and js("return fxInfo().active") is False, emu_to()
     assert js("return __errs") == [], js("return __errs")
+    # SAMPLER and SEQ: a bar recorded at 240 BPM lasts one second and four beats, is kept on the device, plays on its steps, and a MIDI clock leads the sequencer
+    js("localStorage.setItem('fm1.seq', JSON.stringify({bpm: 240, len: 1, main: true}))"); d.get(URL); time.sleep(1.5)
+    assert js("return sqInfo().pads.every(p => !p)") and not js("return document.querySelector('#railRec').hidden")
+    click("#dockSmp"); assert pane() == 3; fits("#xp", "SAMPLER"); shot("8-sampler")
+    click("#smpRec"); assert "on first" in js("return document.querySelector('#toast').textContent")  # nothing to record while the FM-1 is off
+    click("#tabSeq"); assert pane() == 4; fits("#xp", "SEQ"); shot("9-seq")
+    assert js("return document.querySelectorAll('#seqGrid .head').length") == 8 and js("return document.querySelectorAll('#seqGrid .st').length") == 128
+    click("#xpBack"); js("document.querySelector('#power').click()")
+    for _ in range(40):
+        time.sleep(0.5)
+        if "dest" in emu_to(): break
+    time.sleep(1)
+    click("#railRec"); assert js("return sqInfo().take")
+    time.sleep(0.2); assert any(t.startswith("AudioWorkletNode") for t in emu_to()), "the recorder does not hear the emulator: %s" % emu_to()
+    for _ in range(20):
+        time.sleep(0.3)
+        if not js("return sqInfo().take"): break
+    pd = js("return sqInfo().pads[0]")
+    assert not any(t.startswith("AudioWorkletNode") for t in emu_to()), emu_to()  # unwired once it ends
+    assert pd and pd["beats"] == 4 and pd["bpm"] == 240 and abs(pd["frames"] - pd["sr"]) <= 2 and pd["fw"], pd
+    click("#railRec"); time.sleep(0.2); assert js("return sqInfo().take") and js("return sqInfo().SQ.sel") == 1  # pad 1 is full: the next empty one
+    click("#railRec"); time.sleep(1.5); assert not js("return sqInfo().take") and js("return sqInfo().pads[1].beats") >= 1
+    d.refresh(); time.sleep(1.5)
+    assert js("return sqInfo().pads.filter(Boolean).length") == 2, js("return sqInfo().pads")  # kept in IndexedDB
+    js("document.querySelector('#power').click()")
+    for _ in range(40):
+        time.sleep(0.5)
+        if "dest" in emu_to(): break
+    click("#dockSeq"); click('#seqGrid .st[data-i="0"][data-k="0"]'); assert js("return sqInfo().SQ.steps[0][0]") is True
+    click('#seqGrid .head[data-i="1"]'); assert js("return sqInfo().SQ.mode[1]") == "loop"
+    click("#seqPlay"); time.sleep(1); i = js("return sqInfo()")
+    assert i["on"] and not i["ext"] and i["n"] >= 12, i  # 240 BPM: sixteen steps a second
+    assert js("return document.querySelectorAll('#seqGrid .st.now').length") == 8
+    js("for (let k = 0; k < 40; k++) setTimeout(() => sqClock(0xf8), k * 20)"); time.sleep(1)  # a clock at 125 BPM (20 ms a tick)
+    i = js("return sqInfo()")
+    assert i["ext"] and 110 < i["SQ"]["bpm"] < 140, i
+    time.sleep(0.8); assert not js("return sqInfo().ext") and js("return sqInfo().on")  # the clock stopped coming: its own clock again
+    js("sqClock(0xfc)"); assert not js("return sqInfo().on")
+    js("sqClock(0xfa)"); assert js("return sqInfo().on && sqInfo().ext"); js("sqClock(0xfc)")
+    size(844, 360); fits("#xp", "SEQ, a short phone"); click("#tabSmp"); fits("#xp", "SAMPLER, a short phone"); size(844, 390)
+    js("document.querySelector('#power').click()"); assert not js("return sqInfo().on")
+    # what is read back is checked: a hostile fm1.seq and pad are cleaned, not trusted
+    js("""localStorage.setItem('fm1.seq', JSON.stringify({bpm: 1e9, len: 3, sel: 99, mode: ['<img>', 'loop'], steps: [[1, true, '<b>']]}))""")
+    d.refresh(); time.sleep(1.5)
+    i = js("return sqInfo()")
+    assert js("return __errs") == [] and i["SQ"]["bpm"] == 240 and i["SQ"]["len"] == 2 and i["SQ"]["sel"] == 0 and i["SQ"]["mode"][:2] == ["step", "loop"] and i["SQ"]["steps"][0][:3] == [False, True, False], i["SQ"]
+    js("localStorage.removeItem('fm1.seq')")
     # Spanish, and a desktop window
     js("localStorage.setItem('fm1.lang', 'es'); localStorage.removeItem('fm1.rack')"); d.get(URL); time.sleep(1.5)
     assert "Atrás" not in js("return document.querySelector('#xpBack').title") and "Volver" in js("return document.querySelector('#xpBack').title")
     assert js("return [...document.querySelectorAll('#xp button, #xpDock button')].filter(b => !b.title).length") == 0
     click("#dockFx"); assert "pad" in js("return document.querySelector('#toast').textContent"), js("return document.querySelector('#toast').textContent")
-    size(1280, 720); fits("#xp", "FX on a desktop window"); shot("6-fx-desktop"); click("#tabPed"); fits("#xp", "PEDALS on a desktop window"); shot("7-pedals-desktop")
+    size(1280, 720); click("#tabSeq"); fits("#xp", "SEQ on a desktop window"); click("#tabSmp"); fits("#xp", "SAMPLER on a desktop window"); click("#tabFx"); fits("#xp", "FX on a desktop window"); shot("6-fx-desktop"); click("#tabPed"); fits("#xp", "PEDALS on a desktop window"); shot("7-pedals-desktop")
     size(844, 360); fits("#xp", "PEDALS, a short phone"); click("#tabFx"); fits("#xp", "FX, a short phone")
     # the Android app (class native) has the dock too (tests/native.py checks its sound path)
     js("document.documentElement.classList.add('native')"); assert js("return getComputedStyle(document.querySelector('#xpDock')).display") != "none"

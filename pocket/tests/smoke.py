@@ -119,6 +119,12 @@ try:
         js("peak = 0; " + how); time.sleep(2.5); loud = max(loud, js("return peak"))
         js("setKey(21, false); setKey(25, false); midiIn([0x80, 60, 0]); midiIn([0x80, 67, 0])")
     assert loud > 0.005, "no sound from the keys or from MIDI IN"
+    # SAMPLER: one bar recorded while a key sounds holds that sound, with the firmware's name
+    for _ in range(4): js("document.querySelector('#smpLen').click()")  # 2 bars, 4, 8, FREE, 1
+    js("setKey(21, true); document.querySelector('#smpRec').click()"); time.sleep(3.5); js("setKey(21, false)")
+    pd = js("return sqInfo().pads[0]")
+    assert pd and pd["beats"] == 4 and pd["peak"] > 0.005 and pd["fw"], "the sampler recorded no sound: %s" % pd
+    js("document.querySelector('#smpClear').click()"); slide(100); assert js("return sqInfo().pads[0]") is None
     # a finger on a key holds it, and lets go
     k = d.find_element(By.CSS_SELECTOR, '.k[data-k="30"]')
     webdriver.ActionChains(d).move_to_element(k).click_and_hold().perform(); assert js("return down[30]") == 1

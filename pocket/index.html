@@ -24,10 +24,12 @@
 
   Storage (namespaced fm1.*)
     localStorage  fm1.fw (firmware picked), fm1.view (complete | keys | up), fm1.keys (fm | piano), fm1.skin, fm1.fx (screen filter),
-                  fm1.rack (the PEDALS and FX screens: the order of the units, which are on and their knobs, latch or hold; vetted when read)
+                  fm1.rack (the PEDALS and FX screens: the order of the units, which are on and their knobs, latch or hold; vetted when read),
+                  fm1.seq (SAMPLER and SEQ: tempo, record length, quantize, MAIN REC, the chosen pad, each row's mode and steps; vetted when read)
     IndexedDB     "fm1-pocket" / kv:  pkg:<id>   { name, version, bytes }  a downloaded or opened package: it runs offline
                                       save:<hash of the package>  [[offset, 4096 bytes], ...]  the flash sectors a firmware changed
                                       catalog   the firmware list as last fetched from fm1-emu's page
+                                      smp:0..7  { fw, beats, bpm, sr, l, r }  a SAMPLER pad: the sound as two Float32Arrays (vetted when read)
                                       shot:<id>  a picture (PNG data URL) of that firmware's screen, taken when it ran here
   Network: the firmware list (fm1-emu's firmwares.json), a firmware's package from its author, and the picture of each
   firmware's screen for its card (ours in fm1-firmwares/<id>/screen.png, else the Firmware Hub's), and a firmware's manual (api.github.com lists its repository, raw.githubusercontent.com has the file), only when online. Everything read back or fetched is checked before use.
@@ -113,7 +115,10 @@
       #rail #power::after, #rail #railUsb::after, #rail #railTether::after { content: ""; position: absolute; top: 9%; right: 9%; width: 0.5em; height: 0.5em; border-radius: 50%; background: #ff3b4e; box-shadow: 0 0 0 1px #0008; }
       #rail #railUsb::after, #rail #railTether::after { background: #0007; } /* (off: dark, as a light that is out; the power's off is red) */
       #rail #power.on::after, #rail #railUsb.on::after, #rail #railTether.on::after { background: #35e06a; box-shadow: 0 0 0 1px #0008, 0 0 6px #35e06a; }
-      #rail #railUsb, #rail #railTether { position: relative; }
+      #rail #railUsb, #rail #railTether, #rail #railRec { position: relative; }
+      #rail #railRec::after { content: ""; position: absolute; top: 9%; right: 9%; width: 0.5em; height: 0.5em; border-radius: 50%; background: #5a1118; box-shadow: 0 0 0 1px #0008; }
+      #rail #railRec.on { color: #ff5a64; }
+      #rail #railRec.on::after { background: #ff3b4e; box-shadow: 0 0 0 1px #0008, 0 0 8px #ff3b4e; }
       #rail #railUsb svg { display: block; height: 2em; margin: auto; }
       #rail #railMidi[aria-pressed="true"] { color: var(--lit); }
       #rail #logo i { display: block; font: 700 0.42em/1.2 system-ui; letter-spacing: 0.5px; opacity: 0.85; }
@@ -590,15 +595,44 @@
       .xpbar .name b { color: var(--lit); }
       .xpbar .gap { flex: 1; }
       .xpTabs { display: flex; gap: 6px; }
-      .xpTabs button { width: 96px; }
+      .xpTabs button { width: 86px; }
       .xpLed { display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; background: #0c1016; color: #5f7a6b; font: 800 10px ui-monospace, Menlo, monospace; letter-spacing: 1px; min-width: 84px; justify-content: center; }
       .xpLed::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2a3a31; }
       .xpLed.act { color: #9fd8b4; }
       .xpLed.act::before { background: var(--go); box-shadow: 0 0 7px var(--go); }
-      .xpTrack { flex: 1; min-height: 0; display: flex; width: 200%; transition: transform 0.25s ease; }
-      #xp[data-pane="2"] .xpTrack { transform: translateX(-50%); }
-      .xpTrack > section { flex: 0 0 50%; width: 50%; min-width: 0; min-height: 0; padding: 0 2px; display: grid; gap: 8px; }
-      #xp[data-pane="1"] #paneFx, #xp[data-pane="2"] #panePed { visibility: hidden; }
+      .xpTrack { flex: 1; min-height: 0; display: flex; width: 400%; transition: transform 0.25s ease; }
+      #xp[data-pane="2"] .xpTrack { transform: translateX(-25%); }
+      #xp[data-pane="3"] .xpTrack { transform: translateX(-50%); }
+      #xp[data-pane="4"] .xpTrack { transform: translateX(-75%); }
+      .xpTrack > section { flex: 0 0 25%; width: 25%; min-width: 0; min-height: 0; padding: 0 2px; display: grid; gap: 8px; visibility: hidden; }
+      #xp[data-pane="1"] #panePed, #xp[data-pane="2"] #paneFx, #xp[data-pane="3"] #paneSmp, #xp[data-pane="4"] #paneSeq { visibility: visible; }
+      /* SAMPLER: eight pads on the left, the chosen pad on the right, a bar under both */
+      #paneSmp { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 46px; }
+      #paneSmp .xpFoot { grid-column: 1 / -1; }
+      #smpPads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      #smpPads .xpad.sel { outline: 2px solid var(--lit); outline-offset: 1px; }
+      #smpPads .xpad.empty { opacity: 0.55; }
+      #smpCard { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 6px; }
+      #smpWave { width: 100%; height: 100%; min-height: 0; border-radius: 6px; background: #0c1016; box-shadow: inset 0 0 0 1px #000; }
+      #smpCard .side { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+      #smpCard .side button { padding: 2px; font-size: 10px; }
+      #xp #smpRec.on, #xp #seqPlay.on { background: linear-gradient(#ff5a64, #c8202d); color: #fff; }
+      /* SEQ: the transport on the left, a row of sixteen steps for each pad */
+      #paneSeq { grid-template-columns: 96px minmax(0, 1fr); }
+      #seqSide { display: flex; flex-direction: column; gap: 6px; }
+      #seqSide button { flex: 1; min-height: 30px !important; padding: 2px !important; }
+      #seqSide .xpLcd { flex: none; text-align: center; padding: 4px 2px; white-space: normal; font-size: 10px; }
+      #seqSide .two { flex: 1; display: flex; gap: 6px; }
+      #seqSide .two button { flex: 1; min-width: 0 !important; }
+      #seqGrid { display: grid; grid-template-columns: 70px repeat(16, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); gap: 3px; padding: 4px; }
+      #xp #seqGrid button { min-height: 0; min-width: 0; padding: 0; border-radius: 5px; font-size: 9px; }
+      #xp #seqGrid .head { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; overflow: hidden; white-space: nowrap; }
+      #seqGrid .head small { font: 600 8px system-ui, sans-serif; opacity: 0.75; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+      #xp #seqGrid .st.beat { filter: brightness(1.18); }
+      #xp #seqGrid .st.on { background: linear-gradient(color-mix(in srgb, var(--btn1), var(--lit) 70%), color-mix(in srgb, var(--btn2), var(--lit) 55%)); }
+      #xp #seqGrid .st.now { box-shadow: inset 0 0 0 2px #fff, 0 3px 0 #0009; }
+      #xp #seqGrid .row-loop .st, #xp #seqGrid .row-off .st, #xp #seqGrid .row-none .st { opacity: 0.35; }
+      #xp #seqGrid .row-loop .st { background: linear-gradient(color-mix(in srgb, var(--btn1), var(--go) 45%), color-mix(in srgb, var(--btn2), var(--go) 35%)); }
       .xpWell { background: var(--tray); border-radius: 14px; padding: 8px; box-shadow: inset 0 0 0 1px var(--rim), inset 0 2px 6px #000a; min-width: 0; min-height: 0; }
       .xpLcd { background: #0c1016; color: #9fd8b4; border-radius: 6px; padding: 5px 9px; font: 700 11px ui-monospace, Menlo, monospace; letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: inset 0 0 0 1px #000, inset 0 2px 6px #000; }
       /* FX: the live pads, a grid of eight by three, a bar under them */
@@ -716,6 +750,7 @@
       <button id="flip" title="Switch between three views: the whole FM-1, the keys with the upper part shrunk above them, or only the upper part (knobs, screen and buttons) on the full screen">KEYS</button>
       <button id="railUsb" title="Link the real FM-1 on USB, or unlink it. The light is green while a unit is linked" aria-label="USB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h17M19.5 12l-3-2.2v4.4zM7 12l3.2-4.6h3.3M10.5 12l3 4.6h2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><circle cx="3" cy="12" r="1.9" fill="currentColor" /><rect x="13.3" y="5.9" width="2.9" height="2.9" fill="currentColor" /><circle cx="17" cy="16.6" r="1.5" fill="currentColor" /></svg></button>
       <button id="railMidi" title="Play together with the real FM-1: what you play goes to both, and its notes and clock come here" aria-pressed="false">MIDI</button>
+      <button id="railRec" hidden title="Record the FM-1's sound onto a pad of the SAMPLER (turn this button on or off in SAMPLER)">REC</button>
       <button id="railTether" title="Make the real FM-1 the panel of this one with the Tether firmware, or install Tether on it. The light is green while it is">TETHER</button>
       <button id="railExit" title="Close the app (it runs full screen, with no window buttons)">EXIT</button>
       <button id="railScreen" hidden title="With Tether, show this screen on the real FM-1, or use the FM-1 only as a controller, which makes the link lighter"></button>
@@ -739,6 +774,8 @@
         <span class="tag">APP ONLY</span>
         <button id="dockPed" title="PEDALS">PEDALS</button>
         <button id="dockFx" title="LIVE FX">LIVE FX</button>
+        <button id="dockSmp" title="SAMPLER">SAMPLER</button>
+        <button id="dockSeq" title="SEQ">SEQ</button>
       </div>
     </div>
     <div id="xp" data-notr inert aria-hidden="true" data-pane="1">
@@ -748,6 +785,8 @@
         <div class="xpTabs">
           <button id="tabPed" title="PEDALS">PEDALS</button>
           <button id="tabFx" title="LIVE FX">LIVE FX</button>
+          <button id="tabSmp" title="SAMPLER">SAMPLER</button>
+          <button id="tabSeq" title="SEQ">SEQ</button>
         </div>
         <span class="gap"></span>
         <span id="xpLed" class="xpLed" role="status">BYPASS</span>
@@ -775,6 +814,29 @@
             <div class="xpLcd" id="fxInfo"></div>
             <button id="fxOff" title="ALL OFF">ALL OFF</button>
           </div>
+        </section>
+        <section id="paneSmp">
+          <div id="smpPads" class="xpWell"></div>
+          <div id="smpCard" class="xpWell">
+            <canvas id="smpWave" width="480" height="120"></canvas>
+            <div class="xpLcd" id="smpInfo"></div>
+            <div class="side"><button id="smpRec" title="REC">REC</button><button id="smpLen" title="LENGTH"></button><button id="smpQ" title="QUANTIZE"></button><button id="smpClear" title="CLEAR">CLEAR</button></div>
+          </div>
+          <div class="xpFoot xpWell">
+            <button id="smpMain" title="MAIN REC"></button>
+            <div class="xpLcd" id="smpClock"></div>
+            <button id="smpPlay" title="PLAY"></button>
+          </div>
+        </section>
+        <section id="paneSeq">
+          <div id="seqSide" class="xpWell">
+            <button id="seqPlay" title="PLAY"></button>
+            <div class="xpLcd" id="seqInfo"></div>
+            <div class="two"><button id="seqDown" title="Slower">&minus;</button><button id="seqUp" title="Faster">+</button></div>
+            <button id="seqTap" title="TAP">TAP</button>
+            <button id="seqClear" title="CLEAR">CLEAR</button>
+          </div>
+          <div id="seqGrid" class="xpWell"></div>
         </section>
       </div>
     </div>
@@ -9710,6 +9772,8 @@ onmessage = ({ data: d }) => {   // once, from the page: its port for the workle
       }
       function powerOff() {
         seq++;
+        if (take) takeEnd(true);
+        sqStop();
         if (ac) (clearInterval(ac._peak), ac.close());
         if (nac) (nac.close(), (nac = null), window.FM1Native.fx?.(false));
         if (nat) send({ type: "cancel-boot" }); // the native core has no AudioContext to close: this stops it (and the app lets the screen sleep)
@@ -10356,6 +10420,7 @@ onmessage = ({ data: d }) => {   // once, from the page: its port for the workle
           on = cmd === 0x90 && b > 0,
           off = cmd === 0x80 || (cmd === 0x90 && b === 0),
           cc = cmd === 0xb0;
+        if (st >= 0xf8 && st <= 0xfc) midiClock(st); // clock, start, continue, stop: SEQ follows them
         if (st === 0xf8 || st === 0xfe) return; // the controller's clock and active sensing: the emulator has no use for them (the panel has counted them)
         if (on || off || cc) {
           const key = (cc ? "c" : "n") + (st & 15) + ":" + a;
@@ -11254,10 +11319,12 @@ onmessage = ({ data: d }) => {   // once, from the page: its port for the workle
           "**INSTALL ON MY FM-1** appears on each firmware card once the unit is in the protector's MIDI mode and a backup of it shows the protector, so there is no custom firmware without the protector. The app walks you through whatever is missing: it offers to make the backup, and on a unit without the protector it offers to install it right there. Before it installs, it offers to save the presets and songs of the firmware on the unit in this browser, and when you later install that same firmware again, in the same version, it offers to put them back. The unit checks the package before it erases anything. To put the unit's original flash back, use M-Flasher with your backup.",
           "## Firmwares",
           "**SEARCH FIRMWARE** searches by name, author or text, with two filters: the firmwares that save on FM-1s with the newer flash chip, and the ones with a fast build. **MANUAL** on a card shows the firmware's own manual from its repository, or its README when it has none, and keeps it on this device once read. In the carousel (press the screen) the middle card has its own **MANUAL** button too.",
-          "## PEDALS and LIVE FX (this app only)",
-          "The two tabs on the right edge of the FM-1, **PEDALS** and **LIVE FX**, are not part of the FM-1: they are an expansion this app adds, so the sound of any firmware can go through pedals and effects before it reaches the speakers. Tap a tab, or swipe left from the edge; swipe right (or tap **FM-1**) to come back.",
+          "## PEDALS, LIVE FX, SAMPLER and SEQ (this app only)",
+          "The four tabs on the right edge of the FM-1, **PEDALS**, **LIVE FX**, **SAMPLER** and **SEQ**, are not part of the FM-1: they are an expansion this app adds, so the sound of any firmware can go through pedals and effects before it reaches the speakers. Tap a tab, or swipe left from the edge; swipe right (or tap **FM-1**) to come back.",
           "**PEDALS** has the units of PLAY.Pocket's pedal board: pedals, amps and cabs, drawn as they are in PLAY. Tap a unit in the list to choose it and tap it again, or **ON**, or the footswitch on the drawing, to turn it on. Drag the knobs of the drawing up or down, and **EARLIER** and **LATER** move the unit in the chain, which is shown along the bottom. **BOARD**, at the right of PEDALS, AMPS and CABS, opens the pedal board: every unit as a square in the order of the chain. Tap a square to turn it on or off, drag it onto another place to move it (the chain changes the same as with EARLIER and LATER), and hold it to open it. **LIVE FX** has twenty-four pads for the whole sound: octave up and down, unison, fifth, choir, alien, robot and megaphone, filters, radio, phone, underwater, lo-fi, tape, crunch, drive, flanger, stutter, gate, echo and reverb. With **LATCH** a tap turns one on or off, and with **HOLD** it plays while you hold it.",
           "With nothing on (**BYPASS** at the top right) the sound goes out exactly as the FM-1 made it. Your pedals are kept on this device. In the Android app they work too, but while something is on the sound comes about 50 ms later, because it goes through the page.",
+          "**SAMPLER** records the FM-1's sound, as you hear it with its pedals and effects, onto eight pads. Choose a pad, press **REC** and play: the recording lasts the length shown (1, 2, 4 or 8 bars at the tempo), or with **FREE** until you press REC again. With **QUANT ON** a recording starts on the next bar while the sequencer plays, and a FREE one ends on a whole beat, so it loops cleanly. A pad keeps the name of the firmware it came from and stays on this device, so you can record a bass from one firmware, switch to another and play over it. Tap a pad to hear it and again to stop it, and **CLEAR** erases it. **MAIN REC ON** puts a **REC** button on the left rail of the main screen, which records onto the chosen pad, or the first empty one, without opening SAMPLER.",
+          "**SEQ** plays the pads in time. Each pad has a row of sixteen steps (one bar), and its first button switches it between **STEP** (it plays on the lit steps), **LOOP** (it plays whole, again and again, from each bar it fits) and **OFF**. **PLAY** starts and stops it, **−** and **+** change the tempo (hold for ten at a time), **TAP** sets it from four taps, and **CLEAR** turns every step off. When a MIDI clock comes in, from a controller or the real FM-1, the sequencer follows it, with its start and stop, and goes back to its own tempo when the clock stops. A pad recorded at another tempo plays faster or slower to fit, and higher or lower too, as on a hardware sampler. The pads are not recorded again and do not go through the pedals.",
           "## MIDI",
           "**CONNECT MIDI** finds your keyboards and controllers, and their keys play the FM-1 through its MIDI IN. On known controllers (Akai MPK mini, Launchkey) the knobs and pads start on the FM-1's controls. Knobs 1 to 4 are MASTER, SELECT, PRESETS and ALGORITHM, and knobs 5 to 8 are KNOB1 to KNOB4. Pads 1 to 4 are HOME, SAVE, ARP and SEQ, and pads 5 to 8 are FX, SEL, ENV and LFO. While you hold the sustain pedal, which is the MOD key, pads 1 to 6 become PLAY, REC, the view, the power, EDIT and GLO, and pad 8 opens the menu. A Launchkey with 16 pads has the FM-1's twelve buttons on its first six columns, then OCT- and OCT+ over the view and the menu.",
           "**DEVICE** shows a drawing of your controller. Tap a control on it, choose what it does and press LEARN to bind the real one. A controller's knob has ends but the FM-1's knobs have none, so turn it back and forth to keep going. **MAP** learns your controller step by step and saves the result, **MOD** turns the second set of pads and knobs that the sustain pedal gives on or off, and **LIGHTS** shows the FM-1's button lights on the pads of a controller that has them, such as the Launchkey.",
@@ -11293,10 +11360,12 @@ onmessage = ({ data: d }) => {   // once, from the page: its port for the workle
           "**INSTALAR EN MI FM-1** aparece en cada tarjeta de firmware cuando el aparato está en el modo MIDI del protector y una copia suya muestra el protector, así que sin protector no hay firmware propio. La app te guía por lo que falte: ofrece hacer la copia, y en un aparato sin protector ofrece instalarlo ahí mismo. Antes de instalar, ofrece guardar en este navegador los sonidos y canciones del firmware que tiene el aparato, y cuando más tarde vuelves a instalar ese mismo firmware, en la misma versión, ofrece devolverlos. El aparato comprueba el paquete antes de borrar nada. Para devolver la flash original del aparato, usa M-Flasher con tu copia.",
           "## Firmwares",
           "**BUSCAR FIRMWARE** busca por nombre, autor o texto, con dos filtros: los firmwares que guardan en los FM-1 con el chip de flash nuevo, y los que tienen versión rápida. **MANUAL** en una tarjeta muestra el manual del firmware sacado de su repositorio, o su README si no tiene, y lo guarda en este dispositivo al leerlo. En el carrusel (pulsa la pantalla) la tarjeta del centro también tiene su botón **MANUAL**.",
-          "## PEDALS y LIVE FX (solo esta app)",
-          "Las dos pestañas del borde derecho del FM-1, **PEDALS** y **LIVE FX**, no son parte del FM-1: son una ampliación que añade esta app, para que el sonido de cualquier firmware pase por pedales y efectos antes de llegar a los altavoces. Toca una pestaña, o desliza a la izquierda desde el borde; desliza a la derecha (o toca **FM-1**) para volver.",
+          "## PEDALS, LIVE FX, SAMPLER y SEQ (solo esta app)",
+          "Las cuatro pestañas del borde derecho del FM-1, **PEDALS**, **LIVE FX**, **SAMPLER** y **SEQ**, no son parte del FM-1: son una ampliación que añade esta app, para que el sonido de cualquier firmware pase por pedales y efectos antes de llegar a los altavoces. Toca una pestaña, o desliza a la izquierda desde el borde; desliza a la derecha (o toca **FM-1**) para volver.",
           "**PEDALS** tiene las unidades de la pedalera de PLAY.Pocket: pedales, amplis y cajas, dibujados como en PLAY. Toca una unidad de la lista para elegirla y tócala otra vez, o **ON**, o el pedal de pie del dibujo, para encenderla. Arrastra arriba o abajo los mandos del dibujo, y **ANTES** y **DESPUÉS** mueven la unidad en la cadena, que se ve abajo. **BOARD**, a la derecha de PEDALS, AMPS y CABS, abre la pedalera: cada unidad es un cuadrado, en el orden de la cadena. Toca un cuadrado para encenderlo o apagarlo, arrástralo a otro sitio para moverlo (la cadena cambia igual que con ANTES y DESPUÉS) y mantenlo pulsado para abrirlo. **LIVE FX** tiene veinticuatro pads para todo el sonido: octava arriba y abajo, unísono, quinta, coro, alien, robot y megáfono, filtros, radio, teléfono, bajo el agua, lo-fi, cinta, crunch, drive, flanger, stutter, puerta, eco y reverb. Con **LATCH** un toque enciende o apaga uno, y con **HOLD** suena mientras lo mantienes pulsado.",
           "Sin nada encendido (**BYPASS** arriba a la derecha) el sonido sale exactamente como lo hace el FM-1. Tus pedales se guardan en este dispositivo. En la app de Android también funcionan, pero mientras algo está encendido el sonido llega unos 50 ms más tarde, porque pasa por la página.",
+          "**SAMPLER** graba el sonido del FM-1, tal como lo oyes con sus pedales y efectos, en ocho pads. Elige un pad, pulsa **REC** y toca: la grabación dura lo que pone (1, 2, 4 u 8 compases al tempo), o con **LIBRE** hasta que pulses REC otra vez. Con **CUANT. SÍ** una grabación empieza en el próximo compás mientras suena el secuenciador, y una LIBRE acaba en un tiempo entero, así que hace bucle limpio. Un pad guarda el nombre del firmware del que viene y se queda en este dispositivo, así que puedes grabar un bajo con un firmware, cambiar a otro y tocar encima. Toca un pad para oírlo y otra vez para pararlo, y **BORRAR** lo elimina. **REC PRINC. SÍ** pone un botón **REC** en la barra izquierda de la pantalla principal, que graba en el pad elegido, o en el primero vacío, sin abrir SAMPLER.",
+          "**SEQ** toca los pads a tiempo. Cada pad tiene una fila de dieciséis pasos (un compás), y su primer botón lo cambia entre **STEP** (suena en los pasos encendidos), **LOOP** (suena entero, una y otra vez, desde cada compás en que cabe) y **OFF**. **PLAY** lo arranca y lo para, **−** y **+** cambian el tempo (mantén para ir de diez en diez), **TAP** lo fija con cuatro toques, y **BORRAR** apaga todos los pasos. Cuando llega un reloj MIDI, de un controlador o del FM-1 real, el secuenciador lo sigue, con su arranque y su parada, y vuelve a su propio tempo cuando el reloj deja de llegar. Un pad grabado a otro tempo suena más rápido o más lento para encajar, y también más agudo o más grave, como en un sampler de verdad. Los pads no se vuelven a grabar y no pasan por los pedales.",
           "## MIDI",
           "**CONECTAR MIDI** busca tus teclados y controladores, y sus teclas tocan el FM-1 por su MIDI IN. En los controladores conocidos (Akai MPK mini, Launchkey) los potes y los pads empiezan en los controles del FM-1. Los potes 1 a 4 son MASTER, SELECT, PRESETS y ALGORITHM, y los potes 5 a 8 son KNOB1 a KNOB4. Los pads 1 a 4 son HOME, SAVE, ARP y SEQ, y los pads 5 a 8 son FX, SEL, ENV y LFO. Mientras mantienes el pedal de sustain, que es la tecla MOD, los pads 1 a 6 pasan a ser PLAY, REC, la vista, el encendido, EDIT y GLO, y el pad 8 abre el menú. Un Launchkey con 16 pads tiene los doce botones del FM-1 en sus seis primeras columnas, y luego OCT- y OCT+ sobre la vista y el menú.",
           "**DISPOSITIVO** muestra un dibujo de tu controlador. Toca un control, elige qué hace y pulsa LEARN para enlazar el real. El pote de un controlador tiene topes pero los del FM-1 no, así que gíralo adelante y atrás para seguir. **MAPEAR** aprende tu controlador paso a paso y guarda el resultado, **MOD** activa o desactiva el segundo juego de pads y potes que da el pedal de sustain, y **LUCES** muestra las luces de los botones del FM-1 en los pads de un controlador que las tenga, como el Launchkey.",
@@ -12130,13 +12199,14 @@ onmessage = ({ data: d }) => {   // once, from the page: its port for the workle
       // the sound's wiring: called after anything changes
       function fxSync() {
         if (fxe && nac && node) { // the app: the native sound comes to the page only while the chain is on
-          const act = fxe.sync(rack, live);
+          const act = fxe.sync(rack, live) || !!take; // (a recording needs the sound in the page too)
           if (act !== fxOn) ((fxOn = act), window.FM1Native.fx?.(act));
         } else if (fxe && ac && node) {
           const act = fxe.sync(rack, live);
           if (act !== fxOn) {
             fxOn = act;
             for (const n of [node, rnode]) if (n) act ? (n.connect(fxe.in), n.disconnect(ac.destination)) : (n.connect(ac.destination), n.disconnect(fxe.in));
+            recWire();
           }
         }
         const n = FXE.FX.filter((p) => rack.u[p.id].on).length + live.size;
@@ -12155,9 +12225,10 @@ onmessage = ({ data: d }) => {   // once, from the page: its port for the workle
         o.inert = n === 0;
         o.setAttribute("aria-hidden", n === 0);
         if (n) o.dataset.pane = n;
-        $("#tabPed").classList.toggle("on", n === 1);
-        $("#tabFx").classList.toggle("on", n === 2);
-        if (n && say) toast(n === 2 ? T("LIVE FX: live effects on the whole sound. Tap a pad, or hold it", "LIVE FX: efectos en vivo sobre todo el sonido. Toca un pad, o mantenlo pulsado") : T("PEDALS: pedals, amps and cabs, in the order the sound goes through them", "PEDALS: pedales, amplis y cajas, en el orden por el que pasa el sonido"));
+        ["#tabPed", "#tabFx", "#tabSmp", "#tabSeq"].forEach((t, i) => $(t).classList.toggle("on", n === i + 1));
+        if (n === 3 && say) toast(T("SAMPLER: record the FM-1's sound onto a pad, then play it here or in SEQ", "SAMPLER: graba el sonido del FM-1 en un pad, y luego tócalo aquí o en SEQ"));
+        else if (n === 4 && say) toast(T("SEQ: the pads on sixteen steps, or as loops, in time", "SEQ: los pads en dieciséis pasos, o en bucle, a tiempo"));
+        else if (n && say) toast(n === 2 ? T("LIVE FX: live effects on the whole sound. Tap a pad, or hold it", "LIVE FX: efectos en vivo sobre todo el sonido. Toca un pad, o mantenlo pulsado") : T("PEDALS: pedals, amps and cabs, in the order the sound goes through them", "PEDALS: pedales, amplis y cajas, en el orden por el que pasa el sonido"));
         else if (!n && say) toast(T("Back to the FM-1", "De vuelta al FM-1"));
       }
       // a swipe over el: fn(+1) for one to the left, fn(-1) to the right. skip: what must not start one (the knobs and pads)
@@ -12177,12 +12248,16 @@ onmessage = ({ data: d }) => {   // once, from the page: its port for the workle
         for (const t of ["pointerup", "pointercancel"]) elm.addEventListener(t, () => (p = null));
       }
       swipe($("#xpDock"), (d) => d > 0 && !xp && xpGo(1));
-      swipe($("#xp"), (d) => xpGo(Math.max(0, Math.min(2, xp + d))), ".kn, .knob, .xpad, #unitGrid button, #chain button, #xpBoard");
+      swipe($("#xp"), (d) => xpGo(Math.max(0, Math.min(4, xp + d))), ".kn, .knob, .xpad, #unitGrid button, #chain button, #xpBoard, #seqGrid");
       $("#dockPed").onclick = () => xpGo(xp === 1 ? 0 : 1);
       $("#dockFx").onclick = () => xpGo(xp === 2 ? 0 : 2);
       $("#xpBack").onclick = () => xpGo(0);
       $("#tabPed").onclick = () => xpGo(1);
       $("#tabFx").onclick = () => xpGo(2);
+      $("#dockSmp").onclick = () => xpGo(xp === 3 ? 0 : 3);
+      $("#dockSeq").onclick = () => xpGo(xp === 4 ? 0 : 4);
+      $("#tabSmp").onclick = () => xpGo(3);
+      $("#tabSeq").onclick = () => xpGo(4);
       // ---- FX: the live pads
       function fxFace() {
         $("#fxPads").replaceChildren(
@@ -12492,19 +12567,448 @@ onmessage = ({ data: d }) => {   // once, from the page: its port for the workle
           toast(FXE.FXI[id].name + (s.on ? T(" on", " encendido") : T(" off", " apagado")), 900);
         });
       }
+      // ======================================================================
+      // SAMPLER and SEQ (app only): bars of the firmware's sound as it reaches the speakers (after the pedals and live FX) are recorded
+      // onto eight pads, and a step sequencer plays them, so sounds of several firmwares play together: record a pad, switch firmware,
+      // play on top. The pads are kept on this device in IndexedDB (smp:0 to smp:7) with the name of the firmware they came from, the
+      // grid and the settings in fm1.seq. The tempo is the sequencer's own, or the MIDI clock of a controller or the real FM-1 while one comes.
+      // ======================================================================
+      const PADS = 8, STEPS = 16, LENS = [0, 1, 2, 4, 8]; // record lengths in bars (0: FREE, until REC is pressed again)
+      const MODES = ["step", "loop", "off"]; // a row plays its steps, or its pad as a loop from each bar it fits, or nothing
+      const SQ = (() => {
+        const d = { bpm: 120, len: 2, quant: true, main: false, sel: 0, mode: Array(PADS).fill("step"), steps: Array.from({ length: PADS }, () => Array(STEPS).fill(false)) };
+        try { // read back, and checked: a hand-edited or old fm1.seq cannot break the screen
+          const s = JSON.parse(stored("fm1.seq") || "null");
+          if (s && typeof s === "object") {
+            if (Number.isFinite(s.bpm)) d.bpm = Math.max(40, Math.min(240, Math.round(s.bpm)));
+            if (LENS.includes(s.len)) d.len = s.len;
+            d.quant = s.quant !== false;
+            d.main = s.main === true;
+            if (Number.isInteger(s.sel) && s.sel >= 0 && s.sel < PADS) d.sel = s.sel;
+            if (Array.isArray(s.mode)) d.mode = d.mode.map((m, i) => (MODES.includes(s.mode[i]) ? s.mode[i] : m));
+            if (Array.isArray(s.steps)) d.steps = d.steps.map((r, i) => r.map((_, j) => Array.isArray(s.steps[i]) && s.steps[i][j] === true));
+          }
+        } catch {}
+        return d;
+      })();
+      const saveSq = () => store("fm1.seq", JSON.stringify(SQ));
+      const pads = Array(PADS).fill(null); // { fw, beats, bpm, sr, l, r }: the sound as two Float32Arrays
+      const vetPad = (p) =>
+        p && p.l instanceof Float32Array && p.r instanceof Float32Array && p.l.length === p.r.length && p.l.length > 0 && p.l.length <= 192000 * 120 &&
+        Number.isInteger(p.beats) && p.beats >= 1 && p.beats <= 128 && Number.isFinite(p.bpm) && p.bpm >= 20 && p.bpm <= 300 && Number.isFinite(p.sr) && p.sr >= 8000 && p.sr <= 192000
+          ? { fw: String(p.fw || "").slice(0, 40), beats: p.beats, bpm: p.bpm, sr: p.sr, l: p.l, r: p.r }
+          : null;
+      const tp = { on: false, ext: false, n: 0, next: 0, timer: 0, draw: 0, ticks: 0, lastTick: -1e9, gaps: [], heads: [], voices: Array(PADS).fill(null), taps: [] }; // the transport
+      const sctx = () => (window.FM1Native ? nac : ac); // the context the firmware's sound plays in (the Android app: the page's own small one)
+      const sixteenth = () => 15 / SQ.bpm;
+      let sOut = null; // the pads' way to the speakers (not through the pedals, and not recorded again)
+      function padOut() {
+        const c = sctx();
+        if (!c || c.state === "closed") return null;
+        if (!sOut || sOut.context !== c) (sOut = c.createGain()), sOut.connect(c.destination);
+        return sOut;
+      }
+      const bufs = new Map();
+      function padBuf(i) {
+        const p = pads[i];
+        if (!p) return null;
+        let b = bufs.get(i);
+        if (!b || b.p !== p) {
+          b = new AudioBuffer({ numberOfChannels: 2, length: p.l.length, sampleRate: p.sr });
+          b.copyToChannel(p.l, 0);
+          b.copyToChannel(p.r, 1);
+          b.p = p;
+          bufs.set(i, b);
+        }
+        return b;
+      }
+      // pad i from its start at time t. A pad plays one voice at a time: a new one cuts the one before
+      function voice(i, t) {
+        const o = padOut(), b = padBuf(i);
+        if (!o || !b) return;
+        hush(i, t);
+        const s = o.context.createBufferSource();
+        s.buffer = b;
+        s.playbackRate.value = SQ.bpm / pads[i].bpm; // at another tempo it plays faster or slower (and higher or lower), as a hardware sampler does
+        s.connect(o);
+        s.start(Math.max(t, o.context.currentTime));
+        s.onended = () => tp.voices[i] === s && ((tp.voices[i] = null), padsLit());
+        tp.voices[i] = s;
+        padsLit();
+      }
+      function hush(i, t) {
+        const v = tp.voices[i];
+        tp.voices[i] = null;
+        if (v) try { v.stop(t); } catch {}
+      }
+      // the sixteenth n since PLAY, at time t: the steps that are on, the loops that start, and a recording waiting for the bar
+      function stepAt(n, t) {
+        const k = n % STEPS;
+        if (take && take.t0 == null && k === 0) takeFrom(t);
+        for (let i = 0; i < PADS; i++) {
+          const p = pads[i];
+          if (p && (SQ.mode[i] === "loop" ? n % (p.beats * 4) === 0 : SQ.mode[i] === "step" && SQ.steps[i][k])) voice(i, t);
+        }
+        tp.heads.push([k, t]);
+      }
+      function pump() { // the sequencer's own clock: the steps of the next 120 ms are set in the audio clock, so a busy page does not shift them
+        const c = sctx();
+        if (!c) return sqStop();
+        if (tp.next < c.currentTime) tp.next = c.currentTime + 0.02; // (the page was asleep)
+        while (tp.next < c.currentTime + 0.12) stepAt(tp.n++, tp.next), (tp.next += sixteenth());
+      }
+      const extNow = () => performance.now() - tp.lastTick < 400; // a MIDI clock is coming in
+      function sqPlay(ext) {
+        const c = sctx();
+        if (!c || !padOut()) return toast(T("Turn the FM-1 on first", "Enciende primero el FM-1"));
+        clearInterval(tp.timer);
+        clearInterval(tp.draw);
+        Object.assign(tp, { on: true, ext: !!ext, n: 0, ticks: 0, next: c.currentTime + 0.05, heads: [] });
+        if (!tp.ext) (tp.timer = setInterval(pump, 25)), pump();
+        tp.draw = setInterval(drawHead, 40);
+        sqFace();
+      }
+      function sqStop() {
+        clearInterval(tp.timer);
+        clearInterval(tp.draw);
+        tp.on = false;
+        tp.heads = [];
+        for (let i = 0; i < PADS; i++) hush(i);
+        padsLit();
+        if (take && take.t0 == null) takeEnd(true); // a recording still waiting for its bar
+        for (const b of $$("#seqGrid .now")) b.classList.remove("now");
+        sqFace();
+      }
+      // the MIDI clock of a controller or the real FM-1: 24 ticks a beat, start, continue, stop
+      function midiClock(st) {
+        const now = performance.now();
+        if (st === 0xfa) return sqPlay(true);
+        if (st === 0xfb) return tp.on || ((tp.on = true), (tp.ext = true), (tp.draw = setInterval(drawHead, 40)), sqFace());
+        if (st === 0xfc) return tp.on && sqStop();
+        const gap = now - tp.lastTick;
+        tp.lastTick = now;
+        if (gap > 5 && gap < 200) {
+          tp.gaps.push(gap);
+          if (tp.gaps.length > 24) tp.gaps.shift();
+          if (tp.gaps.length === 24) SQ.bpm = Math.round(600000 / tp.gaps.reduce((a, b) => a + b)) / 10; // (24 gaps make a beat; to a tenth of a BPM)
+        } else tp.gaps = [];
+        if (!tp.on) return;
+        if (!tp.ext) (clearInterval(tp.timer), (tp.ext = true), (tp.ticks = 0), sqFace()); // the clock takes over the sequencer's own
+        const c = sctx();
+        if (c && tp.ticks++ % 6 === 0) stepAt(tp.n++, c.currentTime + 0.02);
+      }
+      // the playhead, the clock's state, and the way back to the sequencer's own clock when the MIDI clock stops coming
+      function drawHead() {
+        const c = sctx();
+        if (!c) return sqStop();
+        if (tp.ext && !extNow()) ((tp.ext = false), (tp.next = c.currentTime + 0.02), (tp.timer = setInterval(pump, 25)), sqFace());
+        let k = -1;
+        while (tp.heads.length && tp.heads[0][1] <= c.currentTime) k = tp.heads.shift()[0];
+        if (k < 0 || xp !== 4) return;
+        for (const b of $$("#seqGrid .now")) b.classList.remove("now");
+        for (const b of $$('#seqGrid .st[data-k="' + k + '"]')) b.classList.add("now");
+      }
+
+      // ---- recording: a worklet hears what reaches the speakers from the firmware and sends it in blocks with the time of each
+      const REC_SRC = `registerProcessor("fm1-rec", class extends AudioWorkletProcessor {
+        constructor() { super(); this.on = false; this.n = 0; this.port.onmessage = (e) => (this.on = e.data); }
+        process(inp) {
+          if (!this.on) return true;
+          const i = inp[0] || [], l = i[0] || new Float32Array(128), r = i[1] || l;
+          if (!this.n) (this.t = currentTime), (this.l = new Float32Array(4096)), (this.r = new Float32Array(4096));
+          this.l.set(l, this.n), this.r.set(r, this.n), (this.n += l.length);
+          if (this.n >= 4096) this.port.postMessage({ t: this.t, l: this.l, r: this.r }, [this.l.buffer, this.r.buffer]), (this.n = 0);
+          return true;
+        }
+      });`;
+      let take = null; // { i, node, chunks, t0, t1 }: t0 null while it waits for the bar
+      async function recNode(c) {
+        if (c._rec) return c._rec;
+        const url = URL.createObjectURL(new Blob([REC_SRC], { type: "text/javascript" }));
+        try {
+          await c.audioWorklet.addModule(url);
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+        c._rec = new AudioWorkletNode(c, "fm1-rec", { channelCount: 2, channelCountMode: "explicit", outputChannelCount: [1] });
+        c._rec.connect(c.destination); // (silent: it is only there so the browser runs it)
+        return c._rec;
+      }
+      // the recorder's input: the emulator (or the fast build) while the chain is out of the way, the chain's output while it is in
+      function recWire() {
+        const c = sctx(), n = c && c._rec;
+        if (!n) return;
+        for (const s of [node, rnode, fxe && fxe.out]) if (s) try { s.disconnect(n); } catch {}
+        if (take) for (const s of nac || fxOn ? [fxe && fxe.out] : [node, rnode]) if (s) s.connect(n);
+      }
+      async function takeStart(i) {
+        if (take) return takeStop();
+        const c = sctx();
+        if (!c || !run) return toast(T("Turn the FM-1 on first: the sampler records its sound", "Enciende primero el FM-1: el sampler graba su sonido"), 2500);
+        const n = await recNode(c).catch((e) => (console.warn("rec", e), null));
+        if (!n) return toast(T("This browser cannot record the sound", "Este navegador no puede grabar el sonido"), 2500);
+        if (take || c !== sctx()) return;
+        SQ.sel = i;
+        take = { i, node: n, chunks: [], t0: null, t1: null };
+        n.port.onmessage = (e) => takeChunk(e.data);
+        fxSync(); // (in the Android app this brings the sound to the page while it records)
+        recWire();
+        n.port.postMessage(true);
+        if (!(SQ.quant && tp.on)) takeFrom(c.currentTime + 0.03); // with QUANTIZE and the sequencer playing it starts on the next bar (stepAt)
+        toast(take.t0 == null ? T("Pad " + (i + 1) + ": recording from the next bar", "Pad " + (i + 1) + ": graba desde el próximo compás") : T("Recording pad " + (i + 1) + ". Play!", "Grabando el pad " + (i + 1) + ". ¡Toca!"));
+        recFace();
+      }
+      function takeFrom(t0) {
+        take.t0 = t0;
+        if (SQ.len) take.t1 = t0 + SQ.len * 16 * sixteenth();
+        recFace();
+      }
+      function takeStop() { // REC again: the end now, rounded to whole beats with QUANTIZE
+        if (!take) return;
+        const c = sctx();
+        if (take.t0 == null || !c) return takeEnd(true);
+        const beat = 4 * sixteenth(), now = Math.max(c.currentTime, take.t0 + 0.05);
+        take.t1 = SQ.quant ? take.t0 + Math.max(1, Math.round((now - take.t0) / beat)) * beat : now;
+        recFace();
+      }
+      function takeChunk(m) {
+        const c = sctx();
+        if (!take || !c) return;
+        take.chunks.push(m);
+        if (take.t1 != null && m.t + m.l.length / c.sampleRate >= take.t1) takeEnd(false);
+      }
+      function takeEnd(cancel) {
+        const t = take, c = sctx();
+        take = null;
+        t.node.port.postMessage(false);
+        t.node.port.onmessage = null;
+        recWire();
+        fxSync();
+        recFace();
+        if (cancel || !c || !t.chunks.length) return toast(T("Recording cancelled", "Grabación cancelada"));
+        const sr = c.sampleRate, from = Math.max(0, Math.round((t.t0 - t.chunks[0].t) * sr)), len = Math.max(1, Math.round((t.t1 - t.t0) * sr));
+        const p = { fw: run ? run.f.name : "", beats: Math.max(1, Math.round((t.t1 - t.t0) / (4 * sixteenth()))), bpm: SQ.bpm, sr, l: new Float32Array(len), r: new Float32Array(len) };
+        let at = 0, peak = 0;
+        for (const ch of t.chunks) { // the blocks follow each other: copy the part of each that falls between t0 and t1
+          const a = Math.max(from, at), b = Math.min(from + len, at + ch.l.length);
+          if (b > a) p.l.set(ch.l.subarray(a - at, b - at), a - from), p.r.set(ch.r.subarray(a - at, b - at), a - from);
+          at += ch.l.length;
+        }
+        for (let k = 0; k < len; k += 7) peak = Math.max(peak, Math.abs(p.l[k]), Math.abs(p.r[k]));
+        pads[t.i] = p;
+        kvPut("smp:" + t.i, p).catch(() => toast(T("This device has no room to keep the pad: it lasts until the page is closed", "Este dispositivo no tiene espacio para guardar el pad: dura hasta cerrar la página"), 3500));
+        if (SQ.mode[t.i] === "off") SQ.mode[t.i] = "step";
+        saveSq();
+        smpFace();
+        seqGridFace();
+        toast(T("Pad " + (t.i + 1) + ": " + p.beats + " beats of " + (p.fw || "the FM-1"), "Pad " + (t.i + 1) + ": " + p.beats + " tiempos de " + (p.fw || "el FM-1")) + (peak < 1e-3 ? T(" (silent: play while it records)", " (en silencio: toca mientras graba)") : ""), 2500);
+      }
+      function mainRec() { // the REC on the rail: the chosen pad if it is empty, else the first empty one
+        if (take) return takeStop();
+        const i = pads[SQ.sel] ? pads.findIndex((p) => !p) : SQ.sel;
+        if (i < 0) return toast(T("The eight pads are full: clear one in SAMPLER", "Los ocho pads están llenos: borra uno en SAMPLER"), 2500);
+        takeStart(i);
+      }
+
+      // ---- the screens
+      const padName = (i) => (pads[i] ? pads[i].fw || "FM-1" : T("EMPTY", "VACÍO"));
+      const lenName = () => (SQ.len ? SQ.len + T(SQ.len > 1 ? " BARS" : " BAR", SQ.len > 1 ? " COMP." : " COMP.") : T("FREE", "LIBRE"));
+      const clockName = () => (Math.round(SQ.bpm * 10) / 10) + " BPM · " + (tp.on && tp.ext ? T("MIDI CLOCK", "RELOJ MIDI") : extNow() ? T("MIDI CLOCK, STOPPED", "RELOJ MIDI, PARADO") : T("OWN CLOCK", "RELOJ PROPIO"));
+      function padsLit() {
+        for (const b of $$("#smpPads .xpad")) b.classList.toggle("on", !!tp.voices[+b.dataset.i]);
+      }
+      function smpFace() {
+        $("#smpPads").replaceChildren(
+          ...pads.map((p, i) => {
+            const b = el("button", "xpad" + (p ? "" : " empty") + (i === SQ.sel ? " sel" : "") + (tp.voices[i] ? " on" : ""));
+            b.dataset.i = i;
+            b.title = p ? T("Pad " + (i + 1) + ": " + p.beats + " beats of " + padName(i) + ". Tap to choose it and play it, again to stop it", "Pad " + (i + 1) + ": " + p.beats + " tiempos de " + padName(i) + ". Toca para elegirlo y tocarlo, otra vez para pararlo") : T("Pad " + (i + 1) + ", empty: tap to choose it, then REC", "Pad " + (i + 1) + ", vacío: tócalo para elegirlo, luego REC");
+            b.append("PAD " + (i + 1), el("small", "", p ? padName(i) + " · " + p.beats + T(" BEATS", " TIEMPOS") : padName(i)));
+            return b;
+          }),
+        );
+        recFace();
+        drawWave();
+      }
+      function recFace() {
+        const i = SQ.sel, p = pads[i], c = sctx();
+        $("#smpRec").classList.toggle("on", !!take);
+        $("#smpRec").textContent = take ? T("STOP", "PARAR") : "REC";
+        $("#smpRec").title = take ? T("End the recording now (rounded to whole beats with QUANTIZE)", "Terminar la grabación ahora (redondeada a tiempos enteros con CUANTIZAR)") : T("Record the FM-1's sound, as you hear it, onto the chosen pad. Play the firmware while it records", "Grabar el sonido del FM-1, tal como lo oyes, en el pad elegido. Toca el firmware mientras graba");
+        $("#railRec").hidden = !SQ.main;
+        $("#railRec").classList.toggle("on", !!take);
+        $("#railRec").title = take ? T("Stop the recording", "Parar la grabación") : T("Record the FM-1's sound onto a pad of the SAMPLER (turn this button on or off in SAMPLER)", "Grabar el sonido del FM-1 en un pad del SAMPLER (este botón se enciende o apaga en SAMPLER)");
+        $("#smpInfo").textContent = take
+          ? T("REC PAD ", "GRABA PAD ") + (take.i + 1) + " · " + (take.t0 == null ? T("WAITING FOR THE BAR", "ESPERA AL COMPÁS") : c && c.currentTime < take.t0 ? T("GET READY", "PREPÁRATE") : take.t1 ? T("TO ", "HASTA ") + lenName() : T("PRESS STOP TO END", "PULSA PARAR PARA ACABAR"))
+          : "PAD " + (i + 1) + " · " + (p ? padName(i) + " · " + p.beats + T(" BEATS AT ", " TIEMPOS A ") + Math.round(p.bpm) + " BPM" : T("EMPTY: REC TO FILL IT", "VACÍO: REC PARA LLENARLO"));
+        $("#smpLen").textContent = lenName();
+        $("#smpLen").title = T("How long a recording lasts: 1, 2, 4 or 8 bars at the tempo, or FREE (until you press REC again). Tap to change", "Cuánto dura una grabación: 1, 2, 4 u 8 compases al tempo, o LIBRE (hasta que pulses REC otra vez). Toca para cambiar");
+        $("#smpQ").textContent = SQ.quant ? T("QUANT ON", "CUANT. SÍ") : T("QUANT OFF", "CUANT. NO");
+        $("#smpQ").classList.toggle("on", SQ.quant);
+        $("#smpQ").title = T("QUANTIZE: while the sequencer plays a recording starts on the next bar, and a FREE one ends on a whole beat. Tap to switch", "CUANTIZAR: con el secuenciador en marcha una grabación empieza en el próximo compás, y una LIBRE acaba en un tiempo entero. Toca para cambiar");
+        $("#smpClear").title = T("Erase the chosen pad from this device", "Borrar el pad elegido de este dispositivo");
+        $("#smpClear").textContent = T("CLEAR", "BORRAR");
+        $("#smpMain").textContent = SQ.main ? T("MAIN REC ON", "REC PRINC. SÍ") : T("MAIN REC OFF", "REC PRINC. NO");
+        $("#smpMain").classList.toggle("on", SQ.main);
+        $("#smpMain").title = T("Show a REC button on the FM-1's main screen (on the left rail), to record a pad without coming here", "Mostrar un botón REC en la pantalla principal del FM-1 (en la barra de la izquierda), para grabar un pad sin venir aquí");
+        $("#smpClock").textContent = clockName();
+      }
+      function drawWave() {
+        const cv = $("#smpWave"), g = cv.getContext("2d"), p = pads[SQ.sel], w = cv.width, h = cv.height;
+        g.clearRect(0, 0, w, h);
+        g.fillStyle = "#24302a";
+        g.fillRect(0, h / 2, w, 1);
+        if (!p) return;
+        g.fillStyle = "#9fd8b4";
+        const per = p.l.length / w;
+        for (let x = 0; x < w; x++) {
+          let lo = 0, hi = 0;
+          for (let k = Math.floor(x * per), e = Math.floor((x + 1) * per); k < e; k += 4) (lo = Math.min(lo, p.l[k])), (hi = Math.max(hi, p.l[k]));
+          g.fillRect(x, h / 2 - hi * h / 2, 1, Math.max(1, (hi - lo) * h / 2));
+        }
+        g.fillStyle = "#ffffff30";
+        for (let b = 1; b < p.beats; b++) g.fillRect(Math.round((b / p.beats) * w), 0, 1, h); // the beats
+      }
+      function seqGridFace() {
+        const rows = [];
+        for (let i = 0; i < PADS; i++) {
+          const m = pads[i] ? SQ.mode[i] : "none", h = el("button", "head row-" + m);
+          h.dataset.i = i;
+          h.title = !pads[i] ? T("Pad " + (i + 1) + " is empty: record it in SAMPLER", "El pad " + (i + 1) + " está vacío: grábalo en SAMPLER") : T("Pad " + (i + 1) + " (" + padName(i) + "): STEP plays it on the lit steps, LOOP plays it whole, again and again, in time, OFF mutes it. Tap to change", "Pad " + (i + 1) + " (" + padName(i) + "): STEP lo toca en los pasos encendidos, LOOP lo toca entero una y otra vez a tiempo, OFF lo calla. Toca para cambiar");
+          h.append(i + 1 + " " + (m === "none" ? "—" : m.toUpperCase()), el("small", "", padName(i)));
+          rows.push(h);
+          for (let k = 0; k < STEPS; k++) {
+            const b = el("button", "st" + (k % 4 === 0 ? " beat" : "") + (SQ.steps[i][k] ? " on" : ""));
+            b.dataset.i = i;
+            b.dataset.k = k;
+            b.title = T("Pad " + (i + 1) + ", step " + (k + 1) + ": tap to turn it on or off", "Pad " + (i + 1) + ", paso " + (k + 1) + ": toca para encenderlo o apagarlo");
+            rows.push(b);
+          }
+        }
+        $("#seqGrid").replaceChildren(...rows);
+        for (let i = 0; i < PADS; i++) for (const b of $$('#seqGrid .st[data-i="' + i + '"]')) b.classList.add("row-" + (pads[i] ? SQ.mode[i] : "none"));
+      }
+      function sqFace() {
+        $("#seqPlay").textContent = tp.on ? T("STOP", "PARAR") : T("PLAY", "PLAY");
+        $("#seqPlay").classList.toggle("on", tp.on);
+        $("#seqPlay").title = tp.on ? T("Stop the sequencer", "Parar el secuenciador") : T("Start the sequencer: the pads play on their steps, and the LOOP rows in time, while you play the FM-1. A MIDI clock that comes in (a controller, the real FM-1) leads it", "Arrancar el secuenciador: los pads suenan en sus pasos, y las filas LOOP a tiempo, mientras tocas el FM-1. Un reloj MIDI que llegue (un controlador, el FM-1 real) lo lleva");
+        $("#smpPlay").textContent = $("#seqPlay").textContent;
+        $("#smpPlay").classList.toggle("on", tp.on);
+        $("#smpPlay").title = $("#seqPlay").title;
+        $("#seqInfo").textContent = clockName();
+        $("#seqDown").title = T("Slower: one BPM less (hold for ten)", "Más lento: un BPM menos (mantén para diez)");
+        $("#seqUp").title = T("Faster: one BPM more (hold for ten)", "Más rápido: un BPM más (mantén para diez)");
+        $("#seqTap").title = T("Tap the tempo: four taps or more in time set the BPM", "Marca el tempo: cuatro toques o más a tiempo fijan el BPM");
+        $("#seqClear").title = T("Turn every step off (the pads stay)", "Apagar todos los pasos (los pads se quedan)");
+        $("#seqClear").textContent = T("CLEAR", "BORRAR");
+        $("#dockSeq").classList.toggle("lit", tp.on);
+        $("#dockSmp").classList.toggle("lit", pads.some(Boolean));
+        recFace();
+      }
+      function bpmBy(d) {
+        if (tp.on && tp.ext) return toast(T("The MIDI clock sets the tempo", "El reloj MIDI fija el tempo"));
+        SQ.bpm = Math.max(40, Math.min(240, Math.round(SQ.bpm) + d));
+        saveSq();
+        sqFace();
+      }
+      $("#smpPads").addEventListener("click", (e) => {
+        const b = e.target.closest(".xpad");
+        if (!b) return;
+        const i = +b.dataset.i;
+        if (i !== SQ.sel) ((SQ.sel = i), saveSq());
+        if (pads[i]) tp.voices[i] ? hush(i) : voice(i, 0);
+        smpFace();
+      });
+      $("#smpRec").onclick = () => takeStart(SQ.sel);
+      $("#railRec").onclick = mainRec;
+      $("#smpLen").onclick = () => ((SQ.len = LENS[(LENS.indexOf(SQ.len) + 1) % LENS.length]), saveSq(), recFace(), toast(T("Records ", "Graba ") + lenName()));
+      $("#smpQ").onclick = () => ((SQ.quant = !SQ.quant), saveSq(), recFace(), toast(SQ.quant ? T("Quantize on: on the bar, whole beats", "Cuantizar: en el compás, tiempos enteros") : T("Quantize off: as you press", "Sin cuantizar: según pulsas")));
+      $("#smpMain").onclick = () => ((SQ.main = !SQ.main), saveSq(), recFace(), toast(SQ.main ? T("REC is on the main screen, on the left", "REC está en la pantalla principal, a la izquierda") : T("REC left the main screen", "REC ya no está en la pantalla principal")));
+      $("#smpClear").onclick = () => {
+        const i = SQ.sel;
+        if (!pads[i]) return toast(T("Pad " + (i + 1) + " is already empty", "El pad " + (i + 1) + " ya está vacío"));
+        sure(T("Slide to erase pad " + (i + 1) + " (" + padName(i) + ") from this device.", "Desliza para borrar el pad " + (i + 1) + " (" + padName(i) + ") de este dispositivo."), () => {
+          hush(i);
+          pads[i] = null;
+          kvDel("smp:" + i).catch(() => {});
+          smpFace();
+          seqGridFace();
+          sqFace();
+          toast(T("Pad " + (i + 1) + " erased", "Pad " + (i + 1) + " borrado"));
+        });
+      };
+      $("#smpPlay").onclick = $("#seqPlay").onclick = () => (tp.on ? sqStop() : (sqPlay(extNow()), tp.on && toast(tp.ext ? T("Playing with the MIDI clock", "Suena con el reloj MIDI") : T("Playing at " + Math.round(SQ.bpm) + " BPM", "Suena a " + Math.round(SQ.bpm) + " BPM"))));
+      for (const [id, d] of [["#seqDown", -1], ["#seqUp", 1]]) {
+        let hold = 0;
+        $(id).onclick = () => (hold ? (hold = 0) : bpmBy(d));
+        $(id).addEventListener("pointerdown", () => (hold = 0, $(id)._t = setTimeout(() => ((hold = 1), bpmBy(10 * d)), 500)));
+        for (const t of ["pointerup", "pointercancel", "pointerleave"]) $(id).addEventListener(t, () => clearTimeout($(id)._t));
+      }
+      $("#seqTap").onclick = () => {
+        const now = performance.now();
+        tp.taps = tp.taps.filter((t) => now - t < 2000).concat(now);
+        if (tp.taps.length < 4) return toast(T("Tap " + tp.taps.length + " of 4", "Toque " + tp.taps.length + " de 4"), 600);
+        const gap = (tp.taps[tp.taps.length - 1] - tp.taps[0]) / (tp.taps.length - 1);
+        bpmBy(Math.round(60000 / gap) - Math.round(SQ.bpm));
+        toast(Math.round(SQ.bpm) + " BPM", 800);
+      };
+      $("#seqClear").onclick = () => {
+        if (!SQ.steps.flat().some(Boolean)) return toast(T("No step is on", "No hay pasos encendidos"));
+        sure(T("Slide to turn every step off. The pads stay.", "Desliza para apagar todos los pasos. Los pads se quedan."), () => {
+          SQ.steps = SQ.steps.map((r) => r.map(() => false));
+          saveSq();
+          seqGridFace();
+          toast(T("Steps cleared", "Pasos borrados"));
+        });
+      };
+      $("#seqGrid").addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        const i = +b.dataset.i;
+        if (b.classList.contains("head")) {
+          if (!pads[i]) return toast(T("Pad " + (i + 1) + " is empty: record it in SAMPLER", "El pad " + (i + 1) + " está vacío: grábalo en SAMPLER"));
+          SQ.mode[i] = MODES[(MODES.indexOf(SQ.mode[i]) + 1) % MODES.length];
+          if (SQ.mode[i] !== "loop") hush(i);
+          toast(T("Pad " + (i + 1) + ": ", "Pad " + (i + 1) + ": ") + { step: T("STEP, on its steps", "STEP, en sus pasos"), loop: T("LOOP, whole and in time", "LOOP, entero y a tiempo"), off: T("OFF, muted", "OFF, callado") }[SQ.mode[i]]);
+        } else {
+          const k = +b.dataset.k;
+          SQ.steps[i][k] = !SQ.steps[i][k];
+          b.classList.toggle("on", SQ.steps[i][k]);
+          if (SQ.steps[i][k] && !tp.on && pads[i]) voice(i, 0); // a step turned on while stopped plays its pad, to hear what it is
+          if (SQ.steps[i][k] && !pads[i]) toast(T("Pad " + (i + 1) + " is empty: record it in SAMPLER", "El pad " + (i + 1) + " está vacío: grábalo en SAMPLER"));
+        }
+        saveSq();
+        if (b.classList.contains("head")) seqGridFace();
+      });
+      // the kept pads, read back and checked
+      Promise.all(pads.map((_, i) => kvGet("smp:" + i))).then((got) => {
+        got.forEach((p, i) => (pads[i] = vetPad(p)));
+        smpFace();
+        seqGridFace();
+        sqFace();
+      });
+      window.sqInfo = () => ({ SQ: JSON.parse(JSON.stringify(SQ)), pads: pads.map((p) => p && { fw: p.fw, beats: p.beats, bpm: p.bpm, sr: p.sr, frames: p.l.length, peak: p.l.reduce((m, v) => Math.max(m, Math.abs(v)), 0) }), on: tp.on, ext: tp.ext, n: tp.n, take: !!take, playing: tp.voices.map(Boolean) }); // for tests/fx.py
+      window.sqClock = midiClock; // (tests/fx.py plays a MIDI clock with it)
       // the words that change with the language
       function xpFace() {
-        $("#xpDock").title = T("An expansion made by this app, not part of the FM-1: pedals and live effects for the sound of any firmware", "Una ampliación hecha por esta app, que no es parte del FM-1: pedales y efectos en vivo para el sonido de cualquier firmware");
+        $("#xpDock").title = T("An expansion made by this app, not part of the FM-1: pedals, live effects, a sampler and a sequencer for the sound of any firmware", "Una ampliación hecha por esta app, que no es parte del FM-1: pedales, efectos en vivo, un sampler y un secuenciador para el sonido de cualquier firmware");
         $("#xpDock .tag").textContent = T("APP ONLY", "SOLO APP");
         $("#dockFx").title = T("LIVE FX: effects on the whole sound (lo-fi, tape, echo, stutter...). App only, not part of the FM-1. Tap, or swipe left from this edge", "LIVE FX: efectos en vivo sobre todo el sonido (lo-fi, cinta, eco, stutter...). Solo de la app, no es parte del FM-1. Toca, o desliza a la izquierda desde este borde");
         $("#dockPed").title = T("PEDALS: a pedal board with amps and cabs for the sound of any firmware. App only, not part of the FM-1. Tap, or swipe left from this edge", "PEDALS: una pedalera con amplis y cajas para el sonido de cualquier firmware. Solo de la app, no es parte del FM-1. Toca, o desliza a la izquierda desde este borde");
         $("#xpBack").title = T("Back to the FM-1 (or swipe right)", "Volver al FM-1 (o desliza a la derecha)");
         $("#tabFx").title = T("Live effects: pads to latch or hold", "Efectos en vivo: pads para fijar o mantener");
         $("#tabPed").title = T("Pedals, amps and cabs, and their order", "Pedales, amplis y cajas, y su orden");
+        $("#tabSmp").title = T("Sampler: record the FM-1's sound onto eight pads", "Sampler: graba el sonido del FM-1 en ocho pads");
+        $("#tabSeq").title = T("Sequencer: the pads on steps or as loops, with its own tempo or a MIDI clock", "Secuenciador: los pads en pasos o en bucle, con su propio tempo o un reloj MIDI");
+        $("#dockSmp").title = T("SAMPLER: record the sound of any firmware onto pads, kept on this device. App only, not part of the FM-1", "SAMPLER: graba el sonido de cualquier firmware en pads, guardados en este dispositivo. Solo de la app, no es parte del FM-1");
+        $("#dockSeq").title = T("SEQ: play the pads on steps or as loops, to layer firmwares. App only, not part of the FM-1", "SEQ: toca los pads en pasos o en bucle, para juntar firmwares. Solo de la app, no es parte del FM-1");
         $("#unitEarlier").textContent = T("◀ EARLIER", "◀ ANTES");
         $("#unitLater").textContent = T("LATER ▶", "DESPUÉS ▶");
         fxFace();
         pedFace();
+        smpFace();
+        seqGridFace();
+        sqFace();
       }
       xpFace();
       $("#langBtn").addEventListener("click", () => setTimeout(xpFace)); // after the page has changed the language
