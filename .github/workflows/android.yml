@@ -8,7 +8,7 @@ name: Android
 
 on:
   push:
-    branches: [pocket, "android*"]
+    branches: [main, "android*"]
     paths:
       - pocket/**
       - crates/**

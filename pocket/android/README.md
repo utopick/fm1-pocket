@@ -20,7 +20,7 @@ It needs a 64-bit phone (arm64-v8a) with Android 7.0 or newer, and it plays in l
 ## How it is built
 
 You don't need an Android SDK on your own computer, because GitHub Actions builds it (`.github/workflows/android.yml`).
-It runs when something changes under `pocket/` or `crates/` on the `pocket` branch or a branch whose name starts with
+It runs when something changes under `pocket/` or `crates/` on the `main` branch or a branch whose name starts with
 `android`, and you can also start it by hand from the Actions tab. It builds the Rust library in `native/`, builds the
 page with `python3 pocket/build.py`, and then builds the APK with Gradle. The page is not kept inside the app folder:
 Gradle copies `index.html`, the manifest and the icons from `pocket/` while it builds. The APK is attached to the run
