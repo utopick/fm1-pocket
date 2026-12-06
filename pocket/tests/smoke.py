@@ -124,6 +124,7 @@ try:
     js("setKey(21, true); document.querySelector('#smpRec').click()"); time.sleep(3.5); js("setKey(21, false)")
     pd = js("return sqInfo().pads[0]")
     assert pd and pd["beats"] == 4 and pd["peak"] > 0.005 and pd["fw"], "the sampler recorded no sound: %s" % pd
+    if os.environ.get("SHOT"): js("document.querySelector('#xpOpen').click(); document.querySelector('#tabSmp').click()"); time.sleep(1); d.save_screenshot(os.path.join(os.environ["SHOT"], "sampler-sound.png")); js("document.querySelector('#xpBack').click()"); time.sleep(0.6)
     js("document.querySelector('#smpClear').click()"); slide(100); assert js("return sqInfo().pads[0]") is None
     # KEY REC: a key played goes into a pad by itself, trimmed to its sound, and onto its row's first step
     js("document.querySelector('#seqKey').click()"); time.sleep(0.8); assert js("return sqInfo().keyRec") is True

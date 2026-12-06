@@ -196,11 +196,13 @@ try:
     for _ in range(40):
         time.sleep(0.5)
         if "dest" in emu_to(): break
-    # banks: 48 pads, eight at a time; SEQ shows the same bank
-    assert js("return sqInfo().pads.length") == 48 and js("return document.querySelectorAll('#smpPads .xpad').length") == 8
-    click('#smpPads [data-bank="1"]'); assert js("return [...document.querySelectorAll('#smpPads .xpad')].map(b => +b.dataset.i).join()") == "8,9,10,11,12,13,14,15"
-    assert js("return sqInfo().SQ.bank") == 1 and js("return document.querySelector('#seqGrid .head').dataset.i") == "8"
-    click('#smpPads [data-bank="0"]'); assert js("return document.querySelector('#smpPads .xpad').textContent").startswith("PAD A1")
+    # banks: 48 pads, three banks (24) at a time, a row each; SEQ shows the bank of the pad chosen
+    assert js("return sqInfo().pads.length") == 48 and js("return document.querySelectorAll('#smpPads .xpad').length") == 24
+    click('#smpPads [data-page="1"]'); assert js("return [...document.querySelectorAll('#smpPads .xpad')].map(b => +b.dataset.i)[0]") == 24
+    assert js("return sqInfo().SQ.bank") == 3 and js("return document.querySelector('#seqGrid .head').dataset.i") == "24"
+    click('#smpPads [data-page="0"]'); assert js("return document.querySelector('#smpPads .xpad').textContent") == "A1"
+    # PLAY and the clock are in the bar, on every pane
+    assert "BPM" in js("return document.querySelector('#smpPlay small').textContent") and js("return document.querySelector('#smpPlay').offsetWidth") > 0
     # REC ON PLAY: REC waits for the firmware's PLAY, and records from there
     click("#smpOnPlay"); assert js("return sqInfo().SQ.onPlay") is True
     click('#smpPads .xpad[data-i="2"]'); click("#smpRec"); time.sleep(0.8)
@@ -237,6 +239,21 @@ try:
     assert js("return document.querySelectorAll('#songGrid button').length") == 48
     click('#songGrid button[data-j="0"]'); assert not js("return document.querySelector('#songPick').hidden"); fits("#xp", "the song's list"); shot("11-song-list")
     js("document.querySelector('#songPickList button').click()"); assert js("return sqInfo().SQ.song[0]") == 0 and js("return document.querySelector('#songPick').hidden")
+    js("sqInfo().SQ.steps[0][0] = true")  # (a step on: the pattern has something to record)
+    click('#songGrid button[data-j="5"]'); n = js("return sqInfo().pads.filter(Boolean).length")
+    js("[...document.querySelectorAll('#songPickList button')].find(b => b.textContent.startsWith('SEQ →')).click()"); time.sleep(1.5)
+    bi = js("return sqInfo().SQ.song[5]"); bp = js("return sqInfo().pads[%d]" % bi)
+    assert js("return sqInfo().pads.filter(Boolean).length") == n + 1 and bp["beats"] == 4 and abs(bp["frames"] - 16 * 15 / bp["bpm"] * bp["sr"]) < 2, bp  # one bar at the tempo (this test firmware is silent)
+    # CROP: drag across the first beat of that pad, slide, and one beat is left
+    js("document.querySelector('#songPick').hidden = true; sqInfo().SQ.song[5] = -1")
+    click("#tabSmp"); js("document.querySelector('#smpPads [data-page=\"%d\"]').click(); document.querySelector('#smpPads .xpad[data-i=\"%d\"]').click()" % (bi // 24, bi))
+    js("const c = document.querySelector('#smpWave'), r = c.getBoundingClientRect(); c.dispatchEvent(new PointerEvent('pointerdown', {clientX: r.left + 3, clientY: r.top + 9, pointerId: 9})); c.dispatchEvent(new PointerEvent('pointerup', {pointerId: 9}))")
+    assert "1" in js("return document.querySelector('#smpCrop').textContent"), js("return [document.querySelector('#smpCrop').textContent, sqInfo().SQ.sel, document.querySelector('#smpWave').clientWidth, xp]")
+    click("#smpCrop"); js("const s = document.querySelector('#sureSlide'); s.value = 100; s.onchange()")
+    assert js("return sqInfo().pads[%d].beats" % bi) == 1
+    js("const s = document.querySelector('#sureSlide'); document.querySelector('#smpClear').click(); s.value = 100; s.onchange()")
+    assert js("return sqInfo().pads[%d]" % bi) is None
+    click("#tabSong")
     click('#songGrid button[data-j="1"]'); js("[...document.querySelectorAll('#songPickList button')].find(b => b.textContent.startsWith('SEQ')).click()")
     assert js("return sqInfo().SQ.song.slice(0, 3)") == [0, 48, -1]
     click('#songGrid button[data-j="0"]'); click('#songGrid button[data-j="1"]'); click('#songGrid button[data-j="1"]')
