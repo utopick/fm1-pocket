@@ -46,6 +46,7 @@ def from_hub(h):
         "id": h["id"], "name": h["name"], "version": str(h.get("version") or ""), "author": h.get("author") or "",
         "license": h.get("lic") or "", "about": h.get("what") or "", "package": h["pkg"] if h["pkg"].startswith("https://") else HUB + h["pkg"], "repo": repo,
         "date": str(h.get("date") or "")[:10], "chip": h.get("chip") if h.get("chip") in ("new", "any", "old") else "",
+        "installs": h.get("installs") or "", "week": h.get("installs7") or "", "stars": h.get("stars") or "", "kind": h.get("kind") or "",
     }.items() if v != ""}
 
 
@@ -84,7 +85,7 @@ def main():
         h = hubs.get(f.get("hub") or f["id"])
         g = dict(f)
         if h:  # what the hub knows of the same firmware: its chip and date
-            g.update({k: v for k, v in from_hub(h).items() if k in ("chip", "date", "package", "version")})
+            g.update({k: v for k, v in from_hub(h).items() if k in ("chip", "date", "package", "version", "installs", "week", "stars", "kind")})
         out.append(g)
     for i, h in hubs.items():
         if i not in mine and i not in skipped and not any(f.get("hub") == i for f in joakim["firmwares"]):

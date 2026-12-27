@@ -254,6 +254,8 @@
       #car .chips .fast { background: var(--lit); color: #10251b; }
       #car .ct { display: flex; flex-direction: column; gap: calc(4 * var(--k)); margin-top: calc(16 * var(--k)); }
       #car .ct > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      #car .ct { position: relative; }
+      #car .ct i { position: absolute; right: 0; bottom: 0; padding-left: 0.6em; background: var(--tray); color: var(--m-dim); font: 400 max(9px, calc(18 * var(--k))) / 1.35 ui-monospace, "SF Mono", Menlo, monospace; }
       #car .ct b { font: 700 calc(32 * var(--k)) / 1.25 system-ui, sans-serif; }
       #car .ct span { color: var(--m-dim); font: 400 max(9px, calc(18 * var(--k))) / 1.35 ui-monospace, "SF Mono", Menlo, monospace; }
       /* under the middle card: MANUAL, INSTALL (as a swipe up) and RUN (as a swipe down, or a tap on the card) */
@@ -279,6 +281,12 @@
       #car #carView button.on { background: var(--lit); color: #10251b; }
       #car #carOnly { border: 1px solid color-mix(in srgb, var(--silk) 32%, transparent); }
       #car #carOnly:not(.on) .dot { background: color-mix(in srgb, var(--silk) 30%, transparent); box-shadow: none; }
+      :is(#carFoot, #find) select { min-width: 0; appearance: none; border: 1px solid color-mix(in srgb, var(--silk) 32%, transparent); border-radius: 99px; background: none; color: var(--silk); font: 500 max(10px, calc(17 * var(--r))) ui-monospace, "SF Mono", Menlo, monospace; text-align: center; text-align-last: center; cursor: pointer; }
+      #carFoot select { flex: 0 1 auto; height: max(28px, calc(34 * var(--r))); padding: 0 max(9px, calc(16 * var(--r))); }
+      #find select { flex: 1; min-height: 44px; border-radius: 10px; border-color: var(--rim); }
+      :is(#carFoot, #find) select.on { border-color: var(--lit); box-shadow: inset 0 0 0 1px var(--lit); }
+      :is(#carFoot, #find) option { color: #111; background: #fff; }
+      @media (max-width: 760px) and (pointer: fine) { #carFoot { height: auto; flex-wrap: wrap; padding-block: 6px; } }
       #carCount { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font: 400 max(10px, calc(19 * var(--r))) ui-monospace, "SF Mono", Menlo, monospace; white-space: nowrap; }
       #carBar .gap { flex: 1; }
       #carBar svg { width: 1.2em; height: 1.2em; }
@@ -903,6 +911,7 @@
       <div id="carFoot">
         <div id="carView"><button id="carRing" title="Show the firmwares one by one, as the carousel">CAROUSEL</button><button id="carGrid" title="Show the firmwares as a grid of pictures and names, to find one quickly">GRID</button></div>
         <button id="carOnly" title="Show every firmware, or only the ones downloaded to this device"><span class="dot"></span><b>DOWNLOADED</b></button>
+        <select class="fwSort" data-notr aria-label="Order"></select><select class="fwKind" data-notr aria-label="Kind"></select>
         <span id="carCount" data-notr></span>
       </div>
     </div>
@@ -1061,6 +1070,7 @@
       <div class="box" role="dialog" aria-modal="true" aria-label="Search firmwares">
         <h3>SEARCH FIRMWARES</h3>
         <input id="fwSearch" type="search" placeholder="Name, author, what it does" aria-label="Search firmwares" autocomplete="off" />
+        <div class="row"><select class="fwSort" data-notr aria-label="Order"></select><select class="fwKind" data-notr aria-label="Kind"></select></div>
         <button id="chipOnly" title="Show only the firmwares that save on FM-1s with the newer flash chip (the Firmware Hub's own check, read from each package)">SAVES ON NEWER FM-1s</button>
         <button id="fastOnly" title="Filter by fast build: every firmware, only the ones with a fast build (FAST on the card), or only the ones without. Tap to switch"></button>
         <div class="row">
@@ -1215,6 +1225,9 @@
       // a firmware list from anywhere (the one built in, the one kept, the one fetched): only well-formed entries, cut to size
       const CHIPS = ["new", "any", "old"]; // the Firmware Hub's reading of a package: saves on the newer flash chip, does not check the chip, knows only the first FM-1s'
       const str = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
+      // the kinds of firmware the Firmware Hub sorts them into
+      const KINDS = { synth: ["SYNTHS", "SINTETIZADORES"], groove: ["GROOVEBOXES", "GROOVEBOXES"], drums: ["DRUMS", "BATERÍAS"], chords: ["CHORDS", "ACORDES"], tracker: ["TRACKERS", "TRACKERS"], other: ["OTHERS", "OTROS"] };
+      const num = (n) => (Number.isSafeInteger(n) && n > 0 ? n : 0);
       function vetCatalog(o) {
         const list = Array.isArray(o) ? o : o && Array.isArray(o.firmwares) ? o.firmwares : [],
           seen = new Set(),
@@ -1223,7 +1236,7 @@
           if (!f || typeof f !== "object" || !/^[\w.-]{1,40}$/.test(f.id) || f.id === "local" || f.id === "backup" || seen.has(f.id) || f.embedded) continue;
           if (typeof f.package !== "string" || !/^https:\/\/[^\s]{1,300}$/.test(f.package) || !str(f.name, 80)) continue;
           seen.add(f.id);
-          out.push({ id: f.id, name: str(f.name, 80), version: str(f.version, 40), author: str(f.author, 80), license: str(f.license, 40), date: /^\d{4}-\d{2}-\d{2}/.test(f.date) ? f.date.slice(0, 10) : "", about: str(f.about, 600), package: f.package, repo: typeof f.repo === "string" && /^https:\/\/github\.com\/[\w.\/-]{1,200}$/.test(f.repo) ? f.repo : "", chip: CHIPS.includes(f.chip) ? f.chip : "", extra: f.extra === true, rfm1: typeof f.rfm1 === "string" && /^[\w.-]{1,80}\.rfm1$/.test(f.rfm1) ? f.rfm1 : "", rfm1sha: typeof f.rfm1sha === "string" && /^[0-9a-f]{16}$/.test(f.rfm1sha) ? f.rfm1sha : "" });
+          out.push({ id: f.id, name: str(f.name, 80), version: str(f.version, 40), author: str(f.author, 80), license: str(f.license, 40), date: /^\d{4}-\d{2}-\d{2}/.test(f.date) ? f.date.slice(0, 10) : "", about: str(f.about, 600), installs: num(f.installs), week: num(f.week), stars: num(f.stars), kind: [f.kind].flat().filter((k) => Object.hasOwn(KINDS, k)), package: f.package, repo: typeof f.repo === "string" && /^https:\/\/github\.com\/[\w.\/-]{1,200}$/.test(f.repo) ? f.repo : "", chip: CHIPS.includes(f.chip) ? f.chip : "", extra: f.extra === true, rfm1: typeof f.rfm1 === "string" && /^[\w.-]{1,80}\.rfm1$/.test(f.rfm1) ? f.rfm1 : "", rfm1sha: typeof f.rfm1sha === "string" && /^[0-9a-f]{16}$/.test(f.rfm1sha) ? f.rfm1sha : "" });
         }
         return out;
       }
@@ -2029,6 +2042,28 @@
       let fwChipOnly = false; // the filter: only firmwares that save on the newer chip
       let fwFast = 0; // the other filter: 0 every firmware, 1 only those with a fast build, 2 only those without
       const FAST_FILTER = ["FAST BUILD: ANY", "WITH FAST BUILD", "NO FAST BUILD"];
+      // the order and the kind, the same in the FIRMWARE list and in the carousel. Your own file and the backup always stay first
+      const SORTS = { list: ["ORDER: LIST", "ORDEN: LISTA"], installs: ["MOST INSTALLED", "MÁS INSTALADOS"], week: ["TOP THIS WEEK", "TOP DE LA SEMANA"], stars: ["MOST STARS", "MÁS ESTRELLAS"], date: ["NEWEST", "MÁS NUEVOS"], name: ["NAME A-Z", "NOMBRE A-Z"] };
+      let fwSort = Object.hasOwn(SORTS, stored("fm1.sort")) ? stored("fm1.sort") : "list",
+        fwKind = "";
+      const fwMine = (f) => f === backup || f === local;
+      const fwOrder = (list) => {
+        const l = list.filter((f) => !fwKind || fwMine(f) || f.kind?.includes(fwKind));
+        if (fwSort === "list") return l;
+        const by = fwSort === "name" ? (a, b) => a.name.localeCompare(b.name) : fwSort === "date" ? (a, b) => fwWhen(b).localeCompare(fwWhen(a)) : (a, b) => (b[fwSort] || 0) - (a[fwSort] || 0);
+        return l.sort((a, b) => fwMine(b) - fwMine(a) || by(a, b));
+      };
+      const fwStats = (f) => [f.installs && "↓" + f.installs.toLocaleString("en"), f.stars && "★" + f.stars.toLocaleString("en")].filter(Boolean).join(" ");
+      // the two choosers, in SEARCH FIRMWARE and at the carousel's foot
+      function sortFace() {
+        for (const [q, o, v] of [[".fwSort", Object.entries(SORTS), fwSort], [".fwKind", [["", ["EVERY KIND", "TODOS LOS TIPOS"]], ...Object.entries(KINDS)], fwKind]])
+          for (const s of $$(q)) {
+            s.replaceChildren(...o.map(([k, t]) => new Option(T(...t), k)));
+            s.value = v;
+            s.classList.toggle("on", v !== o[0][0]);
+            s.title = q === ".fwSort" ? T("The order of the firmwares. Installs are counted by the Firmware Hub, and stars are its repository's on GitHub", "El orden de los firmwares. Las instalaciones las cuenta el Firmware Hub y las estrellas son las de su repositorio en GitHub") : T("Show one kind of firmware, as the Firmware Hub sorts them", "Mostrar un tipo de firmware, según los clasifica el Firmware Hub");
+          }
+      }
       let fwQuery = ""; // what the search box holds: it filters the list of banners
       let want = stored("fm1.fw") || "tether"; // the firmware chosen (the list may not hold it yet: it fills in steps)
       function listFace() {
@@ -2052,7 +2087,7 @@
             man = el("button", "man", "MANUAL"),
             wipe = el("button", "wipe", "ERASE");
           shotOf(img, f);
-          t.append(el("b", "", f.name + (f.version ? " " + f.version : "")), el("span", "", f === backup ? "your FM-1" : f === local ? "your file" : (f.author || "?") + (f.license ? " · " + f.license : "") + (fwWhen(f) ? " · " + fwWhen(f) : "")), notr(el("small", "", f === backup ? "The flash of your real FM-1, saved by REAL FM-1. It is kept on this device and nothing is uploaded." : f === local ? "It is kept on this device and nothing is uploaded." : (f.about || "").replace(/\*\*/g, "")), f !== backup && f !== local));
+          t.append(el("b", "", f.name + (f.version ? " " + f.version : "")), el("span", "", f === backup ? "your FM-1" : f === local ? "your file" : (f.author || "?") + (f.license ? " · " + f.license : "") + (fwWhen(f) ? " · " + fwWhen(f) : "") + (fwStats(f) ? " · " + fwStats(f) : "")), notr(el("small", "", f === backup ? "The flash of your real FM-1, saved by REAL FM-1. It is kept on this device and nothing is uploaded." : f === local ? "It is kept on this device and nothing is uploaded." : (f.about || "").replace(/\*\*/g, "")), f !== backup && f !== local));
           const tags = [f.chip && [f.chip, ...CHIP_TAG[f.chip]], fast && f.rfm1 && ["fast", "FAST", "It has a fast build (" + f.rfm1 + "): its own code made for computers, so it runs without emulating the chip and plays smoothly on slow devices too. FAST BUILDS in OPTIONS turns them off"]].filter(Boolean);
           if (tags.length) { // the tags sit to the right of the title, where there is room
             const b = t.querySelector("b");
@@ -2095,13 +2130,13 @@
           return c;
         };
         // the search box filters what is listed (name, author, text); the pick of the firmware itself is not touched
-        label($("#fwFind"), fwQuery ? "“" + fwQuery.slice(0, 14) + "”" : fwChipOnly ? "NEWER CHIP ONLY" : fwFast ? FAST_FILTER[fwFast] : "NAME · AUTHOR", "SEARCH FIRMWARE");
+        label($("#fwFind"), fwQuery ? "“" + fwQuery.slice(0, 14) + "”" : fwChipOnly ? "NEWER CHIP ONLY" : fwFast ? FAST_FILTER[fwFast] : fwKind ? T(...KINDS[fwKind]) : fwSort !== "list" ? T(...SORTS[fwSort]) : "NAME · AUTHOR", "SEARCH FIRMWARE");
         $("#chipOnly").classList.toggle("on", fwChipOnly);
         $("#fastOnly").textContent = FAST_FILTER[fwFast];
         $("#fastOnly").classList.toggle("on", fwFast > 0);
         const q = fwQuery.toLowerCase(), shown = (f) => (!fwChipOnly || f === backup || f === local || f.chip === "new" || f.chip === "any") && (!fwFast || f === backup || f === local || !!f.rfm1 === (fwFast === 1)) && (!q || (f.name + " " + (f.author || "") + " " + (f.about || "")).toLowerCase().includes(q));
-        // yours first (the backup of your unit, your file, then what is downloaded), then the rest, each in the order of the list
-        const cards = [backup, local].filter(Boolean).concat(FIRMWARES.filter((f) => f.own || kept.has(f.id)), FIRMWARES.filter((f) => !f.own && !kept.has(f.id))).filter(shown).map(card);
+        // yours first (the backup of your unit, your file, then what is downloaded), then the rest, each in the order of the list (or all of them in the order chosen)
+        const cards = fwOrder([backup, local].filter(Boolean).concat(FIRMWARES.filter((f) => f.own || kept.has(f.id)), FIRMWARES.filter((f) => !f.own && !kept.has(f.id)))).filter(shown).map(card);
         $("#fwList").replaceChildren(...(cards.length ? cards : [el("p", "", "No firmware matches “" + fwQuery + "”.")]));
         $("#fwCount").textContent = Math.floor(FIRMWARES.length / 10) * 10 + "+ COMMUNITY BUILDS";
         navigator.storage?.estimate?.().then((s) => {
@@ -2200,9 +2235,12 @@
       $("#fwSearch").oninput = () => ((fwQuery = $("#fwSearch").value.trim()), listFace());
       $("#fwSearch").onkeydown = (e) => void (e.key === "Enter" && findShow(false)); // (void: an on-handler that returns false cancels the key)
       $("#findGo").onclick = () => findShow(false);
+      const sortSet = () => (sortFace(), listFace(), !$("#car").hidden && ((car.at = 0), carFilter(true)), toast([fwSort !== "list" && T(...SORTS[fwSort]), fwKind && T(...KINDS[fwKind])].filter(Boolean).join(" · ") || T("Every firmware, in the list's order", "Todos los firmwares, en el orden de la lista")));
+      for (const s of $$(".fwSort")) s.onchange = () => (store("fm1.sort", (fwSort = s.value)), sortSet());
+      for (const s of $$(".fwKind")) s.onchange = () => ((fwKind = s.value), sortSet());
       $("#chipOnly").onclick = () => ((fwChipOnly = !fwChipOnly), listFace());
       $("#fastOnly").onclick = () => ((fwFast = (fwFast + 1) % 3), listFace(), toast(["Every firmware", "Only firmwares with a fast build", "Only firmwares without a fast build"][fwFast]));
-      $("#findClear").onclick = () => ((fwQuery = ""), (fwChipOnly = false), (fwFast = 0), ($("#fwSearch").value = ""), listFace(), $("#fwSearch").focus());
+      $("#findClear").onclick = () => ((fwQuery = ""), (fwChipOnly = false), (fwFast = 0), (fwKind = ""), sortFace(), ($("#fwSearch").value = ""), listFace(), $("#fwSearch").focus());
       // THE CAROUSEL: a press on the screen. The screen grows out into a card, and every firmware's card goes by under a finger, round and round
       // (after the last comes the first). Up installs it on the real FM-1 (realInstall asks first), down or a tap on the middle card runs it here,
       // a tap outside or on the running one closes it. ALL / DOWNLOADED and the search narrow the ring; the arrow keys go round it fast.
@@ -2234,6 +2272,7 @@
         if (fast && f.rfm1) chips.append(el("span", "fast", "FAST"));
         if (!carHave(f)) chips.append(el("span", "", "DOWNLOAD"));
         t.append(el("b", "", f.name + (f.version ? " " + f.version : "")), el("span", "", f === backup ? "your FM-1" : f === local ? "your file" : (f.author || "?") + (f.license ? " · " + f.license : "")));
+        if (fwStats(f)) t.append(notr(el("i", "", fwStats(f)), true));
         const man = el("button", "carMan", "MANUAL"), up = el("button", "", "▲ " + T("INSTALL", "INSTALAR")), go = el("button", "", "▼ " + T("RUN", "EJECUTAR"));
         man.title = T("Read this firmware's manual", "Lee el manual de este firmware");
         up.title = T("Install it on your real FM-1, as a swipe up does", "Instalarlo en tu FM-1 real, igual que deslizar hacia arriba");
@@ -2309,10 +2348,10 @@
         }));
         $("#carGridBox .gt.on")?.scrollIntoView({ block: "center" });
       }
-      function carFilter() {
+      function carFilter(first) {
         const cur = car.list[car.at], q = $("#carQ").value.trim().toLowerCase();
-        car.list = car.all.filter((f) => (!car.only || carHave(f)) && (!q || (f.name + " " + (f.author || "") + " " + (f.about || "")).toLowerCase().includes(q)));
-        car.at = Math.max(0, car.list.indexOf(cur));
+        car.list = fwOrder(car.all).filter((f) => (!car.only || carHave(f)) && (!q || (f.name + " " + (f.author || "") + " " + (f.about || "")).toLowerCase().includes(q)));
+        car.at = first ? 0 : Math.max(0, car.list.indexOf(cur));
         $("#carOnly").setAttribute("aria-pressed", car.only);
         $("#carOnly").classList.toggle("on", car.only);
         carDraw();
@@ -2443,6 +2482,7 @@
           toast("Downloads deleted. A running firmware keeps running.");
         });
       // fm1-emu's own list, when there is a connection: new firmwares and versions appear without an update of this app
+      const hubStats = (h) => ({ installs: num(h.installs), week: num(h.installs7), stars: num(h.stars), kind: [h.kind].flat().filter((k) => Object.hasOwn(KINDS, k)) });
       async function refreshCatalog() {
         const keptList = vetCatalog(await kvGet("catalog"));
         if (keptList.length) FIRMWARES = withOwn(withExtras(keptList));
@@ -2470,11 +2510,12 @@
               const h = hubBy.get(hubOf.get(f.id));
               if (!h) continue;
               if (CHIPS.includes(h.chip)) f.chip = h.chip;
+              Object.assign(f, hubStats(h));
               if (!f.date && /^\d{4}-\d{2}-\d{2}/.test(h.date)) f.date = h.date.slice(0, 10);
               // the hub's current package: a pinned older version breaks as soon as the hub removes that file
               if (typeof h.pkg === "string" && /^(https:\/\/)?[\w.\/-]{1,300}$/.test(h.pkg)) (f.package = hubPkg(h.pkg)), h.version && (f.version = str(String(h.version), 40));
             }
-            fresh.push(...vetCatalog((hub.firmwares || []).filter((h) => h && typeof h.pkg === "string" && !have.has(h.id) && !fresh.some((f) => f.id === h.id)).map((h) => ({ id: h.id, name: h.name, version: h.version, author: h.author, license: h.lic, about: h.what, date: h.date, chip: h.chip, package: hubPkg(h.pkg), repo: h.site || "" }))));
+            fresh.push(...vetCatalog((hub.firmwares || []).filter((h) => h && typeof h.pkg === "string" && !have.has(h.id) && !fresh.some((f) => f.id === h.id)).map((h) => ({ id: h.id, name: h.name, version: h.version, author: h.author, license: h.lic, about: h.what, date: h.date, chip: h.chip, ...hubStats(h), package: hubPkg(h.pkg), repo: h.site || "" }))));
           } catch {}
           fresh.splice(0, fresh.length, ...withExtras(fresh));
           const run = current();
@@ -3549,7 +3590,7 @@
           "A phone is always played sideways, so if you hold it upright the FM-1 is drawn turned and you just need to turn the phone.",
           "## The menu (the FM1. button)",
           "**FIRMWARE** has a card for each firmware. **RUN** runs it, and **DOWNLOAD** keeps it on this device so it runs with no connection (it is then marked ●). **OPEN FILE** runs your own .fwsc file, and **LOAD DX7 BANK** puts a DX7 bank of 32 voices (.syx) into M-VAVE's own firmware. The list updates itself when the app opens with a connection, and **UPDATE FIRMWARES** does it again at once, which helps when a download fails because its link has changed. **Tether**, our own firmware, is built into the app and comes first. It is the firmware that makes a real FM-1 the panel of this one, and on the real unit without the app it is a USB MIDI keyboard with a soft piano, which goes quiet while this app is linked or another app plays through it.",
-          "**Press the screen** for a carousel of every firmware. Slide left and right to go through them. Swipe a card **down**, or tap it, to run it here, and swipe it **up** to install it on your real FM-1, which asks you first and walks you through what is missing. A tap outside, or on the firmware that is already running, closes it. A label on the card says when a firmware is not downloaded yet, and another when it has a fast build. The cards go round with no end. **MANUAL**, under the middle card, opens that firmware's manual, this app's manual for Tether, and the FM-1's manual for your own file or backup. **INSTALL** and **RUN**, beside it, do the same as the two swipes. At the lower left you choose between the **CAROUSEL** and the **GRID**, which shows the firmwares as small pictures with their names and a dot on the downloaded ones. It's quicker for finding one, and a tap on it brings it back to the middle of the carousel. **DOWNLOADED** shows only the firmwares on this device, and **SEARCH**, in the bar, searches by name, author or description. The mouse wheel goes round the carousel and scrolls the grid. On a keyboard the left and right arrows go round fast, Enter runs the middle one and Escape closes.",
+          "**Press the screen** for a carousel of every firmware. Slide left and right to go through them. Swipe a card **down**, or tap it, to run it here, and swipe it **up** to install it on your real FM-1, which asks you first and walks you through what is missing. A tap outside, or on the firmware that is already running, closes it. A label on the card says when a firmware is not downloaded yet, and another when it has a fast build. The cards go round with no end. **MANUAL**, under the middle card, opens that firmware's manual, this app's manual for Tether, and the FM-1's manual for your own file or backup. **INSTALL** and **RUN**, beside it, do the same as the two swipes. At the lower left you choose between the **CAROUSEL** and the **GRID**, which shows the firmwares as small pictures with their names and a dot on the downloaded ones. It's quicker for finding one, and a tap on it brings it back to the middle of the carousel. **DOWNLOADED** shows only the firmwares on this device, and **SEARCH**, in the bar, searches by name, author or description. The two lists beside it set the order (most installed, top this week, most stars, newest or by name) and the kind (synths, grooveboxes, drums and so on). The Firmware Hub counts the installs, and the stars are the ones its project has on GitHub. The mouse wheel goes round the carousel and scrolls the grid. On a keyboard the left and right arrows go round fast, Enter runs the middle one and Escape closes.",
           "If this device cannot keep up and the sound breaks up, the app offers to restart the firmware at a lower clock. **CPU CLOCK**, in OPTIONS, lets you choose it yourself: the real FM-1 runs at 240 MHz and the app starts at 100 (the Android app at 240), so lower it if the sound breaks up and raise it if this device has power to spare. Your choice is kept on this device.",
           "Over a hundred firmwares also have a fast build, and their cards say **FAST**. A fast build is the firmware's own code made to run on a computer, built by Quixotic7 for RemoteFM1, so the app runs it directly instead of emulating the FM-1's chip, and it plays smoothly even on a slow phone. It can behave a little differently from the real FM-1, and it may be an older or newer version than the package, because it is built separately. It keeps its own saves, apart from the emulator's. **FAST BUILDS**, in OPTIONS, turns them off so that every firmware runs on the emulator, and if a fast build fails to start the app uses the emulator by itself.",
           "**ERASE**, on a card, forgets what that firmware saved, and it can delete the downloaded firmware along with it. **CLEAR DATA** deletes every downloaded firmware and your opened file, but keeps what they saved and the backup of your FM-1. Both ask you to slide to confirm. What a firmware saves (patches, songs, settings) is kept on this device, separately for each exact version of it.",
@@ -3594,7 +3635,7 @@
           "En el móvil siempre se toca en horizontal, así que si lo pones en vertical el FM-1 se dibuja girado y solo tienes que girar el móvil.",
           "## El menú (el botón FM1.)",
           "**FIRMWARE** tiene una tarjeta por firmware. **EJECUTAR** lo pone en marcha, y **DESCARGAR** lo guarda en este dispositivo para usarlo sin conexión (entonces sale marcado con ●). **ABRIR ARCHIVO** ejecuta tu propio archivo .fwsc, y **CARGAR BANCO DX7** carga un banco DX7 de 32 voces (.syx) en el firmware de M-VAVE. La lista se actualiza sola cuando la app se abre con conexión, y **ACTUALIZAR FIRMWARES** lo hace otra vez en el momento, lo que ayuda cuando una descarga falla porque su enlace ha cambiado. **Tether**, nuestro propio firmware, viene dentro de la app y sale primero. Es el firmware que convierte un FM-1 real en el panel de este, y en el aparato real sin la app es un teclado MIDI USB con un piano suave, que calla mientras esta app está conectada o otra app toca a través de él.",
-          "**Pulsa la pantalla** para ver un carrusel con todos los firmwares. Desliza a izquierda y derecha para recorrerlos. Desliza una tarjeta **hacia abajo**, o tócala, para ejecutarla aquí, y **hacia arriba** para instalarla en tu FM-1 real, que te pregunta antes y te guía por lo que falte. Un toque fuera, o en el firmware que ya está sonando, lo cierra. Una etiqueta en la tarjeta avisa si un firmware aún no está descargado, y otra si tiene versión rápida. Las tarjetas dan la vuelta sin fin. **MANUAL**, bajo la tarjeta del centro, abre el manual de ese firmware, el manual de esta app con Tether, y el manual del FM-1 con tu propio archivo o tu copia. **INSTALAR** y **EJECUTAR**, a su lado, hacen lo mismo que los dos deslizamientos. Abajo a la izquierda eliges entre el **CARRUSEL** y la **CUADRÍCULA**, que muestra los firmwares como imágenes pequeñas con su nombre y un punto en los descargados. Es más rápida para encontrar uno, y un toque en él lo devuelve al centro del carrusel. **DESCARGADOS** muestra solo los firmwares de este dispositivo, y **BUSCAR**, en la barra, busca por nombre, autor o descripción. La rueda del ratón gira el carrusel y desplaza la cuadrícula. Con un teclado, las flechas izquierda y derecha giran rápido, Enter ejecuta la del centro y Escape lo cierra.",
+          "**Pulsa la pantalla** para ver un carrusel con todos los firmwares. Desliza a izquierda y derecha para recorrerlos. Desliza una tarjeta **hacia abajo**, o tócala, para ejecutarla aquí, y **hacia arriba** para instalarla en tu FM-1 real, que te pregunta antes y te guía por lo que falte. Un toque fuera, o en el firmware que ya está sonando, lo cierra. Una etiqueta en la tarjeta avisa si un firmware aún no está descargado, y otra si tiene versión rápida. Las tarjetas dan la vuelta sin fin. **MANUAL**, bajo la tarjeta del centro, abre el manual de ese firmware, el manual de esta app con Tether, y el manual del FM-1 con tu propio archivo o tu copia. **INSTALAR** y **EJECUTAR**, a su lado, hacen lo mismo que los dos deslizamientos. Abajo a la izquierda eliges entre el **CARRUSEL** y la **CUADRÍCULA**, que muestra los firmwares como imágenes pequeñas con su nombre y un punto en los descargados. Es más rápida para encontrar uno, y un toque en él lo devuelve al centro del carrusel. **DESCARGADOS** muestra solo los firmwares de este dispositivo, y **BUSCAR**, en la barra, busca por nombre, autor o descripción. Las dos listas de al lado eligen el orden (más instalados, top de la semana, más estrellas, más nuevos o por nombre) y el tipo (sintetizadores, grooveboxes, baterías y demás). El Firmware Hub cuenta las instalaciones, y las estrellas son las que tiene el proyecto en GitHub. La rueda del ratón gira el carrusel y desplaza la cuadrícula. Con un teclado, las flechas izquierda y derecha giran rápido, Enter ejecuta la del centro y Escape lo cierra.",
           "Si este dispositivo no da abasto y el sonido se corta, la app ofrece reiniciar el firmware con un reloj más lento. **RELOJ CPU**, en OPCIONES, te deja elegirlo: el FM-1 real va a 240 MHz y la app empieza a 100 (la app de Android a 240), así que bájalo si el sonido se corta y súbelo si este dispositivo tiene potencia de sobra. Tu elección se guarda en este dispositivo.",
           "Más de cien firmwares tienen además una versión rápida, y su tarjeta dice **FAST**. Una versión rápida es el propio código del firmware hecho para funcionar en un ordenador, compilado por Quixotic7 para RemoteFM1, así que la app lo ejecuta directamente en vez de emular el chip del FM-1, y suena fluido incluso en un móvil lento. Puede comportarse un poco distinto del FM-1 real, y puede ser una versión más antigua o más nueva que el paquete, porque se compila aparte. Guarda sus propios datos, separados de los del emulador. **VERSIONES RÁPIDAS**, en OPCIONES, las apaga para que todos los firmwares usen el emulador, y si una versión rápida no arranca, la app usa el emulador por sí sola.",
           "**BORRAR**, en una tarjeta, borra lo que ha guardado ese firmware, y puede borrar también el firmware descargado. **BORRAR DATOS** borra todos los firmwares descargados y tu archivo abierto, pero conserva lo que guardaron y la copia de tu FM-1. Los dos piden deslizar para confirmar. Lo que guarda un firmware (sonidos, canciones, ajustes) se queda en este dispositivo, por separado para cada versión exacta.",
@@ -5824,7 +5865,8 @@
         sqFace();
       }
       xpFace();
-      $("#langBtn").addEventListener("click", () => setTimeout(xpFace)); // after the page has changed the language
+      sortFace();
+      $("#langBtn").addEventListener("click", () => setTimeout(() => (xpFace(), sortFace(), listFace()))); // after the page has changed the language
 
       // ======================================================================
       // boot
