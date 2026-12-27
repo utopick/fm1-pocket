@@ -1,0 +1,55 @@
+name: Update firmware catalog and mirror
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-firmwares
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out FM1.Pocket
+        uses: actions/checkout@v4
+        with:
+          path: fm1-pocket
+
+      - name: Check out the firmware mirror
+        uses: actions/checkout@v4
+        with:
+          repository: utopick/fm1-firmwares
+          ref: main
+          path: fm1-firmwares
+          token: ${{ secrets.FM1_FIRMWARES_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Refresh the catalog and mirror
+        working-directory: fm1-pocket
+        run: python3 pocket/update-firmwares.py
+
+      - name: Push mirror updates
+        run: git -C fm1-firmwares push origin main
+
+      - name: Commit and push the updated fallback catalog
+        working-directory: fm1-pocket
+        run: |
+          if ! git diff --quiet -- pocket/index.html pocket/vendor/firmwares.json; then
+            git config user.name utopick
+            git config user.email 310144039+utopick@users.noreply.github.com
+            git add pocket/index.html pocket/vendor/firmwares.json
+            git commit -m "FIRMWARE: update fallback catalog"
+            git push origin HEAD:main
+          else
+            echo "The built-in firmware catalog is already current."
+          fi
