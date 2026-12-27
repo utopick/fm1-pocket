@@ -19,17 +19,17 @@ Hold your phone sideways and play it like the real thing: tap the keys and butto
 turn it. You can use several fingers at once. KNOB1 to KNOB4, OCT and the twelve buttons are drawn bigger than on
 the real unit so a fingertip finds them easily, and the twelve buttons sit in four columns under the four knobs.
 
-The column on the left holds the app's own buttons. **FM1.** opens the menu, the power button switches the FM-1 on and
-off, and the next one switches between the whole FM-1, bigger keys, or just the top part with the knobs and screen.
-The plug, **MIDI** and **TETHER** work with a real FM-1 (see below), and **EXIT** closes the app. Press the FM-1's screen to
+The bar at the top holds the app's own buttons. **FM1.** opens the menu, the power button switches the FM-1 on and
+off, and **VIEW** switches between the whole FM-1, bigger keys, or just the top part with the knobs and screen.
+**USB**, **MIDI** and **TETHER** work with a real FM-1 (see below), and **EXIT** closes the app. Press the FM-1's screen to
 get a carousel of every firmware: slide through them, tap one to run it, swipe it up to install it on a real FM-1, or
-press **MANUAL** under the middle card to read its manual. **GRID**, next to **ALL**, shows them instead as small
+press **MANUAL** under the middle card to read its manual. **GRID**, at the lower left, shows them instead as small
 pictures with their names, which is quicker when you know what you're looking for, and a tap on one brings it back to the
 middle of the carousel. With a mouse, the wheel turns the carousel and scrolls the grid.
 
 <img src="docs/keys-piano.png" width="420" alt="The bigger keys, as a piano"> <img src="docs/top-wblue.png" width="420" alt="Only the top part, in the white and blue colours">
 
-In LOOK you can swap the FM-1's keys for piano keys, pick any of the colours the FM-1 is sold in (or a few of ours),
+In LOOK you can swap the piano keys for the FM-1's own round ones, pick any of the colours the FM-1 is sold in (or a few of ours),
 and choose how the screen looks.
 
 <img src="docs/colours.png" width="420" alt="LOOK: a card for each colour">
@@ -50,18 +50,18 @@ from the real unit. If a fast build fails to start, the app tells you and runs t
 If you have a MIDI keyboard, plug it in and its keys will play the FM-1, while its knobs and pads work the FM-1's
 knobs and buttons. In OPTIONS, DEVICE shows a drawing of your keyboard, and MAP helps you set it up step by step.
 
-On the right edge of the FM-1 a button opens FM-1 EXP, a panel with five tabs (PEDALS, LIVE FX, SAMPLER, SEQ and SONG) that is not
-part of the real FM-1: it is an expansion this app adds. Tap it, or swipe left from the edge, to slide in a screen where the sound of any firmware can go through
-PLAY.Pocket's pedals, amps and cabs, or through twenty-four live effects such as octave up and down, choir, lo-fi, tape, echo and stutter. The pedals are drawn as they are in PLAY.Pocket, and a BOARD button opens the pedal board, where you drag the units to change the order of the chain. With nothing switched on
+**EXP**, in the bar, opens FM-1 EXP, a panel with five tabs (PEDALS, LIVE FX, SAMPLER, SEQ and SONG) that is not
+part of the real FM-1: it is an expansion this app adds. Tap it, or swipe left on the FM-1's shell, to slide in a screen where the sound of any firmware can go through
+PLAY.Pocket's pedals, amps and cabs, or through twenty-four live effects such as octave up and down, choir, lo-fi, tape, echo and stutter. The pedals stand side by side in the order the sound goes through them, each with its knobs and its footswitch, and the BOARD button shows every unit there is, so you can put one on the board, take it away or drag it to another place in the chain. In LIVE FX, MIX sets how much of the live effects you hear. With nothing switched on
 the sound goes out exactly as the FM-1 makes it. They work in the browser and are hidden in the Android app.
 
-SAMPLER records the FM-1's sound, as you hear it, onto 48 pads in six banks that stay on your device, so you can record a part with one
+SAMPLER records the FM-1's sound, as you hear it, onto 48 pads in six banks of eight that stay on your device, so you can record a part with one
 firmware, switch to another and play on top of it. Recordings can start on the bar and end on a whole beat, and a REC button
 can sit on the main screen. SEQ plays the pads on a sixteen-step grid or as loops in time, at its own tempo or following the
 MIDI clock of a controller or a real FM-1. With LOOPER on, a pad you tap keeps looping in time from the next beat (or the next
 bar) until you tap it again. SONG lays the pads and the SEQ pattern out on forty-eight squares that play from left to right and
 top to bottom, with start and repeat signs to play a part up to four more times. REC ON PLAY starts a recording on the
-firmware's own PLAY, FM-1 CLOCK lets SEQ follow the clock of firmwares that send one (such as x0x), and KEY REC in SEQ puts
+firmware's own PLAY, FM-1 CLOCK lets SEQ follow the clock of firmwares that send one (such as x0x), and KEY REC puts
 each key you play into a pad of its own, trimmed to its sound.
 
 MANUAL explains both this app and the FM-1 itself. The button at the top left of the menu switches the whole app
@@ -86,10 +86,10 @@ with Android 7.0 or newer. How it is built and how it works are in [`android/REA
 
 ## Using a real FM-1
 
-With a cable plugged in, three buttons in the left column of the main screen are enough for playing. The plug links
+With a cable plugged in, three buttons in the bar of the main screen are enough for playing. **USB** links
 the unit or unlinks it, **MIDI** plays the two together (what you play goes to both, and the real FM-1's notes and
 clock come here), and **TETHER** makes the real FM-1 the panel of this one, as explained in the Tether section below.
-A light on the plug and on TETHER shows when they're linked.
+A light on USB and on TETHER shows when they're linked.
 
 If you own an FM-1, you can connect it with a USB cable and put a firmware on it from OPTIONS, under REAL FM-1. This
 needs Chrome or Edge on a computer, or an Android phone; it doesn't work on iPhone or iPad. There are four steps, shown along the top of the screen:
@@ -175,10 +175,10 @@ the FM-1's screen shows what each knob and pad does in that app.
 The [Tether manual](firmware/MANUAL.md), in English and Spanish, explains all of this step by step.
 
 To install Tether, put the FM-1 in the protector's MIDI mode (switch it off, hold PLAY while switching it on, and
-choose MIDI mode), then press **TETHER** in the left column of the main screen. It takes the same safe steps as any
+choose MIDI mode), then press **TETHER** in the bar of the main screen. It takes the same safe steps as any
 other firmware, with a backup and the protector first. Once Tether is on the unit, the same TETHER button links it,
 and its light stays green while it's linked. If you want M-VAVE's original firmware back, download
-FM-1.fwsc from M-VAVE, open it with OPEN FIRMWARE FILE and install it the same way.
+FM-1.fwsc from M-VAVE, open it with OPEN FILE and install it the same way.
 
 Tether works on Mac and Android, both as a controller and as a sound output. This is version 1.2. It is built on [Dinghy](https://github.com/zvenson/dinghy) by zvenson, which comes from
 [Felucca](https://github.com/hugelton/Felucca) by Leo Kuroshita and [SLOOP](https://github.com/isod89/sloop-fm1) by
@@ -203,7 +203,6 @@ and the messages it understands are described in [`firmware/PROTOCOL.md`](firmwa
   with Quixotic7's FM1VST, and the rest we built the same way. Each one carries its firmware's licence and the exact
   source it was built from. They run with `vendor/rfm1.js` from Jake Handy's
   [FM-1 Browser Simulator](https://github.com/jakehandy/fm1-browser-simulator), MIT (`vendor/LICENSE-fm1-browser-simulator`).
-- Menu icons: [Open Game Icons](https://open-game-icons.net/), CC BY 3.0, by Lorc and Delapouite.
 - Not affiliated with M-VAVE.
 
 ## For developers

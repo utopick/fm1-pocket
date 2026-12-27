@@ -25,7 +25,7 @@ two on its own, so you never have to change a setting, and anything you're holdi
 ### With FM1.Pocket
 
 The FM-1's keys, knobs and buttons play the emulated FM-1 in the app, and whatever firmware the app is running shows
-on the real screen and lights. Two buttons appear in the app's left column. The screen button chooses whether the app's
+on the real screen and lights. Two buttons appear in the app's top bar. The screen button chooses whether the app's
 screen is also sent to the FM-1 (turning it off makes the link lighter). The sound button chooses whether the app's
 sound comes out of the FM-1's own headphone or line output, or out of your phone or computer.
 
@@ -92,7 +92,7 @@ yes, the browser asks for permission to send it special MIDI messages, and that 
 
 ### Going back
 
-To put M-VAVE's original firmware back, download FM-1.fwsc from M-VAVE, open it in FM1.Pocket with OPEN FIRMWARE FILE,
+To put M-VAVE's original firmware back, download FM-1.fwsc from M-VAVE, open it in FM1.Pocket with OPEN FILE,
 and install it the same way. You can also use the FM-1 Firmware Hub's installer. If the FM-1 ever stops starting up,
 hold OCT- while switching it on to reach the USB rescue mode, and see WARNINGS in the app for the rest of the steps.
 
@@ -180,6 +180,6 @@ para los nombres.
 ### Volver atrás
 
 Para volver a poner el firmware original de M-VAVE, descarga FM-1.fwsc de M-VAVE, ábrelo en FM1.Pocket con ABRIR
-FIRMWARE e instálalo de la misma manera. También puedes usar el instalador del FM-1 Firmware Hub. Si el FM-1 deja de
+ARCHIVO e instálalo de la misma manera. También puedes usar el instalador del FM-1 Firmware Hub. Si el FM-1 deja de
 arrancar alguna vez, mantén OCT- pulsado al encenderlo para entrar en el modo de rescate USB, y mira AVISOS en la app
 para el resto de los pasos.

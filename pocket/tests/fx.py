@@ -37,7 +37,8 @@ def swipe(sel, dx):  # a finger drawn across an element
 pane = lambda: js("return document.querySelector('#xp').classList.contains('open') ? +document.querySelector('#xp').dataset.pane : 0")
 # the controls of a screen: every one inside the window and big enough for a finger
 def fits(root, why):
-    bad = js("""return [...document.querySelectorAll(arguments[0] + ' button, ' + arguments[0] + ' .kn, ' + arguments[0] + ' .knob')].filter(e => e.offsetParent && getComputedStyle(e).visibility !== 'hidden').map(e => [e, e.getBoundingClientRect()])
+    bad = js("""const R = document.querySelector('#rack').getBoundingClientRect(), inRack = (e) => { const r = e.getBoundingClientRect(); return r.left >= R.left && r.right <= R.right; }; // (the board slides sideways: what is past its edges is not checked)
+      return [...document.querySelectorAll(arguments[0] + ' button, ' + arguments[0] + ' .kn, ' + arguments[0] + ' .knob')].filter(e => e.offsetParent && getComputedStyle(e).visibility !== 'hidden' && !(e.closest('#rack') && !inRack(e))).map(e => [e, e.getBoundingClientRect()])
       .filter(([e, r]) => r.width < 30 || r.height < 30 || r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1).map(([e, r]) => (e.id || e.textContent) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height))""", root)
     assert bad == [], "%s: controls too small or outside the window: %s" % (why, bad)
     if root == "#xp": assert js("return [...document.querySelectorAll('#xp section, #xp .xpWell')].filter(x => x.offsetParent && getComputedStyle(x).visibility !== 'hidden').every(x => x.scrollHeight <= x.clientHeight + 1 && x.scrollWidth <= x.clientWidth + 1)"), why + ": something in it would scroll"
@@ -48,24 +49,23 @@ try:
     assert js("return __errs") == [], js("return __errs")
     assert js("return [...document.querySelectorAll('button, select')].filter(b => !b.title).map(b => b.id || b.textContent)") == []
     assert js("return document.querySelector('#xp').inert") and pane() == 0
-    fits("#xpDock", "the dock"); shot("1-device")
+    # EXP, in the bar: drawn small, but a finger finds it over the whole height of the bar
+    assert js("const r = document.querySelector('#xpOpen').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return r.width >= 30 && [-19, 0, 19].every(dy => document.elementFromPoint(x, y + dy)?.id === 'xpOpen')"), "EXP is hard to tap"; shot("1-device")
     # tapping: the dock opens each screen, the tabs and BACK move between them
-    assert js("return [...document.querySelectorAll('#xpDock button, .xpTabs button')].map(b => b.textContent).join()") == "PEDALS · FX · SAMPLER · SEQ · SONG,PEDALS,LIVE FX,SAMPLER,SEQ,SONG"
+    assert js("return [...document.querySelectorAll('#xpDock button, .xpTabs button')].map(b => b.textContent).join()") == "EXP,PEDALS,LIVE FX,SAMPLER,SEQ,SONG"
     click("#xpOpen"); assert pane() == 1; click("#tabFx"); assert pane() == 2 and not js("return document.querySelector('#xp').inert"); fits("#xp", "FX"); shot("2-fx")
     live = js("return [...document.querySelectorAll('#fxPads .xpad')].map(p => p.dataset.live)")
     assert len(live) == 24 and len(set(live)) == 24 and {"o1", "o2", "uni", "fif", "choir", "alien", "mega", "flo", "fhi", "drv", "fln", "g8"} <= set(live), live
     assert js("return document.querySelector('#fxPads').getBoundingClientRect().height") < 330
     click("#tabPed"); assert pane() == 1; fits("#xp", "PEDALS"); shot("3-pedals")
-    # the unit is drawn (PLAY's pedal with its knobs and footswitch), an amp and a cab too
-    assert js("return document.querySelector('#unitDraw').classList.contains('pedal') && !!document.querySelector('#unitDraw .fs') && !!document.querySelector('#unitDraw .jack') && document.querySelectorAll('#unitDraw .knob svg').length") == 3
-    assert js("return document.querySelector('#unitDraw .plate').textContent") == "OVERDRIVE"
-    click("#xpKinds button:nth-child(2)"); assert js("return document.querySelector('#unitDraw').classList.contains('amp') && !!document.querySelector('#unitDraw .grill') && document.querySelectorAll('#unitDraw .knob').length") == 5; fits("#xp", "an amp")
-    click("#xpKinds button:nth-child(3)"); assert js("return document.querySelector('#unitDraw').classList.contains('cab') && !!document.querySelector('#unitDraw .spk')"); fits("#xp", "a cab")
-    click("#xpKinds button:nth-child(1)"); click("#unitGrid .xpU:nth-child(8)")  # EQ-5: a wide pedal with five knobs
-    assert js("return document.querySelectorAll('#unitDraw .knob').length") == 5; fits("#xp", "a five-knob pedal")
-    click("#unitGrid .xpU:nth-child(4)"); assert js("return document.querySelector('#unitDraw .plate').textContent") == "OVERDRIVE"
-    # the pedal board: BOARD is the last button of the kinds row; tap turns a unit on, a drag moves it in the order
-    assert js("return document.querySelector('#xpKinds button:last-child').textContent") == "BOARD" and js("return document.querySelector('#xpBoard').hidden")
+    # the units are drawn side by side in the order of the chain: pedals with their knobs, footswitch and jacks, an amp with its grille; the board slides, not the page
+    units = lambda: js("return [...document.querySelectorAll('#rack .unit')].map(u => u.dataset.u)")
+    assert units() == ["od", "amp", "cho", "dly"], units()
+    assert js("const u = document.querySelector('#rack [data-u=od]'); return u.classList.contains('off') && u.querySelectorAll('.jack').length === 2 && !!u.querySelector('.fs') && u.querySelector('.plate').textContent === 'OVERDRIVE' && u.querySelectorAll('.knob svg').length") == 3
+    assert js("const u = document.querySelector('#rack [data-u=amp]'); return u.classList.contains('box') && !!u.querySelector('.grill') && u.querySelectorAll('.knob').length") == 5
+    js("document.querySelector('#rack').scrollLeft = 9999"); fits("#xp", "the end of the board"); click("#rackAdd"); assert not js("return document.querySelector('#xpBoard').hidden"); click("#bdOpen")
+    # the pedal board: BOARD, in the bar, opens and closes it; tap turns a unit on, a drag moves it in the order
+    assert js("return document.querySelector('#xpBoard').hidden")
     click("#bdOpen"); assert not js("return document.querySelector('#xpBoard').hidden") and js("return document.querySelectorAll('#bdGrid .sq').length") == 24; fits("#xp", "the board"); shot("3b-board")
     before = js("return fxInfo().rack.order")
     def drag(i, j, steps=4):
@@ -84,9 +84,10 @@ try:
     drag(12, 3); assert js("return fxInfo().rack.order") == before  # and back
     sqtap(3)  # a tap turns it on or off
     assert js("return fxInfo().rack.u.od.on") is True
-    sqtap(3); assert js("return fxInfo().rack.u.od.on") is False
+    sqtap(3); assert js("return fxInfo().rack.u.od.on") is False and "od" not in js("return fxInfo().rack.show")
+    sqtap(3); assert "od" in js("return fxInfo().rack.show"); sqtap(3)  # on, it is put on the board; off here, taken away
     drag(1, 1); assert js("return fxInfo().rack.order") == before  # a drop on itself changes nothing
-    click("#bdBack"); assert js("return document.querySelector('#xpBoard').hidden")
+    click("#bdOpen"); assert units() == ["amp", "cho", "dly"] and js("return document.querySelector('#xpBoard').hidden")
     js("localStorage.removeItem('fm1.rack')"); d.refresh(); time.sleep(1.5); click("#xpOpen")
     click("#xpBack"); assert pane() == 0
     click("#xpOpen"); assert pane() == 1; click("#xpOpen"); assert pane() == 0
@@ -105,13 +106,13 @@ try:
     assert "dest" in emu_to(), emu_to()
     assert js("return fxInfo().active") is False and emu_to().count("dest") == 1 and not [t for t in emu_to() if t.startswith("GainNode")], "not a bypass: %s" % emu_to()
     # a pedal on: the sound is now wired into the chain and no longer to the speakers directly
-    click("#xpOpen"); click("#tabPed"); click("#unitGrid .xpU.sel")  # OVERDRIVE is chosen, a second tap turns it on
+    click("#xpOpen"); click("#tabPed"); click("#rack [data-u=od] .fs")
     assert js("return fxInfo().chain") == ["od"] and js("return fxInfo().active") is True
     assert "dest" not in emu_to() and any(t.startswith("GainNode") for t in emu_to()), emu_to()
     assert js("return document.querySelector('#xpLed').textContent").startswith("ACTIVE") and js("return document.querySelector('#xpOpen').classList.contains('lit')")
     assert js("return JSON.parse(localStorage.getItem('fm1.rack')).u.od.on") is True
     # a knob moves, a live FX pad plays (HOLD: only while held), the unit moves later in the chain
-    js("""const k = document.querySelector('#unitDraw .knob'), r = k.getBoundingClientRect(), f = (t, y) => k.dispatchEvent(new PointerEvent(t, {pointerId: 3, bubbles: true, clientX: r.left + 5, clientY: y}));
+    js("""const k = document.querySelector('#rack [data-u=od] .knob'), r = k.getBoundingClientRect(), f = (t, y) => k.dispatchEvent(new PointerEvent(t, {pointerId: 3, bubbles: true, clientX: r.left + 5, clientY: y}));
       k.setPointerCapture = () => {}; f('pointerdown', r.top + 40); f('pointermove', r.top); f('pointerup', r.top);""")
     assert js("return fxInfo().rack.u.od.level") > 0.5, js("return fxInfo().rack.u.od.level")
     click("#tabFx"); click("#fxLatch"); assert js("return fxInfo().rack.latch") is False
@@ -119,7 +120,10 @@ try:
     assert js("return fxInfo().chain") == ["od", "lofi"], js("return fxInfo().chain")
     js("dispatchEvent(new PointerEvent('pointerup', {pointerId: 5}))"); assert js("return fxInfo().chain") == ["od"]
     click("#fxLatch"); tap("[data-live=echo]"); assert js("return fxInfo().chain") == ["od", "echo"]; shot("4-fx-on")
-    tap("[data-live=echo]")
+    # MIX: at 100 all the sound goes through the live effects, lower part of it goes past them; it is kept
+    js("const m = document.querySelector('#fxMix'); m.value = 40; m.oninput(); m.onchange()"); assert js("return JSON.parse(localStorage.getItem('fm1.rack')).mix") == 0.4 and js("return document.querySelector('#fxMixV').textContent") == "40%"
+    js("const m = document.querySelector('#fxMix'); m.value = 100; m.oninput(); m.onchange()")
+    tap("[data-live=lofi]"); click("#fxOff"); assert js("return fxInfo().chain") == ["od"]  # BYPASS ALL leaves the pedals
     for id in ("o1", "o2", "uni", "choir", "drv", "g8"): tap("[data-live=%s]" % id); assert id in js("return fxInfo().chain"), id; tap("[data-live=%s]" % id)
     assert js("return fxInfo().chain") == ["od"]
     # the octave pads change the sound (worklet, offline): a 440 Hz tone has 220 rising zero crossings in half a second, an octave up about 440, down about 110
@@ -129,9 +133,16 @@ try:
             e.sync(FXE.defaults(), new Set(id ? [id] : [])); oc.startRendering().then(b => { const o = b.getChannelData(0); let n = 0; for (let i = 22051; i < 44100; i++) if (o[i - 1] < 0 && o[i] >= 0) n++; done([ok, n]); }); });""", id)
     ok, up = crossings("o1"); _, down = crossings("o2")
     assert ok and 380 < up < 500 and 80 < down < 140, (ok, up, down)
-    click("#tabPed"); click("#xpKinds button:nth-child(2)"); click("#unitOn")
+    # MIX in the audio: at 0 a tone comes out of the live effects as it went in, at 100 it does not
+    def mixed(mix):
+        return d.execute_async_script("""const done = arguments[arguments.length - 1], oc = new OfflineAudioContext(1, 44100, 44100), run = (live) => {
+            const oc = new OfflineAudioContext(1, 44100, 44100), e = FXE.build(oc, false), s = oc.createOscillator(), rack = FXE.defaults(); rack.mix = arguments[0]; s.frequency.value = 3000; s.connect(e.in); e.out.connect(oc.destination); s.start(); e.sync(rack, new Set(live));
+            return oc.startRendering().then(b => Math.sqrt(b.getChannelData(0).slice(22050).reduce((a, v) => a + v * v, 0) / 22050)); };
+          Promise.all([run([]), run(['lp'])]).then(([a, b]) => done(b / a));""", mix)
+    assert abs(mixed(0) - 1) < 0.02 and mixed(1) < 0.7, (mixed(0), mixed(1))
+    click("#tabPed"); click("#rack [data-u=amp] .fs")
     assert js("return fxInfo().chain") == ["amp", "od"] or js("return fxInfo().chain") == ["od", "amp"], js("return fxInfo().chain")
-    click("#unitEarlier"); click("#unitLater"); shot("5-pedals-on")
+    assert js("return document.querySelector('#chainText').textContent").startswith("IN ▸"); shot("5-pedals-on")
     # the audio itself: the engine, in an offline context, with OVERDRIVE on, does not return the input unchanged
     r = js("""const oc = new OfflineAudioContext(1, 8820, 44100), e = FXE.build(oc, false), s = oc.createOscillator(), g = oc.createGain();
       g.gain.value = 0.4; s.frequency.value = 220; s.connect(g); g.connect(e.in); e.out.connect(oc.destination); s.start();
@@ -150,11 +161,13 @@ try:
     d.refresh(); time.sleep(1.5)
     assert js("return fxInfo().chain") == [] and js("return __errs") == [], js("return __errs")
     # what is read back is checked: a hostile saved rack is cleaned, not trusted
-    js("""localStorage.setItem('fm1.rack', JSON.stringify({order: ['od', 'od', '<img>', 5], latch: 'x', u: {od: {on: 'yes', drive: 1e9, level: -4}, '<b>': {on: true}, gate: {on: true, thr: 'NaN'}}}))""")
+    js("""localStorage.setItem('fm1.rack', JSON.stringify({order: ['od', 'od', '<img>', 5], latch: 'x', u: {od: {on: 'yes', drive: 1e9, level: -4}, '<b>': {on: true}, gate: {on: true, thr: 'NaN'}}, show: ['cho', 'cho', '<img>', 7], mix: 9}))""")
     d.refresh(); time.sleep(1.5)
     r = js("return fxInfo().rack")
     assert js("return __errs") == [] and r["order"][0] == "od" and len(r["order"]) == 24 and len(set(r["order"])) == 24 and "<b>" not in r["u"], r
-    assert r["u"]["od"]["on"] is False and r["u"]["od"]["drive"] == 1 and r["u"]["od"]["level"] == 0 and r["u"]["gate"]["on"] is True and r["u"]["gate"]["thr"] == -60, r["u"]
+    assert r["u"]["od"]["on"] is False and r["u"]["od"]["drive"] == 1 and r["u"]["od"]["level"] == 0 and r["u"]["gate"]["on"] is True and r["u"]["gate"]["thr"] == -60 and r["show"] == ["cho"] and r["mix"] == 1, r
+    js("localStorage.setItem('fm1.rack', JSON.stringify({u: {fuzz: {on: true}}}))"); d.refresh(); time.sleep(1.5)
+    assert js("return __errs") == [] and js("return fxInfo().rack.show") == ["fuzz"]  # settings from before the board was drawn: what is on is on it
     js("localStorage.setItem('fm1.rack', '{not json')"); d.refresh(); time.sleep(1.5)
     assert js("return __errs") == [] and js("return fxInfo().rack.order.length") == 24
     # the ?worker=1 trial connects its sound through another object: the same wiring there
@@ -164,9 +177,9 @@ try:
         time.sleep(0.5)
         if "dest" in [l.split(">")[1] for l in js("return [...__links]") if ":AudioWorkletNode>" in l]: break
     assert emu_to().count("dest") == 1 and js("return fxInfo().active") is False, emu_to()
-    click("#xpOpen"); click("#tabPed"); click("#unitOn")
+    click("#xpOpen"); click("#tabPed"); click("#rack [data-u=od] .fs")
     assert "dest" not in emu_to() and js("return fxInfo().chain") == ["od"], emu_to()
-    click("#unitOn"); assert emu_to().count("dest") == 1 and js("return fxInfo().active") is False, emu_to()
+    click("#rack [data-u=od] .fs"); assert "od" in units() and emu_to().count("dest") == 1 and js("return fxInfo().active") is False, emu_to()
     assert js("return __errs") == [], js("return __errs")
     # SAMPLER and SEQ: a bar recorded at 240 BPM lasts one second and four beats, is kept on the device, plays on its steps, and a MIDI clock leads the sequencer
     js("localStorage.setItem('fm1.seq', JSON.stringify({bpm: 240, len: 1, main: true}))"); d.get(URL); time.sleep(1.5)
@@ -196,13 +209,18 @@ try:
     for _ in range(40):
         time.sleep(0.5)
         if "dest" in emu_to(): break
-    # banks: 48 pads, three banks (24) at a time, a row each; SEQ shows the bank of the pad chosen
-    assert js("return sqInfo().pads.length") == 48 and js("return document.querySelectorAll('#smpPads .xpad').length") == 24
-    click('#smpPads [data-page="1"]'); assert js("return [...document.querySelectorAll('#smpPads .xpad')].map(b => +b.dataset.i)[0]") == 24
+    # banks: 48 pads, one bank of eight at a time; SEQ shows the same bank
+    assert js("return sqInfo().pads.length") == 48 and js("return document.querySelectorAll('#smpPads .xpad').length") == 8
+    assert js("return [...document.querySelectorAll('#smpBanks button')].map(b => b.classList.contains('full'))") == [True] + [False] * 5
+    click('#smpPads [data-bank="3"]'); assert js("return +document.querySelector('#smpPads .xpad').dataset.i") == 24
     assert js("return sqInfo().SQ.bank") == 3 and js("return document.querySelector('#seqGrid .head').dataset.i") == "24"
-    click('#smpPads [data-page="0"]'); assert js("return document.querySelector('#smpPads .xpad').textContent") == "A1"
-    # PLAY and the clock are in the bar, on every pane
-    assert "BPM" in js("return document.querySelector('#smpPlay small').textContent") and js("return document.querySelector('#smpPlay').offsetWidth") > 0
+    click('#smpPads [data-bank="0"]'); assert js("return document.querySelector('#smpPads .xpad').textContent") == "A1"
+    # PLAY is on every screen (in the bar, or in the panel), with the tempo beside it
+    click("#xpOpen")
+    for t in ("Ped", "Fx", "Smp", "Seq", "Song"):
+        click("#tab" + t); assert js("return [...document.querySelectorAll('#smpPlay, #seqPlay, #songPlay')].filter(b => b.offsetWidth && getComputedStyle(b).visibility !== 'hidden').length") == 1, t
+    click("#tabSmp"); assert js("return ['#smpLooper', '#seqKey', '#seqKnob'].every(i => document.querySelector(i).closest('#paneSmp'))")
+    click("#tabSeq"); assert js("return ['#smpLooper', '#seqKey', '#seqKnob'].every(i => document.querySelector(i).closest('#paneSeq'))"); click("#xpBack")
     # REC ON PLAY: REC waits for the firmware's PLAY, and records from there
     click("#smpOnPlay"); assert js("return sqInfo().SQ.onPlay") is True
     click('#smpPads .xpad[data-i="2"]'); click("#smpRec"); time.sleep(0.8)
@@ -246,7 +264,7 @@ try:
     assert js("return sqInfo().pads.filter(Boolean).length") == n + 1 and bp["beats"] == 4 and abs(bp["frames"] - 16 * 15 / bp["bpm"] * bp["sr"]) < 2, bp  # one bar at the tempo (this test firmware is silent)
     # CROP: drag across the first beat of that pad, slide, and one beat is left
     js("document.querySelector('#songPick').hidden = true; sqInfo().SQ.song[5] = -1")
-    click("#tabSmp"); js("document.querySelector('#smpPads [data-page=\"%d\"]').click(); document.querySelector('#smpPads .xpad[data-i=\"%d\"]').click()" % (bi // 24, bi))
+    click("#tabSmp"); js("document.querySelector('#smpPads [data-bank=\"%d\"]').click(); document.querySelector('#smpPads .xpad[data-i=\"%d\"]').click()" % (bi // 8, bi))
     js("const c = document.querySelector('#smpWave'), r = c.getBoundingClientRect(); c.dispatchEvent(new PointerEvent('pointerdown', {clientX: r.left + 3, clientY: r.top + 9, pointerId: 9})); c.dispatchEvent(new PointerEvent('pointerup', {pointerId: 9}))")
     assert "1" in js("return document.querySelector('#smpCrop').textContent"), js("return [document.querySelector('#smpCrop').textContent, sqInfo().SQ.sel, document.querySelector('#smpWave').clientWidth, xp]")
     click("#smpCrop"); js("const s = document.querySelector('#sureSlide'); s.value = 100; s.onchange()")

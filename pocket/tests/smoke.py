@@ -54,18 +54,22 @@ try:
     size(390, 844, "vertical")
     # a phone held upright: the sideways view, drawn turned (one row of keys, the screen still square and inside the window)
     d.execute_cdp_cmd("Emulation.setTouchEmulationEnabled", {"enabled": True, "maxTouchPoints": 5}); time.sleep(0.4)
-    parts(1, 1, "phone upright"); assert shown("#L > #rail button") == 7, "the rail is not beside the knobs"; assert js("return document.querySelectorAll('#kb .krow').length") == 1
+    parts(1, 1, "phone upright"); assert shown("#fm > #rail button") == 8, "the bar is not whole"; assert js("return document.querySelectorAll('#kb .krow').length") == 1
     r = js("const r = document.querySelector('#scr').getBoundingClientRect(); return [r.width, r.height, r.right, r.bottom]")
     assert abs(r[0] - r[1]) < 1 and r[0] > 150 and r[2] <= 390 and r[3] <= 844, r
     size(390, 844, "phone-upright")
     d.execute_cdp_cmd("Emulation.setTouchEmulationEnabled", {"enabled": False}); time.sleep(0.4)
     # sideways: the one button goes round the whole FM-1, the keys, the upper part
     size(844, 390, "complete"); parts(1, 1, "complete"); assert js("return document.querySelectorAll('#kb .krow').length") == 1
-    m = js("const r = s => document.querySelector(s).getBoundingClientRect(), f = r('#fm'), a = r('#knL'), b = r('#knR'), t = r('#rail'); return [t.left, a.left - t.right, a.top - t.top, t.bottom - r('#oct').bottom, r('#scr').left - a.right]")
-    assert abs(m[0] - m[1]) < 2 and abs(m[4] - m[1]) < 2 and m[1] > 12 and m[2] > -1 and abs(m[2] - m[3]) < 2, "edge, rail, knobs, screen: the same space between them, and the knobs and OCT in the middle of the rail's height: %s" % m
+    # the front's drawing: the bar across the top, then three panels whose knobs, screen and buttons share one top and one bottom line
+    m = js("const r = s => document.querySelector(s).getBoundingClientRect(), t = r('#rail'), a = r('#Lt'), c = r('#scr'), k = r('#knR'), b = r('#btns'), f = r('#fm'); return [t.top - f.top, t.width - f.width, a.top - c.top, k.top - c.top, a.bottom - c.bottom, b.bottom - c.bottom, r('#kb').top - r('#up').bottom]")
+    assert all(abs(x) < 2 for x in m), "the bar and the three panels are not lined up: %s" % m
+    ring = lambda i: js("return knobEl(arguments[0]).style.getPropertyValue('--lv')", i)
+    js("const p = pot; window.__p = p; setPot(0)"); lo = ring(7); js("setPot(1023)"); hi = ring(7); js("setPot(__p); turn(0, 20)"); assert [lo, hi, ring(0)] == ["0deg", "270deg", "135deg"], "the rings do not follow the knobs"  # 20 clicks are a whole turn
+    js("turn(0, -20)")
     flip = lambda: js("document.querySelector('#flip').click()")
     flip(); flip(); parts(1, 0, "upper part"); size(844, 390, "switch-top")
-    flip(); parts(1, 1, "complete again"); flip(); parts(1, 1, "keys"); assert shown("#fm > #rail button") == 7, "no rail over the keys"
+    flip(); parts(1, 1, "complete again"); flip(); parts(1, 1, "keys"); assert shown("#fm > #rail button") == 8, "no bar over the keys"
     # LOOK: each chooser is a button that shows what it gives
     choose = lambda pane, v: js("document.querySelector(arguments[0] + ' .pick[data-v=\"' + arguments[1] + '\"]').click()", pane, v)
     choose("#pvKeys", "piano"); assert js("return document.querySelector('#kb').dataset.keys") == "piano"; parts(1, 1, "piano keys"); size(844, 390, "switch-piano")
@@ -74,8 +78,8 @@ try:
     assert len(set(fx)) == 3 and fx[-1].startswith("lcd"), "the screen filters do not change: %s" % fx
     names = js("return [...document.querySelectorAll('#pvSkin .pick')].map(b => b.dataset.v)"); skins = []
     for v in names[1:] + names[:1]: choose("#pvSkin", v); skins.append(js("return document.documentElement.dataset.skin + getComputedStyle(document.body).backgroundColor"))
-    assert js("return SKINS.length") == 17 and len(set(skins)) == 17 and skins[-1].startswith("black"), "the skins do not change: %s" % skins
-    assert js("return [...document.querySelectorAll('#pvSkin .mini')].map(m => getComputedStyle(m).backgroundImage + getComputedStyle(m.querySelector('.mb')).backgroundImage).filter((x, i, a) => a.indexOf(x) === i).length") == 17, "the skin cards do not show their own colours"
+    assert js("return SKINS.length") == 18 and len(set(skins)) == 18 and skins[-1].startswith("black"), "the skins do not change: %s" % skins
+    assert js("return [...document.querySelectorAll('#pvSkin .mini')].map(m => getComputedStyle(m).backgroundImage + getComputedStyle(m.querySelector('.mb')).backgroundImage).filter((x, i, a) => a.indexOf(x) === i).length") == 18, "the skin cards do not show their own colours"
     # the menu: the whole screen, four tabs, nothing wider or taller than the window (only the firmware list scrolls)
     js("document.querySelector('#logo').click()")
     for t in ("fw", "look", "conn", "man", "info"):
@@ -100,7 +104,7 @@ try:
     assert len({l[0] for l in lefts}) == 1 and lefts[1][1] > lefts[0][1], "the banners are not one to a row: %s" % lefts
     # a card whose picture does not load shows the "no image" fellow
     js("const i = document.querySelector('#fwList .fwc.on img'); if (!i.src.startsWith('data:image/svg')) i.src = 'http://127.0.0.1:9/x.webp'"); d.get_screenshot_as_png(); time.sleep(1)  # the card in view (pictures out of view wait), and a frame drawn
-    assert "FREE" in q("#stor span") and js("return document.querySelector('#stor').offsetHeight") == 26, "no storage bar"
+    assert "FREE" in q("#stor span") and js("return document.querySelector('#stor').offsetHeight") == 31, "no storage bar"
     assert js("return document.querySelector('#fwList .fwc.on img').src.startsWith('data:image/svg+xml') && document.querySelector('#fwList .fwc.on img').naturalWidth > 0"), "no placeholder picture"
     if os.environ.get("SHOT"): d.save_screenshot(os.path.join(os.environ["SHOT"], "noimg.png"))
     # a dangerous action asks first: half a slide does nothing, CANCEL closes, the whole slide does it
@@ -141,7 +145,7 @@ try:
     # the carousel: a press on the screen opens it on the running firmware, a slide goes to the next card, up without a unit asks to connect, a tap outside closes
     carOn = "return !document.querySelector('#car').hidden"
     js("document.querySelector('#scr').click()"); time.sleep(0.4)
-    assert js(carOn) and js("return car.list[car.at].id") == "local" and js("return car.list.length") > 20 and js("return document.querySelectorAll('#carStrip .cc').length") == 9
+    assert js(carOn) and js("return car.list[car.at].id") == "local" and js("return car.list.length") > 20 and js("return document.querySelectorAll('#carStrip .cc').length") == 13
     assert js("return document.querySelector('#carStrip .cc.on img').src").startswith("data:image/png"), "the running firmware's card does not show its screen"
     car_el = d.find_element(By.ID, "car")
     webdriver.ActionChains(d).move_to_element(car_el).click_and_hold().move_by_offset(-60, 0).move_by_offset(-90, 0).release().perform(); time.sleep(0.4)
@@ -151,7 +155,7 @@ try:
     assert js("return car.at === car.list.length - 1"), "the ring does not go round: %s" % js("return car.at")
     # DOWNLOADED: only what is on this device; the search: only what matches; both undone
     js("document.querySelector('#carOnly').click()")
-    assert js("return car.list.length < car.all.length && car.list.every(carHave) && document.querySelector('#carOnly').textContent") == "DOWNLOADED"
+    assert js("return car.list.length < car.all.length && car.list.every(carHave) && document.querySelector('#carOnly').getAttribute('aria-pressed')") == "true"
     js("document.querySelector('#carOnly').click(); document.querySelector('#carFind').click(); const q = document.querySelector('#carQ'); q.value = '386'; q.dispatchEvent(new Event('input'))")
     assert js("return car.list.length >= 1 && car.list.every(f => (f.name + ' ' + f.author + ' ' + f.about).includes('386'))"), "the search"
     js("const q = document.querySelector('#carQ'); q.value = ''; q.dispatchEvent(new Event('input')); q.blur()"); assert js("return car.list.length === car.all.length")
@@ -160,7 +164,7 @@ try:
     assert not js(carOn) and q("#jobTitle") == "CONNECT YOUR FM-1 FIRST", "a swipe up without a unit: %s" % q("#jobTitle")
     js("document.querySelector('#jobOk').click()")
     js("document.querySelector('#scr').click()"); time.sleep(0.4)
-    webdriver.ActionChains(d).move_to_element_with_offset(car_el, 0, -js("return innerHeight") // 2 + 8).click().perform(); time.sleep(0.5)
+    webdriver.ActionChains(d).move_to_element_with_offset(car_el, 0, -js("const r = document.querySelector('#carStage').getBoundingClientRect(); return Math.round(innerHeight / 2 - r.top)") + 4).click().perform(); time.sleep(0.5)
     assert not js(carOn) and js("return run.f.id") == "local", "a tap outside did not just close the carousel"
     # a dimmed light wavers a little from frame to frame (386DX dims every button): it is drawn steady
     seen = js("""const out = new Set(), l = new Float32Array(41);

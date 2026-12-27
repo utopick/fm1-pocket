@@ -52,7 +52,7 @@ try:
       for (const e of document.querySelectorAll('*')) if (!trOut(e)) for (const a of TR_ATTRS) if (key.has(e.getAttribute(a))) out.push(a + ': ' + e.getAttribute(a));
       return out;"""
     fmNames = "return [...document.querySelectorAll('#fm .pb, #fm .kn label')].map((e) => e.textContent).join(' ')"
-    FM = "MASTER SELECT PRESETS ALGORITHM KNOB1 KNOB2 KNOB3 KNOB4 OCT- OCT+ FX SEL ENV LFO EDIT GLO HOME SAVE ARP SEQ PLAYSTOP REC"
+    FM = "MASTER SELECT PRESETS ALGORITHM KNOB1 KNOB2 KNOB3 KNOB4 OCT- OCT+ FX SEL ENV LFO EDIT GLO HOME SAVE ARP SEQ PLAY/STOP REC"
     def tour():  # every tab and pane, so what is built on the way is there to check too
         for t in ("fw", "look", "conn", "man", "info"):
             js("document.querySelector('#menu .tabs [data-tab=%s]').click()" % t)
@@ -77,7 +77,7 @@ try:
     # Tether is built in: the first card, chosen at first, kept with no download; UPDATE FIRMWARES says how the update went
     js("document.querySelector('#menu .tabs [data-tab=fw]').click()"); time.sleep(0.2)
     assert js("return document.querySelector('#fwList .fwc b').textContent").startswith("Tether"), "Tether is not the first card"
-    assert js("return document.querySelector('#fw').value") == "tether" and js("return document.querySelector('#fwList .fwc button').textContent") in ("USE", "IN USE")
+    assert js("return document.querySelector('#fw').value") == "tether" and js("return document.querySelector('#fwList .fwc button').textContent") in ("RUN", "IN USE")
     js("document.querySelector('#fwUpdate').click()")
     until(lambda: "list" in js("return document.querySelector('#toast').textContent") and "Updating" not in js("return document.querySelector('#toast').textContent"), "no toast after UPDATE FIRMWARES", 20)
     assert js("return window.__errs || []") == []

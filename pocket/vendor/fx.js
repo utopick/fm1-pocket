@@ -394,7 +394,9 @@ window.FXE = (() => {
     ["stut", "STUTTER", "16th chop"], ["g8", "GATE 1/8", "chop"], ["echo", "ECHO", "throw"], ["verb", "REVERB", "wash"],
   ];
   const SENDS = new Set(["echo", "verb", "uni", "fif", "choir", "fln"]); // these add to the dry sound; the others replace it
-  const defaults = () => ({ order: ORDER0.slice(), latch: true, u: Object.fromEntries(FX.map((p) => [p.id, Object.fromEntries([["on", false], ...p.knobs.map((k) => [k[0], k[4]])])])) });
+  const SHOW0 = ["od", "amp", "cho", "dly"]; // the units on the board before anyone chooses
+  // show: the units PEDALS draws, besides those that are on. mix: how much of the live FX is heard (1: all of it)
+  const defaults = () => ({ order: ORDER0.slice(), show: SHOW0.slice(), mix: 1, latch: true, u: Object.fromEntries(FX.map((p) => [p.id, Object.fromEntries([["on", false], ...p.knobs.map((k) => [k[0], k[4]])])])) });
   // saved and imported settings are untrusted: keep only known units and knobs, clamp every value
   function vet(o) {
     const d = defaults();
@@ -411,6 +413,9 @@ window.FXE = (() => {
       d.u[p.id].on = s.on === true;
       for (const k of p.knobs) if (typeof s[k[0]] !== "boolean" && Number.isFinite(+s[k[0]])) d.u[p.id][k[0]] = clamp(+s[k[0]], k[2], k[3]);
     }
+    const on = FX.filter((p) => d.u[p.id].on).map((p) => p.id);
+    d.show = Array.isArray(o.show) ? [...new Set(o.show.filter((id) => typeof id === "string" && FXI[id]))] : on.length ? on : d.show; // (settings from before the board was drawn)
+    if (typeof o.mix === "number" && Number.isFinite(o.mix)) d.mix = clamp(o.mix, 0, 1);
     return d;
   }
   // the worklets: the units that need sample-by-sample code
@@ -722,9 +727,13 @@ window.FXE = (() => {
     const h = helpers(ctx, wl),
       E = { h, in: h.g(), out: h.g(), u: {}, live: {}, key: "", linked: [], chain: [] },
       half = h.g(0.5),
+      past = h.g(0), // the sound that goes past the live FX, and the sound out of them (MIX)
+      thru = h.g(1),
       safe = ctx.createWaveShaper();
     safe.curve = curveOf((x) => Math.tanh(2 * x));
     h.chain(half, safe, E.out);
+    past.connect(half);
+    thru.connect(half);
     // sets a unit's switch and knobs into its nodes; knob: the one being turned (the reverb's tail is rebuilt only when it is let go)
     E.apply = (rack, id, knob) => {
       const p = FXI[id],
@@ -748,12 +757,18 @@ window.FXE = (() => {
         E.linked.forEach((n) => n.disconnect());
         let prev = E.in;
         E.linked = [];
-        const boxes = [...ids.map((id) => E.u[id]), ...lv.map((id) => E.live[id])];
-        for (const b of boxes) (prev.connect(b.in), (prev = b.out), E.linked.push(b.out));
-        prev.connect(half);
+        const link = (b) => (prev.connect(b.in), (prev = b.out), E.linked.push(b.out));
+        ids.forEach((id) => link(E.u[id]));
+        if (lv.length) {
+          prev.connect(past);
+          lv.forEach((id) => link(E.live[id]));
+          prev.connect(thru);
+        } else prev.connect(half);
         E.key = key;
         E.chain = [...ids, ...lv];
       }
+      h.ramp(past.gain, 1 - rack.mix);
+      h.ramp(thru.gain, rack.mix);
       for (const id of ids) E.apply(rack, id);
       for (const id of lv) E.applyLive(id, true);
       for (const id of [...ids, ...lv]) (E.u[id] || E.live[id]).fresh = false;
