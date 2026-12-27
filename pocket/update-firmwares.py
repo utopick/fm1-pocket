@@ -69,6 +69,10 @@ def rfm1s(out):
         g = m and ids.get(m[1])
         if g and "rfm1" not in g and re.fullmatch(r"[\w.-]{1,80}\.rfm1", name): g["rfm1"] = name; n += 1
     if own: print("rfm1: %d more from our own builds (%s)" % (n, os.path.normpath(OWN_RFM1)))
+    # where our builds are not at hand (GitHub Actions), keep the ones the mirror already has: its update.py deletes what the list drops
+    for p in json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else []:
+        g = ids.get(p["id"])
+        if g and "rfm1" not in g and p.get("rfm1") and os.path.isfile(os.path.join(os.path.dirname(MIRROR), p["id"], p["rfm1"])): g["rfm1"] = p["rfm1"]
     for g in out:  # the hash of each file (ours, else the mirror's copy): the page fetches again when it changes
         f = next((p for p in (os.path.join(OWN_RFM1, g.get("rfm1", "")), os.path.join(os.path.dirname(MIRROR), g["id"], g.get("rfm1", ""))) if "rfm1" in g and os.path.isfile(p)), None)
         if f: g["rfm1sha"] = hashlib.sha256(open(f, "rb").read()).hexdigest()[:16]
