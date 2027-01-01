@@ -33,13 +33,14 @@
   "hub": "felucca",
   "date": "2026-12-22",
   "chip": "new",
-  "installs": 9488,
-  "week": 1000,
-  "stars": 873,
+  "installs": 9588,
+  "week": 937,
+  "stars": 880,
   "kind": [
    "groove",
    "dev"
-  ]
+  ],
+  "rfm1": "felucca-1.8.5.rfm1"
  },
  {
   "id": "felucca-salt",
@@ -74,7 +75,8 @@
   "chip": "old",
   "installs": 54,
   "stars": 8,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "386dx-2.0.rfm1"
  },
  {
   "id": "67",
@@ -104,10 +106,11 @@
   "hub": "a22",
   "date": "2026-12-09",
   "chip": "new",
-  "installs": 135,
-  "week": 28,
+  "installs": 137,
+  "week": 25,
   "stars": 22,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "a22-1.0.1.rfm1"
  },
  {
   "id": "abyss",
@@ -123,10 +126,11 @@
   "minMhzPackage": "fd31ece289b12f30",
   "date": "2026-12-15",
   "chip": "new",
-  "installs": 316,
-  "week": 76,
+  "installs": 328,
+  "week": 80,
   "stars": 4,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "abyss-1.4.rfm1"
  },
  {
   "id": "adrift",
@@ -144,7 +148,8 @@
   "chip": "new",
   "installs": 69,
   "stars": 6,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "adrift-0.4.0.rfm1"
  },
  {
   "id": "aether",
@@ -177,22 +182,23 @@
   "minMhzPackage": "5337d76b77960e2c",
   "date": "2026-11-17",
   "chip": "new",
-  "installs": 170,
-  "week": 70,
+  "installs": 172,
+  "week": 65,
   "stars": 3,
-  "kind": "drums"
+  "kind": "drums",
+  "rfm1": "affine-0.3.rfm1"
  },
  {
   "id": "aftabthesun",
   "name": "AFTAB (The SUN)",
-  "version": "1.8.4",
+  "version": "1.9.1",
   "author": "Junaid Syed",
   "license": "GPL-3.0",
   "about": "A groovebox for the FM-1 in the spirit of the Roland S-1: a synth with 2 to 7 voice unison, two 4-operator FM lanes or FM plus a harmonic drone, 11 synthesised drums, a piano roll sequencer, arpeggiator and effects, with a 32-slot FM library.",
   "repo": "https://github.com/saeen007/AFTAB",
-  "package": "https://thefirmwarehub.com/fw/aftabthesun-1.8.4.fwsc",
+  "package": "https://thefirmwarehub.com/fw/aftabthesun-1.9.1.fwsc",
   "hub": "aftabthesun",
-  "date": "2026-12-28",
+  "date": "2027-01-01",
   "chip": "new",
   "installs": 6,
   "stars": 1,
@@ -212,10 +218,11 @@
   "minMhzPackage": "a6b9759c79ec03b1",
   "date": "2026-12-06",
   "chip": "new",
-  "installs": 362,
-  "week": 68,
+  "installs": 370,
+  "week": 61,
   "stars": 2,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "after_images-3.11.rfm1"
  },
  {
   "id": "agtdeck",
@@ -246,10 +253,11 @@
   "minMhzPackage": "88ed8f3740bc2b7a",
   "date": "2026-12-29",
   "chip": "new",
-  "installs": 1398,
-  "week": 286,
+  "installs": 1441,
+  "week": 279,
   "stars": 9,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "aisling-1.10.rfm1"
  },
  {
   "id": "aislingfx1",
@@ -299,7 +307,7 @@
   "date": "2026-11-24",
   "chip": "new",
   "installs": 295,
-  "week": 34,
+  "week": 20,
   "stars": 3,
   "kind": "groove"
  },
@@ -334,10 +342,11 @@
   "minMhzPackage": "e914a867ca9a8178",
   "date": "2026-11-29",
   "chip": "new",
-  "installs": 8625,
-  "week": 1052,
-  "stars": 179,
-  "kind": "synth"
+  "installs": 8759,
+  "week": 971,
+  "stars": 181,
+  "kind": "synth",
+  "rfm1": "amb-1.3.3.rfm1"
  },
  {
   "id": "ambpond",
@@ -354,7 +363,7 @@
   "date": "2026-11-17",
   "chip": "new",
   "installs": 209,
-  "week": 49,
+  "week": 42,
   "kind": "synth"
  },
  {
@@ -369,10 +378,11 @@
   "hub": "amenity",
   "date": "2026-11-15",
   "chip": "new",
-  "installs": 373,
-  "week": 61,
+  "installs": 384,
+  "week": 63,
   "stars": 31,
-  "kind": "drums"
+  "kind": "drums",
+  "rfm1": "amenity-2.1.1.rfm1"
  },
  {
   "id": "amperbeats",
@@ -404,8 +414,8 @@
   "hub": "andromeda",
   "date": "2026-12-27",
   "chip": "new",
-  "installs": 375,
-  "week": 41,
+  "installs": 376,
+  "week": 33,
   "stars": 2,
   "kind": "synth"
  },
@@ -425,7 +435,8 @@
   "chip": "new",
   "installs": 8,
   "stars": 2,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "anemoa-2.4.rfm1"
  },
  {
   "id": "anthem",
@@ -469,7 +480,8 @@
   "chip": "new",
   "installs": 17,
   "stars": 18,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "araminta-6.0.rfm1"
  },
  {
   "id": "arctic",
@@ -483,10 +495,11 @@
   "hub": "arctic",
   "date": "2026-12-06",
   "chip": "new",
-  "installs": 899,
-  "week": 100,
+  "installs": 917,
+  "week": 107,
   "stars": 11,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "arcticscream-2.2.1.rfm1"
  },
  {
   "id": "arcturus",
@@ -500,10 +513,11 @@
   "hub": "arcturus",
   "date": "2026-11-01",
   "chip": "old",
-  "installs": 231,
-  "week": 9,
+  "installs": 232,
+  "week": 10,
   "stars": 10,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "arcturus-1.7.rfm1"
  },
  {
   "id": "argo",
@@ -567,8 +581,8 @@
   "minMhzPackage": "bb71156d56120a3f",
   "date": "2026-11-29",
   "chip": "new",
-  "installs": 286,
-  "week": 6,
+  "installs": 288,
+  "week": 8,
   "stars": 6,
   "kind": "synth"
  },
@@ -586,8 +600,7 @@
   "minMhzPackage": "61cd2f1adb7c7a9f",
   "date": "2026-12-27",
   "chip": "new",
-  "installs": 59,
-  "week": 2,
+  "installs": 57,
   "stars": 1,
   "kind": "synth"
  },
@@ -608,7 +621,8 @@
   "installs": 177,
   "week": 14,
   "stars": 2,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "assid-1.0.rfm1"
  },
  {
   "id": "astra",
@@ -641,10 +655,11 @@
   "minMhzPackage": "0049cbf2ff8f0ea2",
   "date": "2026-12-29",
   "chip": "new",
-  "installs": 1248,
-  "week": 181,
+  "installs": 1271,
+  "week": 166,
   "stars": 7,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "atek303-1.6.1.rfm1"
  },
  {
   "id": "atlatl",
@@ -660,10 +675,11 @@
   "minMhzPackage": "8dad80fa60753490",
   "date": "2026-11-21",
   "chip": "new",
-  "installs": 341,
-  "week": 40,
+  "installs": 346,
+  "week": 45,
   "stars": 11,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "atlatl-1.2.5.rfm1"
  },
  {
   "id": "atlatltheatltuner",
@@ -708,10 +724,11 @@
   "minMhzPackage": "48be8611ad200577",
   "date": "2026-11-26",
   "chip": "new",
-  "installs": 487,
-  "week": 99,
+  "installs": 500,
+  "week": 92,
   "stars": 4,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "aurora-0.8.0.rfm1"
  },
  {
   "id": "autojamfm1",
@@ -761,10 +778,11 @@
   "minMhzPackage": "d7a8f7a5a2534f5c",
   "date": "2026-12-22",
   "chip": "new",
-  "installs": 135,
-  "week": 6,
+  "installs": 140,
+  "week": 11,
   "stars": 8,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "b3organ-0.8.rfm1"
  },
  {
   "id": "ba55",
@@ -780,7 +798,8 @@
   "chip": "new",
   "installs": 8,
   "stars": 1,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "ba55-0.4.0.rfm1"
  },
  {
   "id": "baile",
@@ -796,7 +815,8 @@
   "chip": "new",
   "installs": 7,
   "stars": 2,
-  "kind": "tracker"
+  "kind": "tracker",
+  "rfm1": "baile-0.4.rfm1"
  },
  {
   "id": "balsasgroovebox",
@@ -829,7 +849,8 @@
   "chip": "new",
   "installs": 20,
   "stars": 1,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "bap1-1.0.15.rfm1"
  },
  {
   "id": "barkep",
@@ -845,7 +866,8 @@
   "chip": "new",
   "installs": 32,
   "stars": 3,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "barkep-20261206.0.rfm1"
  },
  {
   "id": "basssomething2",
@@ -863,7 +885,8 @@
   "chip": "new",
   "installs": 101,
   "stars": 5,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "bass_something_2-0.9.6.rfm1"
  },
  {
   "id": "batuquebr",
@@ -894,7 +917,8 @@
   "minMhzPackage": "98f32ea9ab7cb19f",
   "date": "2026-12-10",
   "chip": "new",
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "bb1-2.4.rfm1"
  },
  {
   "id": "bbbob",
@@ -911,7 +935,8 @@
   "date": "2026-12-26",
   "chip": "new",
   "installs": 28,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "bbbob-51.rfm1"
  },
  {
   "id": "bbljambox",
@@ -927,7 +952,8 @@
   "chip": "new",
   "installs": 31,
   "stars": 12,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "bbljambox-1.0.1.rfm1"
  },
  {
   "id": "beetle",
@@ -943,7 +969,8 @@
   "chip": "new",
   "installs": 39,
   "stars": 8,
-  "kind": "tracker"
+  "kind": "tracker",
+  "rfm1": "beetle-1.90.0.rfm1"
  },
  {
   "id": "beetleblue",
@@ -990,7 +1017,8 @@
   "chip": "old",
   "installs": 29,
   "stars": 6,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "berlinan-0.5.1.rfm1"
  },
  {
   "id": "bgirlfm1",
@@ -1008,7 +1036,8 @@
   "chip": "new",
   "installs": 12,
   "stars": 1,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "bgirlfm1-0.0.2.rfm1"
  },
  {
   "id": "bigorna",
@@ -1025,9 +1054,10 @@
   "date": "2026-12-29",
   "chip": "new",
   "installs": 431,
-  "week": 42,
+  "week": 36,
   "stars": 22,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "bigorna-125.rfm1"
  },
  {
   "id": "bigscreenbirdsoftheworld",
@@ -1041,8 +1071,8 @@
   "hub": "bigscreenbirdsoftheworld",
   "date": "2026-12-26",
   "chip": "new",
-  "installs": 74,
-  "week": 11,
+  "installs": 76,
+  "week": 8,
   "stars": 1,
   "kind": "other"
  },
@@ -1062,7 +1092,8 @@
   "chip": "new",
   "installs": 10,
   "stars": 1,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "bigscreenclassical-1.2.1.rfm1"
  },
  {
   "id": "bigscreendeeplight",
@@ -1096,7 +1127,8 @@
   "date": "2026-12-03",
   "chip": "new",
   "installs": 13,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "bigscreensfx-1.0.0.rfm1"
  },
  {
   "id": "bloom",
@@ -1114,7 +1146,8 @@
   "chip": "new",
   "installs": 84,
   "stars": 3,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "bloom-0.5.rfm1"
  },
  {
   "id": "blop",
@@ -1129,7 +1162,7 @@
   "date": "2026-11-03",
   "chip": "old",
   "installs": 471,
-  "week": 57,
+  "week": 44,
   "stars": 7,
   "kind": "chords"
  },
@@ -1148,7 +1181,7 @@
   "date": "2026-12-07",
   "chip": "new",
   "installs": 147,
-  "week": 13,
+  "week": 7,
   "stars": 10,
   "kind": "groove"
  },
@@ -1229,8 +1262,8 @@
   "hub": "boopbox",
   "date": "2026-11-23",
   "chip": "new",
-  "installs": 117,
-  "week": 21,
+  "installs": 119,
+  "week": 23,
   "stars": 3,
   "kind": "groove"
  },
@@ -1247,7 +1280,8 @@
   "date": "2026-12-17",
   "chip": "new",
   "installs": 7,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "bourdon-0.42.rfm1"
  },
  {
   "id": "brussels",
@@ -1312,7 +1346,8 @@
   "hub": "burgerstudiofm1",
   "date": "2026-12-04",
   "chip": "new",
-  "kind": "drums"
+  "kind": "drums",
+  "rfm1": "burgerstudio-1.8.2-bs19.rfm1"
  },
  {
   "id": "bytemania",
@@ -1328,7 +1363,8 @@
   "chip": "new",
   "installs": 75,
   "stars": 6,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "bytemania-1.3.3.rfm1"
  },
  {
   "id": "camelgroove",
@@ -1360,10 +1396,11 @@
   "hub": "caravel",
   "date": "2026-12-20",
   "chip": "new",
-  "installs": 316,
-  "week": 25,
+  "installs": 317,
+  "week": 21,
   "stars": 34,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "caravel-2.5.0.rfm1"
  },
  {
   "id": "carnac",
@@ -1381,7 +1418,8 @@
   "chip": "old",
   "installs": 155,
   "stars": 15,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "carnacos-0.9.6.rfm1"
  },
  {
   "id": "castletunia",
@@ -1395,7 +1433,7 @@
   "hub": "castletunia",
   "date": "2026-12-03",
   "chip": "new",
-  "installs": 193,
+  "installs": 201,
   "week": 46,
   "stars": 1,
   "kind": "groove"
@@ -1413,7 +1451,8 @@
   "date": "2026-12-10",
   "chip": "new",
   "installs": 31,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "chimes-1.4.12.rfm1"
  },
  {
   "id": "chipbox",
@@ -1427,10 +1466,11 @@
   "hub": "chipbox",
   "date": "2026-11-14",
   "chip": "new",
-  "installs": 603,
-  "week": 65,
+  "installs": 616,
+  "week": 64,
   "stars": 15,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "chipbox-1.5.5.rfm1"
  },
  {
   "id": "chiptrack",
@@ -1445,7 +1485,8 @@
   "date": "2026-12-02",
   "chip": "new",
   "stars": 1,
-  "kind": "tracker"
+  "kind": "tracker",
+  "rfm1": "chiptrack-1.0.rfm1"
  },
  {
   "id": "choppah",
@@ -1460,10 +1501,11 @@
   "hub": "choppah",
   "date": "2026-12-31",
   "chip": "new",
-  "installs": 3003,
-  "week": 708,
+  "installs": 3126,
+  "week": 702,
   "stars": 37,
-  "kind": "drums"
+  "kind": "drums",
+  "rfm1": "choppah-1.6.rfm1"
  },
  {
   "id": "choralroot",
@@ -1478,10 +1520,11 @@
   "hub": "choralroot",
   "date": "2026-12-15",
   "chip": "new",
-  "installs": 3556,
-  "week": 278,
-  "stars": 128,
-  "kind": "chords"
+  "installs": 3588,
+  "week": 258,
+  "stars": 129,
+  "kind": "chords",
+  "rfm1": "choralroot-0.47.rfm1"
  },
  {
   "id": "chord",
@@ -1498,7 +1541,8 @@
   "installs": 435,
   "week": 12,
   "stars": 17,
-  "kind": "chords"
+  "kind": "chords",
+  "rfm1": "chord-0.3.rfm1"
  },
  {
   "id": "chordcompanion",
@@ -1514,7 +1558,8 @@
   "minMhzPackage": "2cc86c798c328806",
   "date": "2026-12-11",
   "chip": "new",
-  "kind": "chords"
+  "kind": "chords",
+  "rfm1": "chordcompanion-0.5.3.rfm1"
  },
  {
   "id": "chordrun",
@@ -1532,7 +1577,8 @@
   "chip": "new",
   "installs": 30,
   "stars": 1,
-  "kind": "chords"
+  "kind": "chords",
+  "rfm1": "chord_run-2.8.0.rfm1"
  },
  {
   "id": "clairpiano",
@@ -1566,9 +1612,9 @@
   "date": "2026-11-03",
   "chip": "any",
   "installs": 51,
-  "week": 2,
   "stars": 6,
-  "kind": "drums"
+  "kind": "drums",
+  "rfm1": "clatter-1.0.0.rfm1"
  },
  {
   "id": "clavioline",
@@ -1597,10 +1643,11 @@
   "hub": "clipper",
   "date": "2026-11-04",
   "chip": "new",
-  "installs": 4533,
-  "week": 340,
+  "installs": 4579,
+  "week": 306,
   "stars": 104,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "clipper-1.3.1.rfm1"
  },
  {
   "id": "clmnt",
@@ -1651,7 +1698,8 @@
   "chip": "new",
   "installs": 58,
   "stars": 1,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "coldcase-1.0.rfm1"
  },
  {
   "id": "collapse",
@@ -1669,7 +1717,8 @@
   "chip": "new",
   "installs": 41,
   "stars": 2,
-  "kind": "drums"
+  "kind": "drums",
+  "rfm1": "collapse-0.6.0.rfm1"
  },
  {
   "id": "comeandplay",
@@ -1686,7 +1735,8 @@
   "installs": 17,
   "week": 2,
   "stars": 2,
-  "kind": "drums"
+  "kind": "drums",
+  "rfm1": "comeandplay-2.6.rfm1"
  },
  {
   "id": "compas",
@@ -1715,7 +1765,8 @@
   "date": "2026-12-12",
   "chip": "new",
   "installs": 18,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "composer-2.0.3.rfm1"
  },
  {
   "id": "conductor",
@@ -1733,7 +1784,8 @@
   "chip": "new",
   "installs": 20,
   "stars": 2,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "conductor-1.0.rfm1"
  },
  {
   "id": "coqui",
@@ -1780,10 +1832,11 @@
   "hub": "coralflower",
   "date": "2026-12-21",
   "chip": "new",
-  "installs": 5855,
-  "week": 725,
-  "stars": 53,
-  "kind": "chords"
+  "installs": 5951,
+  "week": 674,
+  "stars": 55,
+  "kind": "chords",
+  "rfm1": "coralflower-8.0.2.rfm1"
  },
  {
   "id": "cord",
@@ -1815,8 +1868,8 @@
   "hub": "cozyfm1games",
   "date": "2026-12-30",
   "chip": "new",
-  "installs": 126,
-  "week": 47,
+  "installs": 128,
+  "week": 41,
   "kind": "other"
  },
  {
@@ -1833,10 +1886,11 @@
   "minMhzPackage": "8af6fa2d97ca0899",
   "date": "2026-12-31",
   "chip": "new",
-  "installs": 114,
-  "week": 30,
-  "stars": 4,
-  "kind": "synth"
+  "installs": 110,
+  "week": 19,
+  "stars": 5,
+  "kind": "synth",
+  "rfm1": "crescent-3.0.0.rfm1"
  },
  {
   "id": "cs1",
@@ -1850,10 +1904,11 @@
   "hub": "cs1",
   "date": "2026-10-22",
   "chip": "old",
-  "installs": 589,
-  "week": 28,
+  "installs": 587,
+  "week": 23,
   "stars": 15,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "cs1-0.3.4.rfm1"
  },
  {
   "id": "ctl",
@@ -1870,7 +1925,8 @@
   "chip": "new",
   "installs": 81,
   "stars": 38,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "ctl-1.1.1.rfm1"
  },
  {
   "id": "cultbox",
@@ -1886,24 +1942,26 @@
   "chip": "new",
   "installs": 56,
   "stars": 3,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "cultbox-1.2.rfm1"
  },
  {
   "id": "cumbia",
   "name": "CUMBIA",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "author": "Alan Daf",
   "license": "GPL-3.0",
   "about": "A cumbia generator in the Monterrey Colombian tradition: roll the die for a new song with accordion, bass, guacharaca and congas, throw in sonidero shouts with echo, and slow it all down like a cumbia rebajada. Tribute to Celso Piña and Sonido Dueñez.",
   "repo": "https://github.com/alandaf-lab/cumbia-fm1",
-  "package": "https://thefirmwarehub.com/fw/cumbia-1.2.2.fwsc",
+  "package": "https://thefirmwarehub.com/fw/cumbia-1.2.3.fwsc",
   "hub": "cumbia",
-  "date": "2026-12-29",
+  "date": "2026-12-31",
   "chip": "new",
-  "installs": 232,
-  "week": 67,
+  "installs": 246,
+  "week": 65,
   "stars": 3,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "cumbia-1.2.rfm1"
  },
  {
   "id": "cursedos",
@@ -1951,10 +2009,11 @@
   "minMhzPackage": "cd80dfd7abeb5cb4",
   "date": "2026-12-19",
   "chip": "new",
-  "installs": 314,
-  "week": 85,
+  "installs": 323,
+  "week": 83,
   "stars": 2,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "dabke-0.18.rfm1"
  },
  {
   "id": "dark1",
@@ -1970,10 +2029,11 @@
   "minMhzPackage": "8c036b8b27802e6c",
   "date": "2026-11-14",
   "chip": "new",
-  "installs": 1187,
-  "week": 144,
+  "installs": 1215,
+  "week": 147,
   "stars": 10,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "dark1-1.0.7.rfm1"
  },
  {
   "id": "darkfunkdurcalsynt",
@@ -1987,8 +2047,8 @@
   "hub": "darkfunkdurcalsynt",
   "date": "2026-12-02",
   "chip": "new",
-  "installs": 172,
-  "week": 16,
+  "installs": 175,
+  "week": 19,
   "kind": "groove"
  },
  {
@@ -2023,9 +2083,10 @@
   "minMhzPackage": "503686c36e4fe083",
   "date": "2026-12-05",
   "chip": "new",
-  "installs": 138,
-  "week": 46,
-  "kind": "synth"
+  "installs": 140,
+  "week": 35,
+  "kind": "synth",
+  "rfm1": "davidschoirs-0.1.0.rfm1"
  },
  {
   "id": "dayvx",
@@ -2090,9 +2151,11 @@
   "hub": "delrio",
   "date": "2026-12-27",
   "chip": "new",
-  "installs": 149,
+  "installs": 152,
+  "week": 3,
   "stars": 4,
-  "kind": "drums"
+  "kind": "drums",
+  "rfm1": "delrio-1.0.1.rfm1"
  },
  {
   "id": "demake",
@@ -2106,10 +2169,11 @@
   "hub": "demake",
   "date": "2026-12-14",
   "chip": "new",
-  "installs": 839,
-  "week": 103,
+  "installs": 853,
+  "week": 98,
   "stars": 7,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "demake-1.0.0.rfm1"
  },
  {
   "id": "desertisland",
@@ -2139,7 +2203,10 @@
   "minMhzPackage": "3ad2e6f30664905e",
   "date": "2026-12-14",
   "chip": "new",
-  "kind": "synth"
+  "installs": 2,
+  "week": 2,
+  "kind": "synth",
+  "rfm1": "deviant-0.6.rfm1"
  },
  {
   "id": "dfdacidengine",
@@ -2155,8 +2222,8 @@
   "minMhzPackage": "64bac5edfb1bdaa3",
   "date": "2026-12-02",
   "chip": "new",
-  "installs": 267,
-  "week": 59,
+  "installs": 271,
+  "week": 53,
   "stars": 2,
   "kind": "synth"
  },
@@ -2210,7 +2277,8 @@
   "chip": "new",
   "installs": 15,
   "stars": 5,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "doublerainbow-1.3.rfm1"
  },
  {
   "id": "dp3oyb",
@@ -2255,7 +2323,8 @@
   "chip": "old",
   "installs": 208,
   "stars": 5,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "drift-1.1.1.rfm1"
  },
  {
   "id": "driftland",
@@ -2303,8 +2372,8 @@
   "date": "2026-12-28",
   "chip": "new",
   "installs": 101,
-  "week": 7,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "drne-1.1.rfm1"
  },
  {
   "id": "drumlab",
@@ -2318,10 +2387,11 @@
   "hub": "drumlab",
   "date": "2026-11-14",
   "chip": "new",
-  "installs": 277,
-  "week": 45,
+  "installs": 287,
+  "week": 50,
   "stars": 8,
-  "kind": "drums"
+  "kind": "drums",
+  "rfm1": "drumlab-0.1.3-beta.rfm1"
  },
  {
   "id": "dub",
@@ -2337,10 +2407,11 @@
   "minMhzPackage": "1745bbdb604654cf",
   "date": "2026-12-09",
   "chip": "new",
-  "installs": 2793,
-  "week": 329,
+  "installs": 2842,
+  "week": 315,
   "stars": 57,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "dub-1.6.2.rfm1"
  },
  {
   "id": "dubbox",
@@ -2372,10 +2443,11 @@
   "minMhzPackage": "0a2a2b6269da8cf6",
   "date": "2026-12-20",
   "chip": "new",
-  "installs": 304,
+  "installs": 320,
   "week": 84,
   "stars": 8,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "dubplate-0.9.4.rfm1"
  },
  {
   "id": "dubstation",
@@ -2394,19 +2466,19 @@
  {
   "id": "duell",
   "name": "DUELL",
-  "version": "1.7.2",
+  "version": "1.7.3",
   "author": "OSCILL/R",
   "license": "GPL-3.0",
   "about": "A multimorphing bitimbral synthesizer: two complete parts, three ways to play them together, and a morph that glides between two versions of every sound.",
   "repo": "https://github.com/oscillr/DUELL",
-  "package": "https://thefirmwarehub.com/fw/duell-1.7.2.fwsc",
+  "package": "https://thefirmwarehub.com/fw/duell-1.7.3.fwsc",
   "hub": "duell",
   "date": "2026-12-31",
   "chip": "new",
-  "installs": 192,
-  "week": 4,
+  "installs": 188,
   "stars": 26,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "duell-1.5.6.rfm1"
  },
  {
   "id": "dungeontracker",
@@ -2422,7 +2494,8 @@
   "chip": "old",
   "installs": 42,
   "stars": 1,
-  "kind": "tracker"
+  "kind": "tracker",
+  "rfm1": "dungeontracker-1.5.rfm1"
  },
  {
   "id": "dwgs8000",
@@ -2438,8 +2511,8 @@
   "minMhzPackage": "256c170300286650",
   "date": "2026-12-18",
   "chip": "new",
-  "installs": 73,
-  "week": 8,
+  "installs": 74,
+  "week": 3,
   "stars": 16,
   "kind": "synth"
  },
@@ -2455,10 +2528,11 @@
   "hub": "dx747",
   "date": "2026-11-06",
   "chip": "any",
-  "installs": 120,
-  "week": 17,
-  "stars": 6,
-  "kind": "synth"
+  "installs": 124,
+  "week": 21,
+  "stars": 7,
+  "kind": "synth",
+  "rfm1": "dx747-0.1.rfm1"
  },
  {
   "id": "eartraining",
@@ -2489,10 +2563,11 @@
   "minMhzPackage": "d536bce30b1fd572",
   "date": "2026-11-17",
   "chip": "new",
-  "installs": 714,
-  "week": 75,
+  "installs": 725,
+  "week": 70,
   "stars": 31,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "echofield-0.2.15.rfm1"
  },
  {
   "id": "electrosix",
@@ -2524,10 +2599,11 @@
   "hub": "elixir",
   "date": "2026-12-03",
   "chip": "new",
-  "installs": 496,
-  "week": 61,
-  "stars": 27,
-  "kind": "drums"
+  "installs": 497,
+  "week": 52,
+  "stars": 28,
+  "kind": "drums",
+  "rfm1": "elixir-1.7.1.rfm1"
  },
  {
   "id": "emb",
@@ -2560,7 +2636,8 @@
   "date": "2026-11-04",
   "chip": "old",
   "stars": 2,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "emeraldym-1.0.12.rfm1"
  },
  {
   "id": "estampie",
@@ -2594,9 +2671,10 @@
   "minMhzPackage": "dac9403a1c9275fc",
   "date": "2026-12-11",
   "chip": "new",
-  "installs": 134,
-  "week": 33,
-  "kind": "synth"
+  "installs": 138,
+  "week": 37,
+  "kind": "synth",
+  "rfm1": "estela-1.1.1.rfm1"
  },
  {
   "id": "etch",
@@ -2612,7 +2690,8 @@
   "chip": "any",
   "installs": 116,
   "stars": 10,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "etch-1.88.rfm1"
  },
  {
   "id": "ether",
@@ -2629,7 +2708,7 @@
   "date": "2026-12-15",
   "chip": "new",
   "installs": 91,
-  "week": 19,
+  "week": 13,
   "stars": 1,
   "kind": "synth"
  },
@@ -2664,7 +2743,8 @@
   "chip": "new",
   "installs": 72,
   "stars": 4,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "evilgenius-0.1.4.rfm1"
  },
  {
   "id": "fadedsignal",
@@ -2680,8 +2760,8 @@
   "minMhzPackage": "150a94765ebbc082",
   "date": "2026-12-03",
   "chip": "new",
-  "installs": 457,
-  "week": 108,
+  "installs": 474,
+  "week": 107,
   "stars": 3,
   "kind": "synth"
  },
@@ -2697,8 +2777,8 @@
   "hub": "fart",
   "date": "2026-10-23",
   "chip": "old",
-  "installs": 2231,
-  "week": 295,
+  "installs": 2279,
+  "week": 252,
   "stars": 28,
   "kind": "other"
  },
@@ -2749,7 +2829,8 @@
   "chip": "new",
   "installs": 31,
   "stars": 5,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "fiendbox-1.0.rfm1"
  },
  {
   "id": "fikhs",
@@ -2765,10 +2846,11 @@
   "minMhzPackage": "525c6f02e9e22bc8",
   "date": "2026-12-12",
   "chip": "new",
-  "installs": 228,
-  "week": 44,
+  "installs": 234,
+  "week": 43,
   "stars": 5,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "fikhs-0.5.0.rfm1"
  },
  {
   "id": "fimba",
@@ -2785,10 +2867,11 @@
   "minMhzPackage": "c77036f22fb85a09",
   "date": "2026-11-09",
   "chip": "new",
-  "installs": 675,
-  "week": 45,
+  "installs": 678,
+  "week": 40,
   "stars": 24,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "fimba-0.7.0.rfm1"
  },
  {
   "id": "fingerpaint",
@@ -2804,7 +2887,8 @@
   "minMhzPackage": "0ba2f59fd9c5305e",
   "date": "2026-12-13",
   "chip": "new",
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "fingerpaint-1.4.rfm1"
  },
  {
   "id": "fizz",
@@ -2823,7 +2907,8 @@
   "installs": 69,
   "week": 6,
   "stars": 8,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "fizz-0.13.0.rfm1"
  },
  {
   "id": "flat20",
@@ -2841,7 +2926,8 @@
   "chip": "new",
   "installs": 67,
   "stars": 6,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "flat20-0.7.0.rfm1"
  },
  {
   "id": "floor",
@@ -2892,8 +2978,8 @@
   "minMhzPackage": "f3a1229b4176de90",
   "date": "2026-12-30",
   "chip": "new",
-  "installs": 1504,
-  "week": 130,
+  "installs": 1532,
+  "week": 139,
   "stars": 29,
   "kind": "synth"
  },
@@ -2909,10 +2995,11 @@
   "hub": "fm1800",
   "date": "2026-11-20",
   "chip": "new",
-  "installs": 156,
-  "week": 15,
+  "installs": 162,
+  "week": 12,
   "stars": 1,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "fm1800-0.12.5.rfm1"
  },
  {
   "id": "fm1again",
@@ -2930,7 +3017,8 @@
   "chip": "new",
   "installs": 42,
   "stars": 2,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "fm1again-1.0.7.rfm1"
  },
  {
   "id": "fm1amy",
@@ -2962,10 +3050,11 @@
   "minMhzPackage": "b5fb87460a01cd5d",
   "date": "2026-12-21",
   "chip": "new",
-  "installs": 691,
-  "week": 158,
+  "installs": 707,
+  "week": 132,
   "stars": 15,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "chimeravocal-1.1.1.rfm1"
  },
  {
   "id": "fm1dark",
@@ -2981,8 +3070,8 @@
   "minMhzPackage": "1e49b6e4991f60da",
   "date": "2026-12-11",
   "chip": "new",
-  "installs": 214,
-  "week": 47,
+  "installs": 219,
+  "week": 44,
   "stars": 3,
   "kind": "synth"
  },
@@ -2998,10 +3087,11 @@
   "hub": "fm1dock",
   "date": "2026-12-25",
   "chip": "new",
-  "installs": 1453,
-  "week": 183,
-  "stars": 102,
-  "kind": "synth"
+  "installs": 1484,
+  "week": 189,
+  "stars": 106,
+  "kind": "synth",
+  "rfm1": "fm1dock-1.1.3.rfm1"
  },
  {
   "id": "fm1doom",
@@ -3027,7 +3117,8 @@
   "chip": "new",
   "installs": 121,
   "stars": 17,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "fm1gm-1.2.0.rfm1"
  },
  {
   "id": "fm1gta",
@@ -3043,7 +3134,8 @@
   "chip": "new",
   "installs": 10,
   "stars": 1,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "fm1gta-0.7.0.rfm1"
  },
  {
   "id": "fm1gtamultiplayer",
@@ -3059,7 +3151,8 @@
   "chip": "new",
   "installs": 15,
   "stars": 3,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "fm1gtamultiplayer-0.2.2.rfm1"
  },
  {
   "id": "fm1hero",
@@ -3073,10 +3166,11 @@
   "hub": "fm1hero",
   "date": "2026-11-26",
   "chip": "new",
-  "installs": 111,
-  "week": 18,
+  "installs": 108,
+  "week": 15,
   "stars": 1,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "fm1hero-0.2.rfm1"
  },
  {
   "id": "fm1midimania",
@@ -3157,8 +3251,8 @@
   "minMhzPackage": "32e7a4f81684b4a8",
   "date": "2026-12-14",
   "chip": "new",
-  "installs": 82,
-  "week": 5,
+  "installs": 84,
+  "week": 2,
   "stars": 4,
   "kind": "groove"
  },
@@ -3178,7 +3272,8 @@
   "chip": "new",
   "installs": 19,
   "stars": 8,
-  "kind": "tracker"
+  "kind": "tracker",
+  "rfm1": "trax-0.9.6.rfm1"
  },
  {
   "id": "fm1yoga",
@@ -3210,7 +3305,8 @@
   "date": "2026-11-27",
   "chip": "new",
   "stars": 2,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "fm1zx-1.3.0.rfm1"
  },
  {
   "id": "fm2000",
@@ -3260,7 +3356,8 @@
   "date": "2026-11-20",
   "chip": "new",
   "installs": 9,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "fmav1-0.6.4.rfm1"
  },
  {
   "id": "fmdj",
@@ -3289,10 +3386,11 @@
   "hub": "fmel",
   "date": "2026-11-10",
   "chip": "new",
-  "installs": 813,
-  "week": 89,
+  "installs": 822,
+  "week": 81,
   "stars": 13,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "fmel1-1.3.rfm1"
  },
  {
   "id": "fmfam",
@@ -3306,8 +3404,8 @@
   "hub": "fmfam",
   "date": "2026-11-12",
   "chip": "new",
-  "installs": 101,
-  "week": 12,
+  "installs": 103,
+  "week": 2,
   "stars": 9,
   "kind": "groove"
  },
@@ -3323,10 +3421,11 @@
   "hub": "fmini",
   "date": "2026-12-28",
   "chip": "new",
-  "installs": 8327,
-  "week": 971,
-  "stars": 71,
-  "kind": "synth"
+  "installs": 8455,
+  "week": 926,
+  "stars": 73,
+  "kind": "synth",
+  "rfm1": "fmini-2.6.0.rfm1"
  },
  {
   "id": "fmini1pro",
@@ -3341,7 +3440,7 @@
   "date": "2026-12-15",
   "chip": "new",
   "installs": 184,
-  "week": 72,
+  "week": 58,
   "stars": 7,
   "kind": "synth"
  },
@@ -3359,7 +3458,8 @@
   "chip": "new",
   "installs": 7,
   "stars": 1,
-  "kind": "drums"
+  "kind": "drums",
+  "rfm1": "fmkick-0.5.1.rfm1"
  },
  {
   "id": "fmlab",
@@ -3374,7 +3474,8 @@
   "date": "2026-11-15",
   "chip": "new",
   "stars": 33,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "fmlab-1.4.0.rfm1"
  },
  {
   "id": "fmlarynx",
@@ -3391,7 +3492,8 @@
   "date": "2026-11-15",
   "chip": "new",
   "stars": 2,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "fmlarynx-0.4.2.rfm1"
  },
  {
   "id": "fmloop",
@@ -3442,7 +3544,8 @@
   "installs": 46,
   "week": 3,
   "stars": 4,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "fmpc3000-0.1.1.rfm1"
  },
  {
   "id": "fmtron",
@@ -3470,7 +3573,8 @@
   "hub": "fmy262",
   "date": "2026-11-25",
   "chip": "new",
-  "kind": "tracker"
+  "kind": "tracker",
+  "rfm1": "fmy262-0.8.3.rfm1"
  },
  {
   "id": "fntsmg1",
@@ -3487,7 +3591,7 @@
   "date": "2026-12-16",
   "chip": "any",
   "installs": 14,
-  "week": 9,
+  "week": 4,
   "stars": 5,
   "kind": "groove"
  },
@@ -3520,10 +3624,11 @@
   "hub": "fomni",
   "date": "2026-12-30",
   "chip": "new",
-  "installs": 1461,
-  "week": 147,
-  "stars": 95,
-  "kind": "chords"
+  "installs": 1484,
+  "week": 141,
+  "stars": 96,
+  "kind": "chords",
+  "rfm1": "fomni-0.5.1.rfm1"
  },
  {
   "id": "fractalscope",
@@ -3539,7 +3644,8 @@
   "chip": "new",
   "installs": 5,
   "stars": 2,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "fractalscope-3.1.rfm1"
  },
  {
   "id": "frasil",
@@ -3555,10 +3661,11 @@
   "minMhzPackage": "957e9ee83e6293a7",
   "date": "2026-12-08",
   "chip": "new",
-  "installs": 4934,
-  "week": 598,
+  "installs": 4999,
+  "week": 562,
   "stars": 33,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "frasil-3.5.rfm1"
  },
  {
   "id": "freitakt",
@@ -3572,25 +3679,26 @@
   "hub": "freitakt",
   "date": "2026-12-30",
   "chip": "new",
-  "installs": 145,
-  "week": 19,
+  "installs": 148,
+  "week": 16,
   "stars": 3,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "freitakt-1.1.0.rfm1"
  },
  {
   "id": "frodhes",
   "name": "Frodhes",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "author": "Leonardo Mirabal",
   "license": "GPL-3.0",
   "about": "A Rhodes electric piano, physically modelled, no samples: four piano types, compressor, drive, tremolo or wah, phaser, chorus, delay and reverb, tap tempo, MIDI clock, scales and presets. Built on Dinghy.",
   "repo": "https://github.com/leonardoMirabal/frodhes",
-  "package": "https://thefirmwarehub.com/fw/frodhes-1.0.3.fwsc",
+  "package": "https://thefirmwarehub.com/fw/frodhes-1.0.4.fwsc",
   "hub": "frodhes",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "chip": "new",
-  "installs": 520,
-  "week": 52,
+  "installs": 524,
+  "week": 47,
   "stars": 22,
   "kind": "synth"
  },
@@ -3608,8 +3716,8 @@
   "minMhzPackage": "d4efc1ad024d1f82",
   "date": "2026-12-25",
   "chip": "new",
-  "installs": 41,
-  "week": 12,
+  "installs": 44,
+  "week": 11,
   "stars": 4,
   "kind": "groove"
  },
@@ -3626,10 +3734,11 @@
   "hub": "fumi",
   "date": "2026-11-18",
   "chip": "new",
-  "installs": 568,
-  "week": 63,
+  "installs": 575,
+  "week": 58,
   "stars": 23,
-  "kind": "chords"
+  "kind": "chords",
+  "rfm1": "fumi-1.1.1.rfm1"
  },
  {
   "id": "gabare",
@@ -3643,7 +3752,8 @@
   "hub": "gabare",
   "date": "2026-12-09",
   "chip": "new",
-  "installs": 4,
+  "installs": 6,
+  "week": 2,
   "stars": 1,
   "kind": "tracker"
  },
@@ -3659,10 +3769,11 @@
   "hub": "gabberkix",
   "date": "2026-11-25",
   "chip": "new",
-  "installs": 268,
-  "week": 73,
+  "installs": 275,
+  "week": 70,
   "stars": 3,
-  "kind": "drums"
+  "kind": "drums",
+  "rfm1": "gabberkix-1.1.0.rfm1"
  },
  {
   "id": "gammawave",
@@ -3678,7 +3789,8 @@
   "chip": "old",
   "installs": 143,
   "stars": 11,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "gammawave-1.2.1-GW.rfm1"
  },
  {
   "id": "gargoyle",
@@ -3694,10 +3806,11 @@
   "minMhzPackage": "b153fdbb282ccebc",
   "date": "2026-12-12",
   "chip": "new",
-  "installs": 105,
-  "week": 32,
+  "installs": 113,
+  "week": 33,
   "stars": 1,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "gargoyle-0.2.0.rfm1"
  },
  {
   "id": "gator",
@@ -3713,7 +3826,8 @@
   "chip": "old",
   "installs": 29,
   "stars": 8,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "gator-0.6.rfm1"
  },
  {
   "id": "gener8",
@@ -3763,7 +3877,8 @@
   "date": "2026-12-20",
   "chip": "new",
   "installs": 1,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "geomeusic-1.2.1.rfm1"
  },
  {
   "id": "ghoulbox",
@@ -3780,10 +3895,11 @@
   "minMhzPackage": "306b95a341a49f90",
   "date": "2026-11-26",
   "chip": "new",
-  "installs": 3365,
-  "week": 298,
+  "installs": 3397,
+  "week": 282,
   "stars": 110,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "ghoulbox-2.4.1.rfm1"
  },
  {
   "id": "gio",
@@ -3801,7 +3917,8 @@
   "chip": "new",
   "installs": 14,
   "stars": 2,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "gio-0.3.1-beta.rfm1"
  },
  {
   "id": "glitch",
@@ -3816,8 +3933,8 @@
   "date": "2026-11-15",
   "chip": "new",
   "installs": 129,
-  "week": 6,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "glitch-2.0.2.rfm1"
  },
  {
   "id": "glyphboxfm1pocket",
@@ -3832,7 +3949,8 @@
   "date": "2026-12-03",
   "chip": "new",
   "stars": 1,
-  "kind": "tracker"
+  "kind": "tracker",
+  "rfm1": "glyphboxfm1pocket-0.3.rfm1"
  },
  {
   "id": "gm1",
@@ -3848,7 +3966,8 @@
   "chip": "new",
   "installs": 32,
   "stars": 1,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "gm1-0.6.1.rfm1"
  },
  {
   "id": "golana",
@@ -3864,7 +3983,8 @@
   "chip": "old",
   "installs": 425,
   "stars": 14,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "golana-1.3.rfm1"
  },
  {
   "id": "golanadz",
@@ -3898,7 +4018,8 @@
   "chip": "new",
   "installs": 20,
   "stars": 3,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "golf-1.0.rfm1"
  },
  {
   "id": "grainpiano",
@@ -3914,10 +4035,11 @@
   "minMhzPackage": "ea346bc47897136d",
   "date": "2026-12-17",
   "chip": "new",
-  "installs": 355,
-  "week": 74,
+  "installs": 362,
+  "week": 70,
   "stars": 3,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "grain_piano-1.7.0.rfm1"
  },
  {
   "id": "granular1",
@@ -3934,7 +4056,7 @@
   "date": "2026-12-20",
   "chip": "new",
   "installs": 99,
-  "week": 33,
+  "week": 17,
   "kind": "synth"
  },
  {
@@ -3949,10 +4071,11 @@
   "hub": "grimm",
   "date": "2026-11-30",
   "chip": "new",
-  "installs": 4624,
-  "week": 538,
+  "installs": 4693,
+  "week": 497,
   "stars": 78,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "grimm-3.0.rfm1"
  },
  {
   "id": "guitchordi",
@@ -3967,9 +4090,10 @@
   "date": "2026-10-26",
   "chip": "old",
   "installs": 150,
-  "week": 11,
+  "week": 6,
   "stars": 4,
-  "kind": "chords"
+  "kind": "chords",
+  "rfm1": "guitchordi-0.1.0-beta.1.rfm1"
  },
  {
   "id": "guru600",
@@ -3983,10 +4107,11 @@
   "hub": "guru600",
   "date": "2026-12-31",
   "chip": "new",
-  "installs": 873,
-  "week": 46,
-  "stars": 21,
-  "kind": "synth"
+  "installs": 894,
+  "week": 62,
+  "stars": 22,
+  "kind": "synth",
+  "rfm1": "guru600-1.9.0.rfm1"
  },
  {
   "id": "gwaan1",
@@ -4017,10 +4142,11 @@
   "hub": "h1",
   "date": "2026-11-27",
   "chip": "new",
-  "installs": 4824,
-  "week": 1166,
-  "stars": 82,
-  "kind": "synth"
+  "installs": 4968,
+  "week": 1075,
+  "stars": 84,
+  "kind": "synth",
+  "rfm1": "h1-0.4.0.rfm1"
  },
  {
   "id": "hadal1",
@@ -4036,10 +4162,11 @@
   "minMhzPackage": "579917ffb03b5b75",
   "date": "2026-11-15",
   "chip": "new",
-  "installs": 828,
-  "week": 129,
+  "installs": 852,
+  "week": 128,
   "stars": 7,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "hadal1-1.0.1.rfm1"
  },
  {
   "id": "hakke",
@@ -4053,8 +4180,8 @@
   "hub": "hakke",
   "date": "2026-12-17",
   "chip": "new",
-  "installs": 132,
-  "week": 63,
+  "installs": 138,
+  "week": 52,
   "kind": "groove"
  },
  {
@@ -4087,7 +4214,8 @@
   "chip": "new",
   "installs": 44,
   "stars": 1,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "hawkchua-2.1.9.rfm1"
  },
  {
   "id": "helios",
@@ -4102,7 +4230,8 @@
   "date": "2026-12-24",
   "chip": "new",
   "installs": 6,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "helios-1.1.rfm1"
  },
  {
   "id": "hera",
@@ -4136,8 +4265,8 @@
   "minMhzPackage": "493b5ff691226529",
   "date": "2026-12-20",
   "chip": "new",
-  "installs": 131,
-  "week": 70,
+  "installs": 133,
+  "week": 51,
   "stars": 1,
   "kind": "synth"
  },
@@ -4154,10 +4283,11 @@
   "hub": "hortator",
   "date": "2026-11-03",
   "chip": "new",
-  "installs": 1503,
-  "week": 118,
-  "stars": 91,
-  "kind": "drums"
+  "installs": 1521,
+  "week": 111,
+  "stars": 92,
+  "kind": "drums",
+  "rfm1": "hortator-1.0.1.rfm1"
  },
  {
   "id": "hortator-bt",
@@ -4173,7 +4303,7 @@
   "chip": "new",
   "installs": 180,
   "week": 17,
-  "stars": 91,
+  "stars": 92,
   "kind": "drums"
  },
  {
@@ -4189,9 +4319,9 @@
   "date": "2026-11-10",
   "chip": "old",
   "installs": 21,
-  "week": 5,
   "stars": 1,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "hungrytravis-797.rfm1"
  },
  {
   "id": "hv30390saciddreambox",
@@ -4205,8 +4335,8 @@
   "hub": "hv30390saciddreambox",
   "date": "2026-12-14",
   "chip": "new",
-  "installs": 289,
-  "week": 72,
+  "installs": 297,
+  "week": 69,
   "stars": 1,
   "kind": "synth"
  },
@@ -4224,10 +4354,11 @@
   "minMhzPackage": "554af37a017c55a0",
   "date": "2026-12-06",
   "chip": "new",
-  "installs": 1915,
-  "week": 160,
+  "installs": 1932,
+  "week": 157,
   "stars": 38,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "hyp1-1.5.54.rfm1"
  },
  {
   "id": "idmachinepulse",
@@ -4259,7 +4390,8 @@
   "date": "2026-12-24",
   "chip": "new",
   "stars": 65,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "infekt-1.19.8.rfm1"
  },
  {
   "id": "insertcoin",
@@ -4343,10 +4475,11 @@
   "minMhzPackage": "4111f8e9b2019ba4",
   "date": "2026-11-09",
   "chip": "new",
-  "installs": 728,
-  "week": 88,
+  "installs": 738,
+  "week": 84,
   "stars": 19,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "jamtrack-0.2.3.rfm1"
  },
  {
   "id": "jangada",
@@ -4363,7 +4496,8 @@
   "chip": "old",
   "installs": 133,
   "stars": 43,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "jangada-1.0.1.rfm1"
  },
  {
   "id": "jazzy",
@@ -4378,7 +4512,7 @@
   "date": "2026-12-09",
   "chip": "new",
   "installs": 33,
-  "stars": 13,
+  "stars": 14,
   "kind": "groove"
  },
  {
@@ -4395,7 +4529,8 @@
   "chip": "any",
   "installs": 32,
   "stars": 1,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "jekyllhyde-1.0.1.rfm1"
  },
  {
   "id": "jiant",
@@ -4405,14 +4540,15 @@
   "license": "GPL-3.0",
   "about": "A bio-synthetic groovebox: six tracks drawn as living beings, eight engines (FM6 with Dexed, analog, phase, voice), mutating macros and SLOOP's song mode. Still in development.",
   "repo": "https://github.com/juanjiant-bit/JIANT",
-  "package": "https://thefirmwarehub.com/fw/jiant-V10.9.62+de6e4e32.fwsc",
+  "package": "https://thefirmwarehub.com/fw/jiant-V10.9.62+343fe4ba.fwsc",
   "hub": "jiant",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "chip": "new",
-  "installs": 19385,
-  "week": 2144,
-  "stars": 332,
-  "kind": "groove"
+  "installs": 19644,
+  "week": 2003,
+  "stars": 333,
+  "kind": "groove",
+  "rfm1": "jiant-10.9.07.rfm1"
  },
  {
   "id": "jp8103fp",
@@ -4457,7 +4593,8 @@
   "date": "2026-12-09",
   "chip": "new",
   "installs": 32,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "kalk-0.8.1.rfm1"
  },
  {
   "id": "karma",
@@ -4471,10 +4608,11 @@
   "hub": "karma",
   "date": "2026-12-30",
   "chip": "new",
-  "installs": 1302,
-  "week": 147,
-  "stars": 35,
-  "kind": "groove"
+  "installs": 1332,
+  "week": 159,
+  "stars": 36,
+  "kind": "groove",
+  "rfm1": "karma-3.1.6.rfm1"
  },
  {
   "id": "kawa",
@@ -4488,10 +4626,11 @@
   "hub": "kawa",
   "date": "2026-11-09",
   "chip": "new",
-  "installs": 375,
-  "week": 8,
+  "installs": 376,
+  "week": 9,
   "stars": 21,
-  "kind": "tracker"
+  "kind": "tracker",
+  "rfm1": "kawa-0.9.rfm1"
  },
  {
   "id": "keystepone",
@@ -4566,8 +4705,8 @@
   "hub": "kitten",
   "date": "2026-12-07",
   "chip": "new",
-  "installs": 354,
-  "week": 54,
+  "installs": 361,
+  "week": 52,
   "stars": 8,
   "kind": "groove"
  },
@@ -4585,7 +4724,8 @@
   "chip": "new",
   "installs": 27,
   "stars": 8,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "kittenrack-1.5.1.rfm1"
  },
  {
   "id": "klpdarkvave",
@@ -4619,7 +4759,8 @@
   "date": "2026-12-05",
   "chip": "new",
   "installs": 5,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "klpmusicbank-1.2.1.rfm1"
  },
  {
   "id": "kriechstrom",
@@ -4635,8 +4776,8 @@
   "minMhzPackage": "f8b50456dc51f9c6",
   "date": "2026-12-12",
   "chip": "new",
-  "installs": 65,
-  "week": 3,
+  "installs": 67,
+  "week": 5,
   "stars": 2,
   "kind": "groove"
  },
@@ -4656,7 +4797,8 @@
   "chip": "new",
   "installs": 5,
   "stars": 1,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "kris_jangle-0.18.rfm1"
  },
  {
   "id": "kubyzbreaker",
@@ -4703,10 +4845,11 @@
   "hub": "kwasub",
   "date": "2026-12-25",
   "chip": "new",
-  "installs": 1484,
-  "week": 227,
+  "installs": 1517,
+  "week": 220,
   "stars": 8,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "kwasub-1.1.03.rfm1"
  },
  {
   "id": "lezvie",
@@ -4752,10 +4895,11 @@
   "hub": "loafbreaker",
   "date": "2026-12-26",
   "chip": "new",
-  "installs": 2332,
-  "week": 454,
+  "installs": 2401,
+  "week": 435,
   "stars": 23,
-  "kind": "drums"
+  "kind": "drums",
+  "rfm1": "loafbreaker-0.9.137.rfm1"
  },
  {
   "id": "lofm1",
@@ -4771,7 +4915,8 @@
   "chip": "new",
   "installs": 28,
   "stars": 2,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "lofm1-0.4.0.rfm1"
  },
  {
   "id": "loom",
@@ -4786,8 +4931,9 @@
   "date": "2026-12-31",
   "chip": "new",
   "installs": 2583,
-  "stars": 204,
-  "kind": "groove"
+  "stars": 208,
+  "kind": "groove",
+  "rfm1": "loom-0.41.rfm1"
  },
  {
   "id": "loomfm1",
@@ -4801,8 +4947,8 @@
   "hub": "loomfm1",
   "date": "2026-12-23",
   "chip": "new",
-  "installs": 81,
-  "week": 14,
+  "installs": 84,
+  "week": 17,
   "stars": 5,
   "kind": "groove"
  },
@@ -4852,7 +4998,8 @@
   "date": "2026-12-25",
   "chip": "new",
   "stars": 7,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "lrry-0.3.1-beta.rfm1"
  },
  {
   "id": "lucidtape",
@@ -4867,7 +5014,6 @@
   "date": "2026-12-15",
   "chip": "new",
   "installs": 94,
-  "week": 7,
   "stars": 1,
   "kind": "groove"
  },
@@ -4940,7 +5086,8 @@
   "chip": "old",
   "installs": 290,
   "stars": 27,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "maku-1.0.rfm1"
  },
  {
   "id": "manifold",
@@ -4956,8 +5103,8 @@
   "minMhzPackage": "f95c7a49172cb962",
   "date": "2026-12-20",
   "chip": "new",
-  "installs": 207,
-  "week": 53,
+  "installs": 206,
+  "week": 38,
   "stars": 7,
   "kind": "synth"
  },
@@ -4983,20 +5130,21 @@
  {
   "id": "matryoshka",
   "name": "Matryoshka",
-  "version": "1.47.0",
+  "version": "1.49.0",
   "author": "glvno",
   "license": "GPL-3.0",
   "about": "A modular synth you patch in the browser: modules (oscillators, filters, envelopes, delays) nest into assemblies you save and reuse, and the patch plays on the FM-1, polyphonic with a Voicing module.",
   "repo": "https://github.com/glvno/matryoshka",
-  "package": "https://thefirmwarehub.com/fw/matryoshka-1.47.0.fwsc",
+  "package": "https://thefirmwarehub.com/fw/matryoshka-1.49.0.fwsc",
   "hub": "matryoshka",
   "minMhz": 80,
   "minMhzPackage": "2cbcdc5e61a622ff",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "chip": "new",
   "installs": 5,
   "stars": 17,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "matryoshka-1.44.0.rfm1"
  },
  {
   "id": "mb1",
@@ -5031,22 +5179,23 @@
   "chip": "old",
   "installs": 69,
   "stars": 7,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "mc1-1.2.0.rfm1"
  },
  {
   "id": "mdma",
   "name": "MDMA",
-  "version": "1.2.9",
+  "version": "1.3.0",
   "author": "mdmarinato",
   "license": "GPL-3.0",
   "about": "Performance firmware with six layers, four scenes per city and a 16-step drum sequencer.",
   "repo": "https://github.com/mdmarinato/MDMA",
-  "package": "https://thefirmwarehub.com/fw/mdma-1.2.9.fwsc",
+  "package": "https://thefirmwarehub.com/fw/mdma-1.3.0.fwsc",
   "hub": "mdma",
-  "date": "2026-12-28",
+  "date": "2026-12-31",
   "chip": "new",
-  "installs": 118,
-  "week": 58,
+  "installs": 119,
+  "week": 51,
   "stars": 2,
   "kind": "groove"
  },
@@ -5082,8 +5231,9 @@
   "date": "2026-11-02",
   "chip": "new",
   "installs": 3410,
-  "stars": 259,
-  "kind": "groove"
+  "stars": 262,
+  "kind": "groove",
+  "rfm1": "melodee-1.6.1.rfm1"
  },
  {
   "id": "memcard",
@@ -5099,8 +5249,8 @@
   "minMhzPackage": "4df63644483d54b3",
   "date": "2026-12-26",
   "chip": "new",
-  "installs": 590,
-  "week": 322,
+  "installs": 612,
+  "week": 268,
   "stars": 6,
   "kind": "groove"
  },
@@ -5152,7 +5302,8 @@
   "installs": 83,
   "week": 12,
   "stars": 2,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "mightyarcade-1.0.rfm1"
  },
  {
   "id": "mightyarp",
@@ -5168,7 +5319,8 @@
   "chip": "new",
   "installs": 14,
   "stars": 3,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "mightyarp-1.5.rfm1"
  },
  {
   "id": "mikufm",
@@ -5201,7 +5353,8 @@
   "chip": "new",
   "installs": 127,
   "stars": 7,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "min1-0.2.2.rfm1"
  },
  {
   "id": "minigrain",
@@ -5232,8 +5385,7 @@
   "minMhzPackage": "8a82c8e3c922bbee",
   "date": "2026-11-11",
   "chip": "new",
-  "installs": 40,
-  "week": 1,
+  "installs": 39,
   "stars": 3,
   "kind": "synth"
  },
@@ -5251,7 +5403,8 @@
   "chip": "old",
   "installs": 307,
   "stars": 7,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "minitone-1.0.5.rfm1"
  },
  {
   "id": "minolab",
@@ -5267,7 +5420,8 @@
   "chip": "new",
   "installs": 17,
   "stars": 1,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "minolab-0.3.rfm1"
  },
  {
   "id": "mnm1",
@@ -5282,8 +5436,9 @@
   "date": "2026-10-27",
   "chip": "old",
   "installs": 287,
-  "stars": 10,
-  "kind": "groove"
+  "stars": 11,
+  "kind": "groove",
+  "rfm1": "mnm1-1.0.1.rfm1"
  },
  {
   "id": "modelar",
@@ -5299,7 +5454,8 @@
   "chip": "old",
   "installs": 88,
   "stars": 1,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "modelar-0.3.rfm1"
  },
  {
   "id": "modular1",
@@ -5316,7 +5472,8 @@
   "date": "2026-10-14",
   "chip": "old",
   "stars": 4,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "modular1-1.0.3.rfm1"
  },
  {
   "id": "modularcompagnonfm1",
@@ -5331,7 +5488,8 @@
   "date": "2026-11-26",
   "chip": "new",
   "installs": 4,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "modularcompagnonfm1-0.9.3-beta.rfm1"
  },
  {
   "id": "modularkoi",
@@ -5347,7 +5505,8 @@
   "minMhzPackage": "078d8d01ed31bf01",
   "date": "2026-11-26",
   "chip": "new",
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "modularkoi-0.1.rfm1"
  },
  {
   "id": "modularlandscape",
@@ -5380,7 +5539,8 @@
   "chip": "new",
   "installs": 13,
   "stars": 8,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "modularone-0.4.3-beta.rfm1"
  },
  {
   "id": "monk",
@@ -5394,10 +5554,11 @@
   "hub": "monk",
   "date": "2026-11-05",
   "chip": "new",
-  "installs": 927,
-  "week": 145,
+  "installs": 941,
+  "week": 122,
   "stars": 16,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "monk-0.10.1.rfm1"
  },
  {
   "id": "mono2k",
@@ -5411,10 +5572,11 @@
   "hub": "mono2k",
   "date": "2026-11-20",
   "chip": "new",
-  "installs": 1406,
-  "week": 119,
-  "stars": 52,
-  "kind": "groove"
+  "installs": 1417,
+  "week": 113,
+  "stars": 53,
+  "kind": "groove",
+  "rfm1": "mono2k-1.13.rfm1"
  },
  {
   "id": "monodrone",
@@ -5430,8 +5592,8 @@
   "minMhzPackage": "96e2d8808030494a",
   "date": "2026-11-27",
   "chip": "new",
-  "installs": 666,
-  "week": 152,
+  "installs": 690,
+  "week": 142,
   "stars": 8,
   "kind": "synth"
  },
@@ -5467,7 +5629,8 @@
   "chip": "new",
   "installs": 22,
   "stars": 1,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "monsun-0.3.0.rfm1"
  },
  {
   "id": "mope1",
@@ -5485,7 +5648,8 @@
   "chip": "old",
   "installs": 87,
   "stars": 3,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "mope1-0.5.0.rfm1"
  },
  {
   "id": "morpheus",
@@ -5517,7 +5681,8 @@
   "hub": "morse",
   "date": "2026-11-18",
   "chip": "new",
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "morse-0.8.rfm1"
  },
  {
   "id": "moss1",
@@ -5533,8 +5698,8 @@
   "minMhzPackage": "326209ce609fb4ed",
   "date": "2026-11-14",
   "chip": "new",
-  "installs": 180,
-  "week": 14,
+  "installs": 185,
+  "week": 19,
   "stars": 1,
   "kind": "synth"
  },
@@ -5550,10 +5715,11 @@
   "hub": "mpyre",
   "date": "2026-11-10",
   "chip": "new",
-  "installs": 362,
-  "week": 49,
-  "stars": 33,
-  "kind": "groove"
+  "installs": 372,
+  "week": 51,
+  "stars": 34,
+  "kind": "groove",
+  "rfm1": "mpyre-1.0.3.rfm1"
  },
  {
   "id": "mtvave32",
@@ -5601,7 +5767,8 @@
   "chip": "new",
   "installs": 10,
   "stars": 1,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "mumble-0.1.1.rfm1"
  },
  {
   "id": "mutable",
@@ -5617,13 +5784,14 @@
   "minMhzPackage": "732081bd3a85aa4b",
   "date": "2026-12-10",
   "chip": "new",
-  "installs": 6236,
-  "week": 720,
-  "stars": 59,
+  "installs": 6341,
+  "week": 714,
+  "stars": 60,
   "kind": [
    "groove",
    "synth"
-  ]
+  ],
+  "rfm1": "mutabledreams-2.5.rfm1"
  },
  {
   "id": "mvance",
@@ -5637,10 +5805,11 @@
   "hub": "mvance",
   "date": "2026-12-29",
   "chip": "new",
-  "installs": 98,
-  "week": 22,
+  "installs": 97,
+  "week": 15,
   "stars": 15,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "mvance-4.6.rfm1"
  },
  {
   "id": "mvaneyard",
@@ -5669,10 +5838,11 @@
   "hub": "mvsynth2",
   "date": "2026-12-20",
   "chip": "new",
-  "installs": 351,
-  "week": 87,
-  "stars": 15,
-  "kind": "synth"
+  "installs": 356,
+  "week": 76,
+  "stars": 16,
+  "kind": "synth",
+  "rfm1": "mvsynth2-1.8.rfm1"
  },
  {
   "id": "nachtfahrt",
@@ -5688,10 +5858,11 @@
   "minMhzPackage": "0815ac61d3bcc639",
   "date": "2026-11-15",
   "chip": "new",
-  "installs": 2330,
-  "week": 264,
+  "installs": 2361,
+  "week": 240,
   "stars": 35,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "nachtfahrt-1.0.2.rfm1"
  },
  {
   "id": "nanofreak",
@@ -5769,8 +5940,8 @@
   "hub": "neon",
   "date": "2026-11-20",
   "chip": "new",
-  "installs": 401,
-  "week": 98,
+  "installs": 406,
+  "week": 84,
   "stars": 1,
   "kind": "groove"
  },
@@ -5788,10 +5959,11 @@
   "minMhzPackage": "4581021598813422",
   "date": "2026-12-13",
   "chip": "new",
-  "installs": 2777,
-  "week": 262,
+  "installs": 2807,
+  "week": 245,
   "stars": 35,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "niagaradrift-0.5.rfm1"
  },
  {
   "id": "nimb101",
@@ -5824,8 +5996,7 @@
   "minMhzPackage": "3633c4ff4955ab10",
   "date": "2026-11-02",
   "chip": "old",
-  "installs": 135,
-  "week": 1,
+  "installs": 134,
   "stars": 9,
   "kind": "other"
  },
@@ -5843,7 +6014,8 @@
   "chip": "new",
   "installs": 5,
   "stars": 2,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "noeulim-1.1.rfm1"
  },
  {
   "id": "noizdemons",
@@ -5909,10 +6081,11 @@
   "minMhzPackage": "2913c0b4ee653f44",
   "date": "2026-12-12",
   "chip": "new",
-  "installs": 546,
-  "week": 137,
+  "installs": 559,
+  "week": 124,
   "stars": 5,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "nyma-2.3.rfm1"
  },
  {
   "id": "obervave",
@@ -5926,10 +6099,11 @@
   "hub": "obervave",
   "date": "2026-12-31",
   "chip": "new",
-  "installs": 6698,
-  "week": 620,
-  "stars": 88,
-  "kind": "synth"
+  "installs": 6778,
+  "week": 586,
+  "stars": 89,
+  "kind": "synth",
+  "rfm1": "obervave-4.0.rfm1"
  },
  {
   "id": "obscuraline",
@@ -5944,7 +6118,8 @@
   "date": "2026-11-29",
   "chip": "new",
   "installs": 9,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "obscuraline-1.1.rfm1"
  },
  {
   "id": "obssynthfm1",
@@ -5962,7 +6137,8 @@
   "chip": "new",
   "installs": 2,
   "stars": 1,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "obssynth-0.2.0.rfm1"
  },
  {
   "id": "offworld",
@@ -5978,10 +6154,11 @@
   "minMhzPackage": "706fa581bef65e3f",
   "date": "2026-12-17",
   "chip": "new",
-  "installs": 1281,
-  "week": 298,
-  "stars": 47,
-  "kind": "synth"
+  "installs": 1331,
+  "week": 287,
+  "stars": 48,
+  "kind": "synth",
+  "rfm1": "offworld-0.7.0.rfm1"
  },
  {
   "id": "ogsynth",
@@ -6028,7 +6205,8 @@
   "date": "2026-11-18",
   "chip": "new",
   "installs": 5,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "opdream-1.2.3.rfm1"
  },
  {
   "id": "openvalive",
@@ -6059,7 +6237,8 @@
   "date": "2026-11-15",
   "chip": "new",
   "stars": 2,
-  "kind": "tracker"
+  "kind": "tracker",
+  "rfm1": "oplbendtracker-0.4.1.rfm1"
  },
  {
   "id": "opn1",
@@ -6090,7 +6269,8 @@
   "date": "2026-12-17",
   "chip": "new",
   "stars": 47,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "optimist-0.6.2.rfm1"
  },
  {
   "id": "orbit",
@@ -6105,10 +6285,11 @@
   "hub": "orbit",
   "date": "2026-11-04",
   "chip": "old",
-  "installs": 441,
-  "week": 15,
+  "installs": 438,
+  "week": 6,
   "stars": 46,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "orbit-1.0.0.rfm1"
  },
  {
   "id": "orbita",
@@ -6143,7 +6324,8 @@
   "chip": "new",
   "installs": 31,
   "stars": 10,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "organvave-1.1.0.rfm1"
  },
  {
   "id": "orgigs",
@@ -6158,7 +6340,8 @@
   "date": "2026-11-25",
   "chip": "new",
   "stars": 2,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "orgigs-1.5.rfm1"
  },
  {
   "id": "orrery",
@@ -6227,7 +6410,8 @@
   "chip": "new",
   "installs": 99,
   "stars": 16,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "patchwerk-1.0.3.rfm1"
  },
  {
   "id": "penumbra",
@@ -6243,10 +6427,11 @@
   "minMhzPackage": "e61ce0d515ce7de1",
   "date": "2026-11-30",
   "chip": "new",
-  "installs": 793,
-  "week": 76,
+  "installs": 800,
+  "week": 72,
   "stars": 3,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "penumbra-1.14.rfm1"
  },
  {
   "id": "perf1",
@@ -6262,10 +6447,11 @@
   "minMhzPackage": "3e15407ffdbc12b3",
   "date": "2026-11-25",
   "chip": "new",
-  "installs": 1650,
-  "week": 182,
+  "installs": 1677,
+  "week": 177,
   "stars": 25,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "perf1-1.1.0.rfm1"
  },
  {
   "id": "perilcrosser",
@@ -6280,7 +6466,8 @@
   "date": "2026-12-10",
   "chip": "new",
   "stars": 2,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "perilcrosser-1.1.0.rfm1"
  },
  {
   "id": "petal",
@@ -6326,7 +6513,7 @@
   "date": "2026-12-30",
   "chip": "new",
   "installs": 7,
-  "stars": 1,
+  "stars": 2,
   "kind": "groove"
  },
  {
@@ -6343,7 +6530,8 @@
   "chip": "old",
   "installs": 55,
   "stars": 10,
-  "kind": "drums"
+  "kind": "drums",
+  "rfm1": "pigeon-0.4.1.rfm1"
  },
  {
   "id": "pikovibe",
@@ -6360,6 +6548,7 @@
   "date": "2026-12-14",
   "chip": "new",
   "installs": 18,
+  "stars": 1,
   "kind": "drums"
  },
  {
@@ -6376,10 +6565,10 @@
   "minMhzPackage": "01b2b698aca38e2f",
   "date": "2026-11-27",
   "chip": "new",
-  "installs": 136,
-  "week": 2,
+  "installs": 134,
   "stars": 9,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "pingos1-1.0.2.rfm1"
  },
  {
   "id": "piterfly",
@@ -6438,10 +6627,11 @@
   "hub": "playloopfm",
   "date": "2026-12-29",
   "chip": "new",
-  "installs": 415,
-  "week": 73,
+  "installs": 418,
+  "week": 63,
   "stars": 15,
-  "kind": "drums"
+  "kind": "drums",
+  "rfm1": "playloopfm-2.5.5.rfm1"
  },
  {
   "id": "playroom",
@@ -6456,7 +6646,6 @@
   "date": "2026-12-14",
   "chip": "new",
   "installs": 18,
-  "week": 8,
   "stars": 3,
   "kind": "synth"
  },
@@ -6475,7 +6664,8 @@
   "date": "2026-11-26",
   "chip": "new",
   "stars": 1,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "plissken-0.35.rfm1"
  },
  {
   "id": "pocketband",
@@ -6505,10 +6695,11 @@
   "hub": "polly",
   "date": "2026-12-30",
   "chip": "new",
-  "installs": 145,
-  "week": 4,
+  "installs": 149,
+  "week": 8,
   "stars": 33,
-  "kind": "chords"
+  "kind": "chords",
+  "rfm1": "polly-0.7.rfm1"
  },
  {
   "id": "poly5",
@@ -6526,7 +6717,8 @@
   "chip": "new",
   "installs": 28,
   "stars": 2,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "poly5-1.4.rfm1"
  },
  {
   "id": "prism",
@@ -6560,7 +6752,8 @@
   "chip": "new",
   "installs": 24,
   "stars": 7,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "problem6-1.8.0.rfm1"
  },
  {
   "id": "ptfm",
@@ -6576,7 +6769,8 @@
   "chip": "new",
   "installs": 62,
   "stars": 14,
-  "kind": "tracker"
+  "kind": "tracker",
+  "rfm1": "ptfm-1.3.rfm1"
  },
  {
   "id": "pulhra",
@@ -6608,8 +6802,8 @@
   "minMhzPackage": "863c2ad4e697d0a1",
   "date": "2026-12-02",
   "chip": "new",
-  "installs": 149,
-  "week": 30,
+  "installs": 150,
+  "week": 21,
   "kind": "drums"
  },
  {
@@ -6628,9 +6822,10 @@
   "date": "2026-11-08",
   "chip": "new",
   "installs": 312,
-  "week": 15,
+  "week": 11,
   "stars": 13,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "purplemonkey-0.12.rfm1"
  },
  {
   "id": "pvox",
@@ -6644,10 +6839,11 @@
   "hub": "pvox",
   "date": "2026-12-01",
   "chip": "new",
-  "installs": 166,
-  "week": 21,
+  "installs": 168,
+  "week": 23,
   "stars": 3,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "pvox-1.3p-7869-fm1.rfm1"
  },
  {
   "id": "qc33",
@@ -6662,25 +6858,28 @@
   "date": "2026-12-12",
   "chip": "new",
   "stars": 1,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "qc33-0.1.5.rfm1"
  },
  {
   "id": "quantumgammawave",
   "name": "Quantum GammaWave",
-  "version": "3.6.25",
+  "version": "3.7.3",
   "author": "Guille Lauría",
   "license": "GPL-3.0",
   "about": "A six-track groovebox for the M-VAVE FM-1: nine engines and 273 sounds (analog, six-operator FM, wavetable, digital drums), a 64-step sequencer with probability and ratchets, song mode, scales and chords, a mod matrix and three FX buses, plus a browser emulator and a web editor.",
   "repo": "https://github.com/Guillel51/Quantum-GammaWave",
-  "package": "https://thefirmwarehub.com/fw/quantumgammawave-3.6.25.fwsc",
+  "package": "https://thefirmwarehub.com/fw/quantumgammawave-3.7.3.fwsc",
   "hub": "quantumgammawave",
   "minMhz": 80,
   "minMhzPackage": "f1b6a2d38bc7f7a5",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "chip": "new",
-  "installs": 48,
+  "installs": 50,
+  "week": 2,
   "stars": 10,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "quantumgammawave-4.1.0.rfm1"
  },
  {
   "id": "quartet",
@@ -6712,7 +6911,8 @@
   "chip": "new",
   "installs": 28,
   "stars": 4,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "quartz-0.11.rfm1"
  },
  {
   "id": "quest",
@@ -6728,9 +6928,10 @@
   "date": "2026-11-02",
   "chip": "old",
   "installs": 192,
-  "week": 9,
+  "week": 4,
   "stars": 15,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "fm1quest-43.rfm1"
  },
  {
   "id": "r10groove",
@@ -6744,10 +6945,11 @@
   "hub": "r10groove",
   "date": "2026-12-25",
   "chip": "new",
-  "installs": 40,
-  "week": 5,
+  "installs": 43,
+  "week": 8,
   "stars": 6,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "r10_groove-1.0.0.rfm1"
  },
  {
   "id": "radiotodrone",
@@ -6761,8 +6963,8 @@
   "hub": "radiotodrone",
   "date": "2026-12-30",
   "chip": "new",
-  "installs": 1059,
-  "week": 380,
+  "installs": 1110,
+  "week": 359,
   "stars": 13,
   "kind": "other"
  },
@@ -6781,10 +6983,11 @@
   "minMhzPackage": "b5225b39008ea28c",
   "date": "2026-12-25",
   "chip": "new",
-  "installs": 1867,
-  "week": 198,
+  "installs": 1898,
+  "week": 178,
   "stars": 38,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "rainbow-19.rfm1"
  },
  {
   "id": "rakt",
@@ -6816,8 +7019,7 @@
   "hub": "rambeaver",
   "date": "2026-11-11",
   "chip": "old",
-  "installs": 24,
-  "week": 3,
+  "installs": 21,
   "stars": 1,
   "kind": "other"
  },
@@ -6833,10 +7035,10 @@
   "hub": "rand",
   "date": "2026-12-17",
   "chip": "new",
-  "installs": 85,
-  "week": 3,
+  "installs": 82,
   "stars": 5,
-  "kind": "drums"
+  "kind": "drums",
+  "rfm1": "rand-1.3.0.rfm1"
  },
  {
   "id": "randomsleight",
@@ -6851,7 +7053,8 @@
   "date": "2026-12-10",
   "chip": "new",
   "installs": 22,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "randomsleight-0.2.rfm1"
  },
  {
   "id": "rave93",
@@ -6867,8 +7070,8 @@
   "minMhzPackage": "7734576bafc6cd8e",
   "date": "2026-12-18",
   "chip": "new",
-  "installs": 297,
-  "week": 179,
+  "installs": 320,
+  "week": 163,
   "stars": 2,
   "kind": "synth"
  },
@@ -6884,10 +7087,11 @@
   "hub": "ravefm2",
   "date": "2026-11-21",
   "chip": "new",
-  "installs": 273,
-  "week": 81,
+  "installs": 284,
+  "week": 79,
   "stars": 15,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "ravefm2-2.0.rfm1"
  },
  {
   "id": "ravel",
@@ -6901,10 +7105,11 @@
   "hub": "ravel",
   "date": "2026-12-14",
   "chip": "new",
-  "installs": 1218,
-  "week": 37,
+  "installs": 1225,
+  "week": 33,
   "stars": 43,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "ravel-1.50.0.rfm1"
  },
  {
   "id": "rdpno",
@@ -6935,7 +7140,9 @@
   "hub": "redoutable",
   "date": "2026-12-09",
   "chip": "new",
-  "kind": "groove"
+  "stars": 1,
+  "kind": "groove",
+  "rfm1": "redoutable-0.4.2.rfm1"
  },
  {
   "id": "reel1",
@@ -6965,10 +7172,10 @@
   "hub": "remotefm1",
   "date": "2026-12-05",
   "chip": "new",
-  "installs": 39,
-  "week": 3,
+  "installs": 36,
   "stars": 85,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "remotefm1-0.4.1.rfm1"
  },
  {
   "id": "rhinotiger",
@@ -6984,8 +7191,8 @@
   "minMhzPackage": "413e572cefe8be1c",
   "date": "2026-12-26",
   "chip": "new",
-  "installs": 450,
-  "week": 138,
+  "installs": 474,
+  "week": 134,
   "stars": 11,
   "kind": "synth"
  },
@@ -7001,8 +7208,9 @@
   "hub": "rhythmer",
   "date": "2026-11-07",
   "chip": "new",
-  "stars": 23,
-  "kind": "groove"
+  "stars": 24,
+  "kind": "groove",
+  "rfm1": "rhythmer-0.1.0-beta.2.rfm1"
  },
  {
   "id": "rhytmsec1",
@@ -7034,10 +7242,11 @@
   "minMhzPackage": "5b5ef0be13b184fb",
   "date": "2026-12-09",
   "chip": "new",
-  "installs": 259,
-  "week": 78,
+  "installs": 274,
+  "week": 81,
   "stars": 2,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "rickwright-0.16.rfm1"
  },
  {
   "id": "roboseq",
@@ -7051,7 +7260,8 @@
   "hub": "roboseq",
   "date": "2026-12-06",
   "chip": "new",
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "roboseq-0.1.2.rfm1"
  },
  {
   "id": "roosterbb1",
@@ -7067,24 +7277,26 @@
   "chip": "new",
   "installs": 8,
   "stars": 1,
-  "kind": "drums"
+  "kind": "drums",
+  "rfm1": "roosterbb1-1.0.rfm1"
  },
  {
   "id": "ruido",
   "name": "Ruido",
-  "version": "0.9.5",
+  "version": "0.9.6",
   "author": "Miguel Hernández Domenech",
   "license": "GPL-3.0",
   "about": "Ruido is a 4-oscillator drone and noise synthesizer firmware for the M-VAVE FM-1 with coupled voices, dual resonant filters, scene morphing, and pressure-sensitive performance effects. Designed as a dry stereo sound source for external pedals and modular setups.",
   "repo": "https://github.com/miguelhd/ruido",
-  "package": "https://thefirmwarehub.com/fw/ruido-0.9.5.fwsc",
+  "package": "https://thefirmwarehub.com/fw/ruido-0.9.6.fwsc",
   "hub": "ruido",
-  "date": "2026-12-22",
+  "date": "2026-12-31",
   "chip": "new",
-  "installs": 222,
-  "week": 14,
+  "installs": 219,
+  "week": 11,
   "stars": 2,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "ruido-0.9.4.rfm1"
  },
  {
   "id": "rupture",
@@ -7100,7 +7312,8 @@
   "chip": "new",
   "installs": 26,
   "stars": 2,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "rupture-2.1.5.rfm1"
  },
  {
   "id": "s1vave",
@@ -7116,10 +7329,11 @@
   "minMhzPackage": "2139328149f91b87",
   "date": "2026-12-29",
   "chip": "new",
-  "installs": 924,
-  "week": 81,
-  "stars": 26,
-  "kind": "synth"
+  "installs": 937,
+  "week": 87,
+  "stars": 27,
+  "kind": "synth",
+  "rfm1": "s1vave-2.0.1.rfm1"
  },
  {
   "id": "samsara",
@@ -7133,9 +7347,9 @@
   "hub": "samsara",
   "date": "2026-11-17",
   "chip": "new",
-  "installs": 60,
-  "week": 3,
-  "kind": "synth"
+  "installs": 57,
+  "kind": "synth",
+  "rfm1": "samsara-1.0.0.rfm1"
  },
  {
   "id": "sardine",
@@ -7168,10 +7382,11 @@
   "minMhzPackage": "1714f65080b5f3ad",
   "date": "2026-11-10",
   "chip": "new",
-  "installs": 575,
-  "week": 90,
+  "installs": 584,
+  "week": 82,
   "stars": 7,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "satie1-0.1.3-beta.rfm1"
  },
  {
   "id": "schmasound1",
@@ -7297,10 +7512,11 @@
   "minMhzPackage": "456cb84a65db94db",
   "date": "2026-11-27",
   "chip": "new",
-  "installs": 370,
-  "week": 12,
+  "installs": 366,
+  "week": 8,
   "stars": 10,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "shineon-3.5.2.rfm1"
  },
  {
   "id": "shorelines",
@@ -7333,7 +7549,8 @@
   "chip": "old",
   "installs": 11,
   "stars": 5,
-  "kind": "tracker"
+  "kind": "tracker",
+  "rfm1": "sid-0.4.rfm1"
  },
  {
   "id": "sid1",
@@ -7350,7 +7567,8 @@
   "date": "2026-11-13",
   "chip": "new",
   "installs": 82,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "sid1-1.0.1.rfm1"
  },
  {
   "id": "sidj",
@@ -7366,7 +7584,8 @@
   "chip": "new",
   "installs": 22,
   "stars": 5,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "sidj-1.6.1.rfm1"
  },
  {
   "id": "sidou",
@@ -7381,9 +7600,10 @@
   "date": "2026-12-25",
   "chip": "new",
   "installs": 159,
-  "week": 15,
+  "week": 9,
   "stars": 14,
-  "kind": "tracker"
+  "kind": "tracker",
+  "rfm1": "sidou-2.1.1.rfm1"
  },
  {
   "id": "sill",
@@ -7399,8 +7619,8 @@
   "minMhzPackage": "e4ded606db54e7e0",
   "date": "2026-12-26",
   "chip": "new",
-  "installs": 200,
-  "week": 41,
+  "installs": 213,
+  "week": 54,
   "stars": 2,
   "kind": "groove"
  },
@@ -7417,9 +7637,10 @@
   "date": "2026-12-08",
   "chip": "new",
   "installs": 245,
-  "week": 18,
+  "week": 13,
   "stars": 15,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "sillage-3.9.1.rfm1"
  },
  {
   "id": "sillon",
@@ -7436,7 +7657,9 @@
   "date": "2026-12-14",
   "chip": "new",
   "installs": 33,
-  "kind": "synth"
+  "stars": 1,
+  "kind": "synth",
+  "rfm1": "sillon-2.1.0.rfm1"
  },
  {
   "id": "simurgh",
@@ -7469,7 +7692,8 @@
   "chip": "new",
   "installs": 39,
   "stars": 1,
-  "kind": "drums"
+  "kind": "drums",
+  "rfm1": "six_machines-0.2.0.rfm1"
  },
  {
   "id": "sizhu",
@@ -7485,7 +7709,8 @@
   "chip": "new",
   "installs": 62,
   "stars": 7,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "sizhu-0053.rfm1"
  },
  {
   "id": "skiff",
@@ -7500,10 +7725,11 @@
   "hub": "skiff",
   "date": "2026-12-12",
   "chip": "new",
-  "installs": 14379,
-  "week": 1598,
-  "stars": 280,
-  "kind": "groove"
+  "installs": 14581,
+  "week": 1489,
+  "stars": 282,
+  "kind": "groove",
+  "rfm1": "skiff-2.8.rfm1"
  },
  {
   "id": "skrewellfm1",
@@ -7521,7 +7747,8 @@
   "chip": "new",
   "installs": 44,
   "stars": 1,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "skrewellfm1-1.8.5.rfm1"
  },
  {
   "id": "sloop",
@@ -7536,10 +7763,11 @@
   "hub": "sloop",
   "date": "2026-11-04",
   "chip": "new",
-  "installs": 30364,
-  "week": 4325,
-  "stars": 1103,
-  "kind": "groove"
+  "installs": 30883,
+  "week": 3869,
+  "stars": 1110,
+  "kind": "groove",
+  "rfm1": "sloop-2.8.5.rfm1"
  },
  {
   "id": "sloop-alg",
@@ -7564,8 +7792,8 @@
   "hub": "sloopbanks",
   "date": "2026-10-09",
   "chip": "old",
-  "installs": 289,
-  "week": 26,
+  "installs": 291,
+  "week": 25,
   "stars": 5,
   "kind": "groove"
  },
@@ -7597,8 +7825,8 @@
   "hub": "sloopdub",
   "date": "2026-11-20",
   "chip": "new",
-  "installs": 705,
-  "week": 117,
+  "installs": 721,
+  "week": 106,
   "stars": 12,
   "kind": "groove"
  },
@@ -7615,7 +7843,7 @@
   "date": "2026-11-27",
   "chip": "new",
   "installs": 739,
-  "week": 20,
+  "week": 13,
   "stars": 32,
   "kind": "groove"
  },
@@ -7645,9 +7873,10 @@
   "hub": "smileyface",
   "date": "2026-11-14",
   "chip": "new",
-  "installs": 342,
-  "week": 57,
-  "kind": "synth"
+  "installs": 346,
+  "week": 47,
+  "kind": "synth",
+  "rfm1": "smileyface-1.1.5.rfm1"
  },
  {
   "id": "soedokuorbittribe",
@@ -7664,6 +7893,7 @@
   "date": "2026-12-06",
   "chip": "new",
   "installs": 10,
+  "stars": 1,
   "kind": "groove"
  },
  {
@@ -7699,7 +7929,8 @@
   "chip": "new",
   "installs": 15,
   "stars": 1,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "sonofperk-1.0.rfm1"
  },
  {
   "id": "spampy",
@@ -7713,10 +7944,11 @@
   "hub": "spampy",
   "date": "2026-12-14",
   "chip": "new",
-  "installs": 2704,
-  "week": 324,
+  "installs": 2747,
+  "week": 319,
   "stars": 9,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "spampy-1.2-r080.rfm1"
  },
  {
   "id": "spellbox",
@@ -7732,7 +7964,8 @@
   "chip": "old",
   "installs": 49,
   "stars": 2,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "spellbox-0.3.rfm1"
  },
  {
   "id": "splitmilk",
@@ -7780,7 +8013,8 @@
   "hub": "stack",
   "date": "2026-12-02",
   "chip": "new",
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "stack-4.22-beta.rfm1"
  },
  {
   "id": "stallion",
@@ -7798,7 +8032,8 @@
   "chip": "new",
   "installs": 15,
   "stars": 5,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "stallion-1.1.rfm1"
  },
  {
   "id": "stardistroyer",
@@ -7815,7 +8050,8 @@
   "date": "2026-12-26",
   "chip": "new",
   "stars": 1,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "stardistroyer-0.5.2-beta.rfm1"
  },
  {
   "id": "starfish",
@@ -7848,10 +8084,11 @@
   "minMhzPackage": "f3f88e94ac92d30f",
   "date": "2026-12-26",
   "chip": "new",
-  "installs": 653,
-  "week": 136,
+  "installs": 666,
+  "week": 113,
   "stars": 2,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "stranger_synth-0.10.1.rfm1"
  },
  {
   "id": "subtract101",
@@ -7866,7 +8103,8 @@
   "date": "2026-12-12",
   "chip": "new",
   "stars": 1,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "subtract_101-0.1-BETA7.rfm1"
  },
  {
   "id": "sum1",
@@ -7898,7 +8136,8 @@
   "chip": "new",
   "installs": 44,
   "stars": 14,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "switchblade20-2.0.rfm1"
  },
  {
   "id": "sy1",
@@ -7914,7 +8153,8 @@
   "chip": "new",
   "installs": 13,
   "stars": 26,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "sy1-1.0.0.rfm1"
  },
  {
   "id": "ta1wan",
@@ -7979,7 +8219,8 @@
   "chip": "old",
   "installs": 54,
   "stars": 7,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "tastywaves-1.0.1.rfm1"
  },
  {
   "id": "tekstuur",
@@ -7997,7 +8238,8 @@
   "chip": "new",
   "installs": 1,
   "stars": 3,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "tekstuur-2.0.rfm1"
  },
  {
   "id": "telegram101",
@@ -8025,10 +8267,11 @@
   "hub": "tessera",
   "date": "2026-12-15",
   "chip": "new",
-  "installs": 655,
-  "week": 26,
+  "installs": 662,
+  "week": 28,
   "stars": 48,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "tessera-3.7.8.rfm1"
  },
  {
   "id": "tessera-midi",
@@ -8121,10 +8364,11 @@
   "hub": "tonitor",
   "date": "2026-12-30",
   "chip": "new",
-  "installs": 2161,
-  "week": 102,
+  "installs": 2175,
+  "week": 97,
   "stars": 45,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "tonitor-0.55.rfm1"
  },
  {
   "id": "tono",
@@ -8142,7 +8386,8 @@
   "chip": "new",
   "installs": 10,
   "stars": 31,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "tono-0.99.5-opt.rfm1"
  },
  {
   "id": "trapstationos",
@@ -8158,7 +8403,8 @@
   "chip": "new",
   "installs": 31,
   "stars": 2,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "trapstationos-1.1.0.3.rfm1"
  },
  {
   "id": "tribe",
@@ -8177,7 +8423,8 @@
   "chip": "old",
   "installs": 125,
   "stars": 14,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "tribe-0.3-beta.rfm1"
  },
  {
   "id": "trumpagotchi",
@@ -8192,9 +8439,9 @@
   "date": "2026-11-11",
   "chip": "old",
   "installs": 94,
-  "week": 6,
   "stars": 5,
-  "kind": "other"
+  "kind": "other",
+  "rfm1": "trumpagotchi-1.0.1.rfm1"
  },
  {
   "id": "tuna",
@@ -8227,7 +8474,8 @@
   "hub": "twirl",
   "date": "2026-12-24",
   "chip": "new",
-  "kind": "tracker"
+  "kind": "tracker",
+  "rfm1": "twirl-0.2.rfm1"
  },
  {
   "id": "u0u",
@@ -8294,7 +8542,9 @@
   "chip": "new",
   "installs": 40,
   "week": 6,
-  "kind": "other"
+  "stars": 1,
+  "kind": "other",
+  "rfm1": "vavehero-0.5.rfm1"
  },
  {
   "id": "vcsfm1",
@@ -8325,7 +8575,8 @@
   "chip": "old",
   "installs": 92,
   "stars": 21,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "vector37-0.3.2.rfm1"
  },
  {
   "id": "veffbox",
@@ -8376,10 +8627,11 @@
   "minMhzPackage": "53135c608cc0b63b",
   "date": "2026-12-08",
   "chip": "new",
-  "installs": 518,
-  "week": 57,
+  "installs": 525,
+  "week": 54,
   "stars": 3,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "vesper-2.0.3.rfm1"
  },
  {
   "id": "vibemachinebeatedition",
@@ -8394,7 +8646,8 @@
   "date": "2026-12-08",
   "chip": "any",
   "installs": 6,
-  "kind": "drums"
+  "kind": "drums",
+  "rfm1": "vibemachinebeatedition-1.5.5.rfm1"
  },
  {
   "id": "vibemachinewaveedition",
@@ -8409,7 +8662,8 @@
   "date": "2026-12-08",
   "chip": "any",
   "installs": 4,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "vibemachinewaveedition-1.4.4.rfm1"
  },
  {
   "id": "viber",
@@ -8424,7 +8678,8 @@
   "date": "2026-11-22",
   "chip": "new",
   "installs": 34,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "viber-1.2.rfm1"
  },
  {
   "id": "vintagemodule",
@@ -8438,8 +8693,8 @@
   "hub": "vintagemodule",
   "date": "2026-12-03",
   "chip": "new",
-  "installs": 9,
-  "week": 9,
+  "installs": 11,
+  "week": 11,
   "stars": 4,
   "kind": "synth"
  },
@@ -8455,8 +8710,7 @@
   "hub": "visceratape",
   "date": "2026-11-22",
   "chip": "any",
-  "installs": 9,
-  "week": 1,
+  "installs": 8,
   "stars": 7,
   "kind": "other"
  },
@@ -8509,7 +8763,8 @@
   "chip": "new",
   "installs": 9,
   "stars": 1,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "volna-1.1.rfm1"
  },
  {
   "id": "walkstation",
@@ -8538,8 +8793,8 @@
   "hub": "walzwerk",
   "date": "2026-12-13",
   "chip": "new",
-  "installs": 146,
-  "week": 36,
+  "installs": 149,
+  "week": 32,
   "stars": 2,
   "kind": "groove"
  },
@@ -8606,7 +8861,7 @@
   "date": "2026-12-13",
   "chip": "new",
   "installs": 4,
-  "stars": 12,
+  "stars": 13,
   "kind": "other"
  },
  {
@@ -8643,7 +8898,8 @@
   "installs": 238,
   "week": 5,
   "stars": 12,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "winampfm-0.12.rfm1"
  },
  {
   "id": "wirfahrn",
@@ -8660,7 +8916,8 @@
   "date": "2026-12-20",
   "chip": "new",
   "installs": 70,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "wirfahrn-1.0.2.rfm1"
  },
  {
   "id": "wt2",
@@ -8674,7 +8931,8 @@
   "hub": "wt2",
   "date": "2026-12-08",
   "chip": "new",
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "wt2-40.rfm1"
  },
  {
   "id": "x0x",
@@ -8689,10 +8947,11 @@
   "hub": "x0x",
   "date": "2026-12-30",
   "chip": "new",
-  "installs": 5604,
-  "week": 604,
+  "installs": 5692,
+  "week": 582,
   "stars": 291,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "x0x-1.3.1.rfm1"
  },
  {
   "id": "x0xrmx",
@@ -8708,7 +8967,8 @@
   "chip": "old",
   "installs": 148,
   "stars": 9,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "x0x_rmx-1.1.0.rfm1"
  },
  {
   "id": "xchord",
@@ -8723,7 +8983,8 @@
   "date": "2026-12-08",
   "chip": "old",
   "installs": 3,
-  "kind": "chords"
+  "kind": "chords",
+  "rfm1": "xchord-0.4.4.rfm1"
  },
  {
   "id": "xenolith",
@@ -8756,19 +9017,20 @@
   "chip": "new",
   "installs": 40,
   "stars": 5,
-  "kind": "tracker"
+  "kind": "tracker",
+  "rfm1": "xmod-1.2.1.rfm1"
  },
  {
   "id": "xorbit",
   "name": "XORBIT",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "soggywaffleplate",
   "license": "GPL-3.0",
   "about": "Bytebeat synth for the FM-1: play math codes on the keys, jam live with tricks, chop up songs. Type your own codes, run dollchan songs. Sequencer, live REC, step-by-step lessons, color visuals that move with the sound. 30+ presets, arpeggiator, envelope and drift.",
   "repo": "https://github.com/soggywaffleplate/xorbit",
-  "package": "https://thefirmwarehub.com/fw/xorbit-1.0.0.fwsc",
+  "package": "https://thefirmwarehub.com/fw/xorbit-1.0.1.fwsc",
   "hub": "xorbit",
-  "date": "2026-12-17",
+  "date": "2026-12-31",
   "chip": "new",
   "installs": 5,
   "stars": 2,
@@ -8788,7 +9050,8 @@
   "chip": "new",
   "installs": 14,
   "stars": 8,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "yehnah-0.2.0.rfm1"
  },
  {
   "id": "zen",
@@ -8804,10 +9067,11 @@
   "minMhzPackage": "e3c51c045b1a763b",
   "date": "2026-10-21",
   "chip": "old",
-  "installs": 2210,
-  "week": 177,
+  "installs": 2220,
+  "week": 152,
   "stars": 16,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "zen1-1.2.rfm1"
  },
  {
   "id": "zenith1",
@@ -8823,8 +9087,8 @@
   "minMhzPackage": "1b2c43d6f5d9959e",
   "date": "2026-11-18",
   "chip": "new",
-  "installs": 335,
-  "week": 49,
+  "installs": 343,
+  "week": 52,
   "stars": 1,
   "kind": "other"
  },
@@ -8843,7 +9107,8 @@
   "date": "2026-11-23",
   "chip": "new",
   "installs": 5,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "zodiac-1.0.0.rfm1"
  },
  {
   "id": "zp12",
@@ -8857,10 +9122,11 @@
   "hub": "zp12",
   "date": "2026-11-27",
   "chip": "new",
-  "installs": 705,
-  "week": 39,
+  "installs": 706,
+  "week": 34,
   "stars": 40,
-  "kind": "drums"
+  "kind": "drums",
+  "rfm1": "zp12-3.0.rfm1"
  },
  {
   "id": "zxfm",
@@ -8888,8 +9154,9 @@
   "repo": "https://github.com/aarongrando/jamesos",
   "date": "2026-12-26",
   "chip": "new",
-  "stars": 23,
-  "kind": "groove"
+  "stars": 24,
+  "kind": "groove",
+  "rfm1": "jamesos-1.0.1.rfm1"
  },
  {
   "id": "beatboxed",
@@ -8902,8 +9169,8 @@
   "repo": "https://github.com/MadMooneyham/BeatBoxed",
   "date": "2026-12-12",
   "chip": "new",
-  "installs": 122,
-  "week": 17,
+  "installs": 129,
+  "week": 24,
   "stars": 1,
   "kind": "other"
  },
@@ -8932,10 +9199,11 @@
   "repo": "https://github.com/alb-bis/Submerged",
   "date": "2026-12-27",
   "chip": "new",
-  "installs": 217,
-  "week": 136,
+  "installs": 226,
+  "week": 120,
   "stars": 1,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "submerged-1.0.7.rfm1"
  },
  {
   "id": "porchlight",
@@ -8962,8 +9230,8 @@
   "repo": "https://github.com/psjostrom/dimma",
   "date": "2026-12-21",
   "chip": "new",
-  "installs": 121,
-  "week": 83,
+  "installs": 123,
+  "week": 72,
   "stars": 2,
   "kind": "synth"
  },
@@ -9034,7 +9302,8 @@
   "date": "2026-12-30",
   "chip": "new",
   "stars": 6,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "elements-1.0.4.rfm1"
  },
  {
   "id": "aerial",
@@ -9062,7 +9331,7 @@
   "date": "2026-12-25",
   "chip": "new",
   "installs": 64,
-  "week": 27,
+  "week": 20,
   "stars": 1,
   "kind": "synth"
  },
@@ -9097,16 +9366,16 @@
  {
   "id": "rock1",
   "name": "ROCK-1",
-  "version": "1.0.3",
+  "version": "1.0.5",
   "author": "youlsa",
   "license": "GPL-3.0",
-  "about": "Play guitar with a virtual rock band. Generate full songs. Export MIDI files. Choose from 22 rock styles and follow the full-screen guitar guide on your FM-1. Green targets show where to land as the chord changes. Download multitrack MIDI and print chord sheets with PC Song Manager. Press SEL +…",
-  "package": "https://thefirmwarehub.com/fw/rock1-1.0.3.fwsc",
+  "about": "Play guitar with a virtual rock band. Generate full songs. Export MIDI files. Choose from 22 rock styles and follow the chords and solo guide on your FM-1. Download multitrack MIDI and print chord sheets with PC Song Manager. Press SEL + PLAY for a rock jukebox with Smart DJ.",
+  "package": "https://thefirmwarehub.com/fw/rock1-1.0.5.fwsc",
   "repo": "https://github.com/youlsaion/ROCK-1",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "chip": "new",
-  "installs": 42,
-  "week": 42,
+  "installs": 49,
+  "week": 49,
   "stars": 3,
   "kind": "groove"
  },
@@ -9151,8 +9420,8 @@
   "repo": "https://github.com/eduskii/mellodron",
   "date": "2026-12-18",
   "chip": "new",
-  "installs": 94,
-  "week": 64,
+  "installs": 101,
+  "week": 58,
   "stars": 2,
   "kind": "synth"
  },
@@ -9195,8 +9464,8 @@
   "repo": "https://github.com/chalybion37/fm1-pocket",
   "date": "2026-12-23",
   "chip": "new",
-  "installs": 114,
-  "week": 77,
+  "installs": 120,
+  "week": 75,
   "kind": "drums"
  },
  {
@@ -9210,21 +9479,21 @@
   "repo": "https://github.com/quadracollision/fm338",
   "date": "2026-12-23",
   "chip": "new",
-  "installs": 11,
-  "week": 11,
+  "installs": 7,
+  "week": 7,
   "stars": 3,
   "kind": "groove"
  },
  {
   "id": "goa1",
   "name": "GOA1",
-  "version": "0.1.1",
+  "version": "0.2",
   "author": "fabianv78",
   "license": "MPL-2.0",
-  "about": "GOA-1 turns the FM-1 into a Goa trance groovebox: rolling bass, drums and a squelchy acid lead with step editing. Hold REC for a riser and drop, GLO for a delay throw, SEQ for a new random acid line. Built on fm1-base with help from Claude.",
-  "package": "https://thefirmwarehub.com/fw/goa1-0.1.1.fwsc",
+  "about": "GOA-1 turns the FM-1 into a Goa trance groovebox: bass, drums, percussion, acid and lead, with a 16-step sequencer for all six parts. Hold REC for a riser, GLO for a delay throw. MIDI over USB and Bluetooth. Built on fm1-base with Claude.",
+  "package": "https://thefirmwarehub.com/fw/goa1-0.2.fwsc",
   "repo": "https://github.com/fabianv78/goa1",
-  "date": "2026-12-22",
+  "date": "2026-12-31",
   "chip": "new",
   "installs": 8,
   "week": 5,
@@ -9241,8 +9510,8 @@
   "repo": "https://github.com/fredconte-code/matrix-6000",
   "date": "2026-12-22",
   "chip": "new",
-  "installs": 125,
-  "week": 64,
+  "installs": 128,
+  "week": 52,
   "stars": 8,
   "kind": "synth"
  },
@@ -9285,8 +9554,8 @@
   "repo": "https://github.com/Julian071799/KRATER-KAT",
   "date": "2026-12-20",
   "chip": "new",
-  "installs": 35,
-  "week": 19,
+  "installs": 39,
+  "week": 23,
   "stars": 6,
   "kind": "groove"
  },
@@ -9329,7 +9598,8 @@
   "date": "2026-12-24",
   "chip": "new",
   "stars": 1,
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "blueberry-0.1.1.rfm1"
  },
  {
   "id": "biancosarti",
@@ -9337,13 +9607,13 @@
   "version": "0.5-beta",
   "author": "Gian Marco Panzironi",
   "license": "MPL-2.0",
-  "about": "Eight classic keyboards: CP70, Rhodes, Wurlitzer, Pianet, Juno-106, B-3, Minimoog and Prophet-5, with an arpeggiator, effects and a hologram of each. And DECA-DANSE: a techno set that writes and mixes itself, while you work the knobs. Beta: not tested on a real FM-1 yet.",
+  "about": "Eight classic keyboards: CP70, Rhodes, Wurlitzer, Pianet, Juno-106, B-3, Minimoog and Prophet-5, with an arpeggiator, effects and a hologram of each. And DECA-DANSE: a techno set that writes and mixes itself, while you work the knobs. Beta, running on a real FM-1.",
   "package": "https://thefirmwarehub.com/fw/biancosarti-0.5-beta.fwsc",
   "repo": "https://github.com/gmpanzironi/biancosarti",
   "date": "2026-12-28",
   "chip": "new",
-  "installs": 97,
-  "week": 68,
+  "installs": 99,
+  "week": 60,
   "stars": 1,
   "kind": "synth"
  },
@@ -9358,8 +9628,8 @@
   "repo": "https://github.com/toonvank/fm1-dead-air",
   "date": "2026-12-21",
   "chip": "new",
-  "installs": 35,
-  "week": 20,
+  "installs": 40,
+  "week": 25,
   "stars": 1,
   "kind": "groove"
  },
@@ -9388,7 +9658,7 @@
   "date": "2026-12-25",
   "chip": "new",
   "installs": 70,
-  "week": 46,
+  "week": 15,
   "kind": "other"
  },
  {
@@ -9457,8 +9727,8 @@
   "repo": "https://github.com/hiddenforest-ent/vibe-zoo",
   "date": "2026-12-26",
   "chip": "new",
-  "installs": 156,
-  "week": 133,
+  "installs": 181,
+  "week": 143,
   "stars": 1,
   "kind": "groove"
  },
@@ -9488,8 +9758,8 @@
   "repo": "https://github.com/krachmaninoff/TALA-FM1",
   "date": "2026-12-28",
   "chip": "new",
-  "installs": 62,
-  "week": 50,
+  "installs": 70,
+  "week": 45,
   "stars": 1,
   "kind": "other"
  },
@@ -9545,9 +9815,10 @@
   "repo": "https://github.com/svlachos91-max/VOXBORG",
   "date": "2026-12-29",
   "chip": "new",
-  "installs": 43,
-  "week": 34,
-  "kind": "synth"
+  "installs": 54,
+  "week": 35,
+  "kind": "synth",
+  "rfm1": "voxborg-0.9.1.rfm1"
  },
  {
   "id": "koi",
@@ -9605,8 +9876,8 @@
   "repo": "https://github.com/fresh10160-png/wave8",
   "date": "2026-12-25",
   "chip": "new",
-  "installs": 11,
-  "week": 11,
+  "installs": 17,
+  "week": 17,
   "stars": 1,
   "kind": "synth"
  },
@@ -9635,7 +9906,7 @@
   "repo": "https://github.com/saeen007/Acoustic-Guitar",
   "date": "2026-12-24",
   "chip": "new",
-  "installs": 54,
+  "installs": 59,
   "week": 44,
   "stars": 1,
   "kind": "synth"
@@ -9652,20 +9923,20 @@
   "date": "2026-12-24",
   "chip": "new",
   "installs": 24,
-  "week": 18,
+  "week": 7,
   "stars": 2,
   "kind": "other"
  },
  {
   "id": "softwax",
   "name": "Soft Wax",
-  "version": "2.0",
+  "version": "2.1",
   "author": "Theo Dainis (Rastapopolix)",
   "license": "GPL-3.0",
   "about": "Dub chords and a four-line delay. One chord voice made for the offbeat stab, and four echo lines that feed into one another, with reverb, chorus and tape. Drums, a bass and a pad play along, a loop holds what you play, and MIDI out drives your drum machines and synths.",
-  "package": "https://thefirmwarehub.com/fw/softwax-2.0.fwsc",
+  "package": "https://thefirmwarehub.com/fw/softwax-2.1.fwsc",
   "repo": "https://github.com/Rastapopolix/soft-wax",
-  "date": "2026-12-26",
+  "date": "2027-01-01",
   "chip": "new",
   "installs": 15,
   "week": 10,
@@ -9697,7 +9968,6 @@
   "date": "2026-12-24",
   "chip": "new",
   "installs": 13,
-  "week": 13,
   "kind": "synth"
  },
  {
@@ -9711,8 +9981,6 @@
   "repo": "https://github.com/hmukhwana/dsb-fm1",
   "date": "2026-12-25",
   "chip": "new",
-  "installs": 2,
-  "week": 2,
   "kind": "groove"
  },
  {
@@ -9739,8 +10007,8 @@
   "repo": "https://github.com/KMVWILHELM/gup",
   "date": "2026-12-25",
   "chip": "new",
-  "installs": 76,
-  "week": 76,
+  "installs": 84,
+  "week": 66,
   "kind": "synth"
  },
  {
@@ -9754,8 +10022,6 @@
   "repo": "https://github.com/Modwavelabs/turbo-guys",
   "date": "2026-12-25",
   "chip": "new",
-  "installs": 2,
-  "week": 2,
   "kind": "other"
  },
  {
@@ -9770,7 +10036,6 @@
   "date": "2026-12-30",
   "chip": "new",
   "installs": 2,
-  "week": 2,
   "stars": 1,
   "kind": "other"
  },
@@ -9823,8 +10088,8 @@
   "repo": "https://github.com/voxmnemonic/CUdGEL",
   "date": "2026-12-30",
   "chip": "any",
-  "installs": 11,
-  "week": 11,
+  "installs": 17,
+  "week": 17,
   "kind": "groove"
  },
  {
@@ -9838,8 +10103,8 @@
   "repo": "https://github.com/sedoy26/morphogen",
   "date": "2026-12-27",
   "chip": "new",
-  "installs": 38,
-  "week": 38,
+  "installs": 44,
+  "week": 44,
   "stars": 1,
   "kind": "synth"
  },
@@ -9868,9 +10133,9 @@
   "repo": "https://github.com/oliverstej-ux/kmen-fm1",
   "date": "2026-12-25",
   "chip": "new",
-  "installs": 190,
-  "week": 190,
-  "stars": 7,
+  "installs": 290,
+  "week": 290,
+  "stars": 10,
   "kind": "groove"
  },
  {
@@ -9897,7 +10162,8 @@
   "repo": "https://github.com/ascorbin/om-2",
   "date": "2026-12-25",
   "chip": "new",
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "om2-0.072.rfm1"
  },
  {
   "id": "om1",
@@ -9910,7 +10176,8 @@
   "repo": "https://github.com/ascorbin/om-1",
   "date": "2026-12-24",
   "chip": "new",
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "om1-0.071.rfm1"
  },
  {
   "id": "surgefm",
@@ -9929,11 +10196,11 @@
  {
   "id": "terykons",
   "name": "Terykons",
-  "version": "1.15.0",
+  "version": "1.16.0",
   "author": "GRAVCODE",
   "license": "GPL-3.0",
   "about": "Press PLAY and techno starts: six styles inside, each with a whole song. Hold FX to mute, cut, loop and stop the beat like a tape. Then make your own: eight tracks, Plaits' engines, locks on every step, every track into your DAW over USB. On screen a Ukrainian coal mine; its heaps grow as you play.",
-  "package": "https://thefirmwarehub.com/fw/terykons-1.15.0.fwsc",
+  "package": "https://thefirmwarehub.com/fw/terykons-1.16.0.fwsc",
   "repo": "https://github.com/gravkode/gravkode-fm1",
   "date": "2026-12-31",
   "chip": "new",
@@ -9979,8 +10246,8 @@
   "repo": "https://github.com/sog-maker/plattenbau",
   "date": "2026-12-29",
   "chip": "new",
-  "installs": 4,
-  "week": 4,
+  "installs": 7,
+  "week": 7,
   "stars": 1,
   "kind": "groove"
  },
@@ -10008,7 +10275,7 @@
   "repo": "https://github.com/VNAelectro/seqtrak-sidecar",
   "date": "2026-12-29",
   "chip": "new",
-  "stars": 6,
+  "stars": 8,
   "kind": "other"
  },
  {
@@ -10050,7 +10317,8 @@
   "repo": "https://github.com/ascorbin/ghost-beat",
   "date": "2026-12-26",
   "chip": "new",
-  "kind": "groove"
+  "kind": "groove",
+  "rfm1": "ghostbeat-0.03.rfm1"
  },
  {
   "id": "fm202",
@@ -10076,20 +10344,21 @@
   "repo": "https://github.com/onlineOften/FM1x",
   "date": "2026-12-27",
   "chip": "new",
-  "installs": 2,
-  "week": 2,
+  "installs": 4,
+  "week": 4,
+  "stars": 1,
   "kind": "synth"
  },
  {
   "id": "strflx",
   "name": "ST@R•FL€X",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "author": "Mark Stesney",
   "license": "MPL-2.0",
   "about": "A sci-fi synth built around the ST@R•FL€X album. 112 sounds in eight track banks, a choir, a drum kit, a four-layer looper with a demo from every song, a mode that teaches you the riffs, and a screen where your notes fly the ship, fight Monstro or set off a supernova.",
-  "package": "https://thefirmwarehub.com/fw/strflx-1.5.0.fwsc",
+  "package": "https://thefirmwarehub.com/fw/strflx-1.6.0.fwsc",
   "repo": "https://github.com/markstez05/starflex-fm1",
-  "date": "2026-12-29",
+  "date": "2026-12-31",
   "chip": "new",
   "kind": "synth"
  },
@@ -10122,7 +10391,8 @@
   "installs": 5,
   "week": 5,
   "stars": 2,
-  "kind": "synth"
+  "kind": "synth",
+  "rfm1": "alpha_dco-0.1.6.rfm1"
  },
  {
   "id": "musicbox",
@@ -10150,9 +10420,9 @@
   "repo": "https://github.com/infoarchivio01-cpu/peak-fm1",
   "date": "2026-12-28",
   "chip": "new",
-  "installs": 185,
-  "week": 185,
-  "stars": 9,
+  "installs": 221,
+  "week": 221,
+  "stars": 10,
   "kind": "synth"
  },
  {
@@ -10171,14 +10441,17 @@
  {
   "id": "seed",
   "name": "SEED",
-  "version": "0.084",
+  "version": "0.09",
   "author": "Owi Mahn",
   "license": "MIT",
-  "about": "A number is a song: a billion of them, over 10,000 years of music. Dial one, press REC: SEED composes a dance track, 64 kinds from deep house to IDM. Write a loop on top, switch 9 tracks, stop it like a record, 16 slots, MIDI sync. Scan its QR code: the web page renders up to 9 stereo stems.",
-  "package": "https://thefirmwarehub.com/fw/seed-0.084.fwsc",
+  "about": "A number is a song: a billion of them, over 10,000 years of music. Dial one, press REC: it composes a dance track, 64 kinds from deep house to IDM. Write a loop or arpeggio on top, switch 9 tracks, stop it like a record, 16 slots, MIDI sync. Scan its QR code: the web renders up to 9 stereo stems.",
+  "package": "https://thefirmwarehub.com/fw/seed-0.09.fwsc",
   "repo": "https://github.com/ascorbin/seed",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "chip": "new",
+  "installs": 1,
+  "week": 1,
+  "stars": 1,
   "kind": "groove"
  },
  {
@@ -10215,16 +10488,16 @@
  {
   "id": "hyperlands",
   "name": "Hyperlands",
-  "version": "1.1.5",
+  "version": "1.1.7",
   "author": "Brian Cervino",
   "license": "GPL-3.0",
   "about": "A four-track synth and sequencer for industrial, EBM, darkwave and synthpop. Start from one of 10 genre-inspired patterns, shape 200 sounds and 13 drum kits, add circuit bends, arrange full songs and play them live with mutes, fills and filter sweeps.",
-  "package": "https://thefirmwarehub.com/fw/hyperlands-1.1.5.fwsc",
+  "package": "https://thefirmwarehub.com/fw/hyperlands-1.1.7.fwsc",
   "repo": "https://github.com/brian-cervino/hyperlands",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "chip": "new",
-  "installs": 5,
-  "week": 5,
+  "installs": 7,
+  "week": 7,
   "stars": 3,
   "kind": "groove"
  },
@@ -10252,8 +10525,9 @@
   "repo": "https://github.com/MarkkuHi/velvet-fm-private",
   "date": "2026-12-27",
   "chip": "new",
-  "installs": 81,
-  "week": 81,
+  "installs": 119,
+  "week": 119,
+  "stars": 1,
   "kind": "synth"
  },
  {
@@ -10267,8 +10541,8 @@
   "repo": "https://github.com/StandbyLight/cold-neon",
   "date": "2026-12-27",
   "chip": "new",
-  "installs": 139,
-  "week": 139,
+  "installs": 179,
+  "week": 179,
   "stars": 8,
   "kind": "other"
  },
@@ -10325,8 +10599,8 @@
   "repo": "https://github.com/drophlex/DFD-ACID-ENGINE-2-FM1",
   "date": "2026-12-27",
   "chip": "new",
-  "installs": 12,
-  "week": 12,
+  "installs": 18,
+  "week": 18,
   "kind": "synth"
  },
  {
@@ -10442,13 +10716,13 @@
  {
   "id": "gravedrift",
   "name": "GRAVEDRIFT",
-  "version": "4.5",
+  "version": "4.5.2",
   "author": "Nola Drift",
   "license": "GPL-3.0",
   "about": "Play, and SEANCE remembers it, even if you weren't recording. HAUNT brings deleted notes back as ghosts. ANSWER replies to your phrases, MUTATE reshapes your rhythm. With Nola Drift's own voice, a bone flute, wine glasses, a blooming reverb and 64 patterns. Made from GHOULBOX by Jason Persinger.",
-  "package": "https://thefirmwarehub.com/fw/gravedrift-4.5.fwsc",
+  "package": "https://thefirmwarehub.com/fw/gravedrift-4.5.2.fwsc",
   "repo": "https://github.com/SammiBabe666/gravedrift",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "chip": "new",
   "kind": "groove"
  },
@@ -10477,25 +10751,25 @@
   "repo": "https://github.com/albertoroda/umbral-fm1",
   "date": "2026-12-31",
   "chip": "new",
-  "installs": 60,
-  "week": 60,
+  "installs": 78,
+  "week": 78,
   "stars": 2,
   "kind": "groove"
  },
  {
   "id": "uranus16",
   "name": "Uranus 16",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "author": "JollyBob66",
   "license": "GPL-3.0",
-  "about": "A sixteen-voice analog-style polysynth in the spirit of the 1981 Roland Jupiter-8, with a sound editor and library in your browser. Two VCOs, 24/12 dB filter, VOICE DEPTH, chorus, delay, reverb, arpeggiator, sequencer, split and dual, early-80s drum machine, MIDI clock and CCs.",
-  "package": "https://thefirmwarehub.com/fw/uranus16-1.0.3.fwsc",
+  "about": "A sixteen-voice analog-style polysynth in the spirit of the 1981 Roland Jupiter-8, with a sound editor and library in your browser. Two VCOs, 24/12 dB filter, VOICE DEPTH, chorus, flanger, delay, reverb, arpeggiator, sequencer, split and dual, early-80s drum machine, MIDI clock and CCs.",
+  "package": "https://thefirmwarehub.com/fw/uranus16-1.1.0.fwsc",
   "repo": "https://github.com/JollyBob66/uranus16",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "chip": "new",
-  "installs": 55,
-  "week": 55,
-  "stars": 1,
+  "installs": 69,
+  "week": 69,
+  "stars": 2,
   "kind": "synth"
  },
  {
@@ -10537,6 +10811,7 @@
   "chip": "new",
   "installs": 15,
   "week": 15,
+  "stars": 1,
   "kind": "synth"
  },
  {
@@ -10617,7 +10892,7 @@
   "chip": "new",
   "installs": 8,
   "week": 8,
-  "stars": 1,
+  "stars": 2,
   "kind": "synth"
  },
  {
@@ -10657,20 +10932,20 @@
   "repo": "https://github.com/krachmaninoff/MBV-1",
   "date": "2026-12-31",
   "chip": "new",
-  "installs": 20,
-  "week": 20,
+  "installs": 40,
+  "week": 40,
   "kind": "groove"
  },
  {
   "id": "heavyrolla",
   "name": "HEAVY ROLLA",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "author": "Go Nuclear",
   "license": "GPL-3.0",
   "about": "Drive your futuristic battle-tank over a vector landscape of 180 breakbeats. Every hill is a break: park on it to loop it, or roll between hills to chop them up. Smash the keys for 16 punch-in FX, with eight more on the knobs. After installing, load the beats once from its web page.",
-  "package": "https://thefirmwarehub.com/fw/heavyrolla-1.1.1.fwsc",
+  "package": "https://thefirmwarehub.com/fw/heavyrolla-1.2.0.fwsc",
   "repo": "https://github.com/gonucleartechno/heavyrolla",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "chip": "any",
   "kind": "drums"
  },
@@ -10685,8 +10960,8 @@
   "repo": "https://github.com/hatandspecs/generative-ambient-fm1-firmware",
   "date": "2026-12-29",
   "chip": "new",
-  "installs": 26,
-  "week": 26,
+  "installs": 33,
+  "week": 33,
   "kind": "synth"
  },
  {
@@ -10777,8 +11052,8 @@
   "repo": "https://github.com/voxmnemonic/iklwa-fm1",
   "date": "2026-12-30",
   "chip": "any",
-  "installs": 5,
-  "week": 5,
+  "installs": 12,
+  "week": 12,
   "kind": "synth"
  },
  {
@@ -10818,20 +11093,20 @@
   "repo": "https://github.com/DanielB2810/VCS3-FM1",
   "date": "2026-12-28",
   "chip": "new",
-  "installs": 6,
-  "week": 6,
+  "installs": 10,
+  "week": 10,
   "kind": "synth"
  },
  {
   "id": "gravitoneprism",
   "name": "Gravitone Prism",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": "Roterodamus",
   "license": "GPL-3.0",
   "about": "Gravitone Prism is an original six-voice polyphonic synth. Three oscillators per voice, frequency and cross-modulation, a ten-slot modulation matrix, spatial and distortion effects, chord strum and arpeggiator. Open the cheat sheet for the Factory Patch Installer.",
-  "package": "https://thefirmwarehub.com/fw/gravitoneprism-1.0.2.fwsc",
+  "package": "https://thefirmwarehub.com/fw/gravitoneprism-1.0.3.fwsc",
   "repo": "https://github.com/roterodamus/Gravitone-Prism",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "chip": "new",
   "stars": 1,
   "kind": "synth"
@@ -10847,21 +11122,22 @@
   "repo": "https://github.com/spmstoutjesdijk-star/dark-matter-techno-patterns",
   "date": "2026-12-30",
   "chip": "new",
-  "installs": 9,
-  "week": 9,
+  "installs": 12,
+  "week": 12,
   "kind": "groove"
  },
  {
   "id": "underhumpart1",
   "name": "Underhum Part 1",
-  "version": "1.0",
+  "version": "1.1",
   "author": "Junaid Syed",
   "license": "GPL-3.0",
   "about": "A side-view puzzle adventure. One dusk the mountain above Nilo's village stops humming and everyone stands still. Walk, climb, swim and hum on the FM-1's real keys through four chapters of painted jungle, ruins and lake, with his dog Woof beside him. Hints only when you ask.",
-  "package": "https://thefirmwarehub.com/fw/underhumpart1-1.0.fwsc",
+  "package": "https://thefirmwarehub.com/fw/underhumpart1-1.1.fwsc",
   "repo": "https://github.com/saeen007/Underhum-a",
-  "date": "2026-12-29",
+  "date": "2027-01-01",
   "chip": "new",
+  "stars": 1,
   "kind": "other"
  },
  {
@@ -10875,8 +11151,6 @@
   "repo": "https://github.com/svlachos91-max/SEIZE",
   "date": "2026-12-30",
   "chip": "new",
-  "installs": 4,
-  "week": 4,
   "kind": "groove"
  },
  {
@@ -10906,7 +11180,7 @@
   "chip": "new",
   "installs": 8,
   "week": 8,
-  "stars": 2,
+  "stars": 3,
   "kind": "drums"
  },
  {
@@ -10920,8 +11194,8 @@
   "repo": "https://github.com/spmstoutjesdijk-star/dark-matter-techno-beats",
   "date": "2026-12-30",
   "chip": "new",
-  "installs": 4,
-  "week": 4,
+  "installs": 11,
+  "week": 11,
   "kind": "drums"
  },
  {
@@ -10996,13 +11270,13 @@
  {
   "id": "lumagraft",
   "name": "Lumagraft",
-  "version": "1.0",
+  "version": "1.0.1",
   "author": "hacha",
   "license": "GPL-3.0",
   "about": "A video synthesizer: no sound, only pictures. You build a picture live from a chain of small nodes, strongly influenced by hydra, and play it with the knobs, lists of steps, LFOs, trigger keys and effects. The picture goes to a computer as a USB camera.",
-  "package": "https://thefirmwarehub.com/fw/lumagraft-1.0.fwsc",
+  "package": "https://thefirmwarehub.com/fw/lumagraft-1.0.1.fwsc",
   "repo": "https://github.com/hacha/lumagraft",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "chip": "new",
   "kind": "other"
  },
@@ -11011,14 +11285,15 @@
   "name": "Fm1-D50",
   "version": "1.4",
   "author": "DspFreaks",
+  "license": "GPL-3.0",
   "about": "The Roland D-50's sound on the FM-1: 16 voices at 32 kHz in stereo, with its partials, chorus, EQ and reverb, every key mode and Chase Play. No Roland data inside: you load your own from the web page. Free web editor to change the sounds. Not affiliated with Roland.",
   "package": "https://thefirmwarehub.com/fw/fm1d50-1.4.fwsc",
   "repo": "https://github.com/DspFreaks/Fm1-D50",
   "date": "2026-12-30",
   "chip": "new",
-  "installs": 5,
-  "week": 5,
-  "stars": 1,
+  "installs": 15,
+  "week": 15,
+  "stars": 2,
   "kind": "synth"
  },
  {
@@ -11045,6 +11320,8 @@
   "repo": "https://github.com/seppolanden-debug/303",
   "date": "2026-12-30",
   "chip": "new",
+  "installs": 2,
+  "week": 2,
   "kind": "synth"
  },
  {
@@ -11058,19 +11335,22 @@
   "repo": "https://github.com/SonicAirPollution/Pocket-Pouch-FM",
   "date": "2026-12-30",
   "chip": "new",
+  "stars": 1,
   "kind": "synth"
  },
  {
   "id": "kidfm",
   "name": "kidfm",
-  "version": "1.0",
+  "version": "1.2.0",
   "author": "bgfraser",
   "license": "GPL-3.0",
-  "about": "A groovebox a child can use, built on SLOOP: four tracks on four buttons, one-press loop recording, keys locked to a scale, MAGIC patterns, a step grid, hold-a-key JAM effects, and KEEP, which turns what was just played into the loop. The full SLOOP stays behind a grown-up lock.",
-  "package": "https://thefirmwarehub.com/fw/kidfm-1.0.fwsc",
+  "about": "A groovebox a child can use, built on SLOOP: four tracks on four buttons, loops recorded by ear, keys locked to a scale, MAGIC patterns, a step grid, hold-a-key JAM effects, and KEEP, which turns what was just played into the loop. The full SLOOP stays behind a grown-up lock.",
+  "package": "https://thefirmwarehub.com/fw/kidfm-1.2.0.fwsc",
   "repo": "https://github.com/bgfraser/kidfm",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "chip": "new",
+  "installs": 7,
+  "week": 7,
   "kind": "groove"
  },
  {
@@ -11084,7 +11364,9 @@
   "repo": "https://github.com/4t59m4f784-creator/AMBER37",
   "date": "2026-12-30",
   "chip": "new",
-  "stars": 7,
+  "installs": 8,
+  "week": 8,
+  "stars": 9,
   "kind": "synth"
  },
  {
@@ -11098,8 +11380,8 @@
   "repo": "https://github.com/qu0ne/BENCH-FM1",
   "date": "2026-12-30",
   "chip": "new",
-  "installs": 2,
-  "week": 2,
+  "installs": 7,
+  "week": 7,
   "stars": 2,
   "kind": "synth"
  },
@@ -11114,8 +11396,9 @@
   "repo": "https://github.com/DanielB2810/FM1-firmware",
   "date": "2026-12-31",
   "chip": "new",
-  "installs": 9,
-  "week": 9,
+  "installs": 22,
+  "week": 22,
+  "stars": 1,
   "kind": "synth"
  },
  {
@@ -11129,19 +11412,19 @@
   "repo": "https://github.com/eduskii/sologan",
   "date": "2026-12-30",
   "chip": "new",
-  "stars": 1,
+  "stars": 2,
   "kind": "synth"
  },
  {
   "id": "rasterbloom",
   "name": "Rasterbloom",
-  "version": "1.0",
+  "version": "1.1",
   "author": "hacha",
   "license": "GPL-3.0",
   "about": "A video synthesizer that makes no sound: the FM-1 sends its picture to a computer as a USB camera. Play 36 picture sources on two layers, throw effects on the black keys, and let a 16-step sequencer hit on the beat, with LFOs, a pattern that grows by itself and eight scenes.",
-  "package": "https://thefirmwarehub.com/fw/rasterbloom-1.0.fwsc",
+  "package": "https://thefirmwarehub.com/fw/rasterbloom-1.1.fwsc",
   "repo": "https://github.com/hacha/rasterbloom",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "chip": "new",
   "kind": "other"
  },
@@ -11156,8 +11439,174 @@
   "repo": "https://github.com/bwzuk/axo-1",
   "date": "2026-12-30",
   "chip": "new",
+  "installs": 12,
+  "week": 12,
+  "kind": "groove"
+ },
+ {
+  "id": "n434",
+  "name": "N434",
+  "version": "1.10.1",
+  "author": "Automatische Piloot",
+  "license": "GPL-3.0",
+  "about": "Play a whole set on the FM-1: room for 20 complete songs of your own, a set list, and changes on the beat. Bass, chords, lead and drums, each on its own MIDI channel if you like, with 160 sounds and four demo songs. One web page edits it all, makes backups and exports MIDI files.",
+  "package": "https://thefirmwarehub.com/fw/n434-1.10.1.fwsc",
+  "repo": "https://github.com/n434-fm1/n434",
+  "date": "2026-12-31",
+  "chip": "new",
+  "kind": "groove"
+ },
+ {
+  "id": "nexchordfm1",
+  "name": "NexChord FM1",
+  "version": "1.2.1",
+  "author": "The Slide Studio",
+  "license": "MIT",
+  "about": "A pocket chord machine. Seven keys play the chords of your key, the rest are strings and drums, and one button rolls a whole new song idea. 118 synthesised sounds, 6 drum kits, effects, a step sequencer and 16 song slots.",
+  "package": "https://thefirmwarehub.com/fw/nexchordfm1-1.2.1.fwsc",
+  "repo": "https://github.com/AnantakSingh/NexChord-FM1",
+  "date": "2026-12-31",
+  "chip": "new",
+  "installs": 2,
+  "week": 2,
+  "kind": "chords"
+ },
+ {
+  "id": "omnimatrix",
+  "name": "OMNIMATRIX",
+  "version": "3.1.0",
+  "author": "Guilherme Primata (Projeto Primata)",
+  "license": "GPL-3.0",
+  "about": "OMNIMATRIX v3.0 (FM-1_756) — Play-First 4-track Live Looper Groovebox (Felucca x KidFM workflow) for M-VAVE FM-1: instant live 27-key instrument, SELECT knob picks Track 1..4, PRESETS browses 18 patches across 6 engines + ~293 KB XIP ROM (D-50/M1 transients, Linn/SP-1200/909, 128 wavetables, 12…",
+  "package": "https://thefirmwarehub.com/fw/omnimatrix-3.1.0.fwsc",
+  "repo": "https://github.com/guilhermeprimata/omnimatrix",
+  "date": "2026-12-31",
+  "chip": "new",
+  "kind": "synth"
+ },
+ {
+  "id": "fm1carnatic",
+  "name": "FM1 Carnatic",
+  "version": "2.0.0",
+  "author": "Sai Cindula",
+  "license": "GPL-3.0",
+  "about": "A generative Carnatic concert and practice synth: whole concerts with mridangam, violin and tanpura, lessons and a song recorder. 154 ragas, 42 varnams, 18 lead voices, 7 talas. All sound is synthesized.",
+  "package": "https://thefirmwarehub.com/fw/fm1carnatic-2.0.0.fwsc",
+  "repo": "https://github.com/cindulasai/fm1-carnatic",
+  "date": "2026-12-31",
+  "chip": "new",
   "installs": 5,
   "week": 5,
+  "kind": "synth"
+ },
+ {
+  "id": "minid",
+  "name": "MiniD",
+  "version": "0.9.2-beta",
+  "author": "Staxx Software",
+  "license": "GPL-3.0",
+  "about": "A three-oscillator subtractive synth for the M-VAVE FM-1. Shape sounds across six control pages, play 32 factory presets or save your own, and build patterns with a two-bar step sequencer, a latchable arpeggiator and oscillator chord mode.",
+  "package": "https://thefirmwarehub.com/fw/minid-0.9.2-beta.fwsc",
+  "repo": "https://github.com/staxxsoftware/MiniD-FM1",
+  "date": "2026-12-31",
+  "chip": "new",
+  "stars": 2,
+  "kind": "synth"
+ },
+ {
+  "id": "pelagos",
+  "name": "Pelagos",
+  "version": "2.2",
+  "author": "OXIDE",
+  "license": "GPL-3.0",
+  "about": "Big, slow synthesizer music with pictures you play. Lean on the keys: brass opens and a choir joins. Record a tune and it follows your chords. Choose one of 24 scales: its keys light up, one finger plays its chords, and ready-made progressions follow it. Left alone, a film plays on.",
+  "package": "https://thefirmwarehub.com/fw/pelagos-2.2.fwsc",
+  "repo": "https://github.com/toonvank/fm1-pelagos",
+  "date": "2026-12-31",
+  "chip": "new",
+  "installs": 1,
+  "week": 1,
+  "kind": "synth"
+ },
+ {
+  "id": "padmatrix",
+  "name": "PADMATRIX",
+  "version": "1.1.0",
+  "author": "Guilherme Primata (Projeto Primata)",
+  "license": "GPL-3.0",
+  "about": "PADMATRIX (FM-1_751) — 1-to-4 layer morphing atmospheric pad & chord generator for M-VAVE FM-1: Analog SuperSaw/PWM, Crystal FM, 8-frame Formant Wavetable & Velvet Shimmer layers modulated by 4 vector/random LFOs, Live/Step/Arp keyboard recording with [USER] lock + INSPIRE polish, 4+4 mutators…",
+  "package": "https://thefirmwarehub.com/fw/padmatrix-1.1.0.fwsc",
+  "repo": "https://github.com/guilhermeprimata/padmatrix",
+  "date": "2026-12-31",
+  "chip": "new",
+  "kind": "synth"
+ },
+ {
+  "id": "keymatrix",
+  "name": "KEYMATRIX",
+  "version": "1.0.0",
+  "author": "Guilherme Primata (Projeto Primata)",
+  "license": "GPL-3.0",
+  "about": "KEYMATRIX (FM-1_755) — 4-voice polyphonic rhythmic chords, stabs & DX7/FM keyboard generator for M-VAVE FM-1: Rhodes EP, Wurlitzer, 90s House Piano, Dub Techno Stabs & Clavinet, 12 comping styles, Live/Step/Arp recording with INSPIRE/POLISH AI variation engine, 27-key CHOP FX, 32 Flash slots, and…",
+  "package": "https://thefirmwarehub.com/fw/keymatrix-1.0.0.fwsc",
+  "repo": "https://github.com/guilhermeprimata/keymatrix",
+  "date": "2026-12-31",
+  "chip": "new",
+  "kind": "synth"
+ },
+ {
+  "id": "beatmatrix",
+  "name": "BEATMATRIX",
+  "version": "1.1.0",
+  "author": "Guilherme Primata (Projeto Primata)",
+  "license": "GPL-3.0",
+  "about": "BEATMATRIX (FM-1_753) — 16-style hybrid drum machine & rhythm generator for M-VAVE FM-1: 6-voice analog/FM + XIP transient drums, 16 global genres, Live/Step/Roll keyboard recording with [USER] lock + INSPIRE polish, microtiming & 1/32 rolls, 4+4 mutators, 27-key CHOP FX, Boom-Bot UI, and…",
+  "package": "https://thefirmwarehub.com/fw/beatmatrix-1.1.0.fwsc",
+  "repo": "https://github.com/guilhermeprimata/beatmatrix",
+  "date": "2026-12-31",
+  "chip": "new",
+  "kind": "drums"
+ },
+ {
+  "id": "esotericbeats",
+  "name": "Esoteric Beats",
+  "version": "1.0",
+  "author": "Nola Drift",
+  "license": "GPL-3.0",
+  "about": "A gothic drum and bass machine. Six kits, a hit on every key: crypt, jazz, rock, medieval siege. Ten basses. Seven Rites raise a beat for you, then twist or bury it. PUMP: the kick pushes the bass down. 64 patterns, songs. Sister to GRAVEDRIFT, from GHOULBOX by Jason Persinger, on Felucca.",
+  "package": "https://thefirmwarehub.com/fw/esotericbeats-1.0.fwsc",
+  "repo": "https://github.com/SammiBabe666/esotericbeats-a-gravedrift-machine",
+  "date": "2026-12-31",
+  "chip": "new",
+  "installs": 1,
+  "week": 1,
+  "kind": "drums"
+ },
+ {
+  "id": "wolffifths",
+  "name": "Wolf Fifths",
+  "version": "13",
+  "author": "andrewralon",
+  "license": "MPL-2.0",
+  "about": "Learn music theory by playing it: every chord and scale, a lesson with a tune for each of 14 scales, the circle of fifths in major and minor, and quizzes on the keys and by ear that bring back what you miss. Hold any notes and it names them. Eleven synthesized sounds.",
+  "package": "https://thefirmwarehub.com/fw/wolffifths-13.fwsc",
+  "repo": "https://github.com/andrewralon/wolf-fifths",
+  "date": "2027-01-01",
+  "chip": "new",
+  "kind": "other"
+ },
+ {
+  "id": "tapes20",
+  "name": "TAPES",
+  "version": "2.0",
+  "author": "Bread Board Music",
+  "license": "GPL-3.0",
+  "about": "An ambient tape loop machine. Four loops of up to 16 steps, each with its own length, speed and sound, slowly drift out of phase. Sine, piano, marimba and bowed breath, plus your own samples over USB. Six effects in any order, from reverb to tape simulation, with arpeggiator, filter and LFO.",
+  "package": "https://thefirmwarehub.com/fw/tapes20-2.0.fwsc",
+  "repo": "https://github.com/breadboardmusic-ctrl/FM1-TAPE2.0",
+  "date": "2026-12-30",
+  "chip": "new",
+  "stars": 8,
   "kind": "groove"
  },
  {
